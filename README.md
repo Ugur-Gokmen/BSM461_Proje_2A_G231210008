@@ -248,6 +248,9 @@ docker compose --profile arama --profile pano --profile servis down -v   # kapsa
 | Spark: `No writable volumes` / `Status Code: 500` S3 hatası | S3 diski dolu | `docker system df` ile yer açın; gerekirse `down -v` (veri silinir) |
 | Akış işi hiçbir şey yazmıyor | Üretici çalışmıyor ya da konu adı yanlış | Üreticinin çalıştığı terminale bakın; `--sablon` iki tarafta aynı olmalı |
 | Pencere sonuçları "eksik" | Watermark geç olayları atıyor | Bu bir hata değil, **sizin karar vermeniz gereken** ödünleşim (H11) |
+| `bsm461-s3` `unhealthy` kalıyor (Windows/WSL2) | SeaweedFS konteynerinde `localhost` IPv6 (`::1`) olarak çözümleniyor | `docker-compose.yml` içindeki `s3` `healthcheck` adresini `http://127.0.0.1:9333/cluster/status` olarak güncelledik |
+
+> 📝 **`docker-compose.yml` Değişiklik Notu:** Başlangıç kitine kıyasla yalnızca `s3` servisinin `healthcheck` satırındaki `localhost:9333` adresi Windows/WSL2 IPv6 uyumluluğu için `127.0.0.1:9333` ile değiştirilmiştir.
 
 
 ---
