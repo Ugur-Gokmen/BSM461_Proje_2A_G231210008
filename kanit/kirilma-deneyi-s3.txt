@@ -1,0 +1,68 @@
+================================================================================
+Z11 KIRILMA DENEYİ: S3 NESNE DEPOSU KESİNTİSİ (bsm461-s3)
+Grup: G231210008 · Şablon: log · Tarih: 2026-12-02
+================================================================================
+
+1. DENEY DÜZENEĞİ
+------------------
+Çalışan çekirdek yığında nesne deposu servisi (`bsm461-s3`, SeaweedFS S3 ağ geçidi,
+http://s3:8333) kasıtlı olarak durduruldu:
+  $ docker compose stop s3
+
+2. ÇEKİRDEK DOĞRULAMA ÇIKTISI (S3 KAPALIYKEN)
+---------------------------------------------
+Komut:
+  $ docker compose exec araclar python araclar/dogrula.py
+
+Çıktı (çıkış kodu: 1):
+  ✅  Kafka  · yaz → oku                             yazılan mesaj geri okundu
+  ❌  S3     · kovalar ve yaz → oku                  EndpointConnectionError: Could not connect to the endpoint URL: "http://s3:8333/"
+  ❌  DuckDB · s3:// üzerinden Parquet               IOException: IO Error: Could not establish connection error for HTTP HEAD to 'http://s3:8333/islenmis/_dogrulama/duckdb.parquet'
+
+Gözlem:
+- Kafka mesaj kuyruğu bağımsız çalıştığı için yazma/okuma işlemi etkilenmedi (✅).
+- S3 SDK (boto3) ve DuckDB HTTPFS/S3 istemcisi bağlantı hatasını saniyeler içinde
+  raporladı (fail-fast).
+
+3. SPARK TOPLU İŞ DAVRANIŞI (VARSAYILAN S3A vs. FAIL-FAST)
+----------------------------------------------------------
+(A) Varsayılan S3A ayarlarıyla çalıştırma:
+  $ docker compose exec spark spark-submit is/toplu_is.py --sablon log
+  Gözlem:
+  - Spark S3A istemcisi varsayılan yeniden deneme (retry/backoff) politikası
+    nedeniyle hemen hata vermedi ve 180 saniyeden uzun süre sessizce bekledi
+    (iş akışı kilitlenmesine / görev birikmesine yol açan sessiz takılma).
+
+(B) Fail-fast S3A ayarlarıyla çalıştırma:
+  $ docker compose exec spark spark-submit \
+      --conf spark.hadoop.fs.s3a.retry.limit=1 \
+      --conf spark.hadoop.fs.s3a.attempts.maximum=1 \
+      --conf spark.hadoop.fs.s3a.retry.interval=500ms \
+      --conf spark.hadoop.fs.s3a.connection.timeout=2000 \
+      is/toplu_is.py --sablon log
+
+  Çıktı (çıkış kodu: 1):
+  19:33:49 WARN FileStreamSink: Assume no metadata directory. Error while looking for metadata directory in the path: s3a://ham/log/.
+  py4j.protocol.Py4JJavaError: An error occurred while calling o53.json.
+  : org.apache.hadoop.fs.s3a.AWSClientIOException: getFileStatus on s3a://ham/log: com.amazonaws.SdkClientException: Unable to execute HTTP request: s3
+  Caused by: com.amazonaws.SdkClientException: Unable to execute HTTP request: s3
+  Caused by: java.net.UnknownHostException: s3
+
+4. ETKİ ANALİZİ VE ÜRETİM ÖNLEMLERİ
+-----------------------------------
+- Etki: Nesne deposu erişilemediğinde yeni toplu işler (Spark) ve analitik sorgular
+  (DuckDB) tamamen durur. Ayrıca varsayılan S3A retry parametreleri hatayı geç
+  görünür kılar; çalışma zamanı uyarı ≤120 s SLA hedefini sessiz bekleme yüzünden
+  risk altına sokabilir.
+- Kısmi yalıtım: Akış tarafındaki sıcak katman (Kafka) veri almaya devam eder;
+  sıkıştırma/saklama süresi (Kafka retention) yeterli tutulduğunda veri kaybı = 0
+  korunabilir.
+- Üretim önlemleri:
+  1. Tek nokta arızasını (SPOF) önlemek için çoklu bölge (multi-AZ) replikasyonlu S3
+     veya yüksek erişilebilirlikli SeaweedFS/MinIO kümesi kullanmak.
+  2. Spark işlerinde `fs.s3a.attempts.maximum` ve `fs.s3a.retry.limit` değerlerini
+     SLA bütçesine göre sınırlayıp başarısızlıkta hızlı uyarı (fail-fast + alerting)
+     üretmek.
+  3. S3 kesintisi giderildikten sonra toplu ve akış işlerini idempotent/Delta işlem
+     günlüğü ve checkpoint üzerinden kaldığı yerden (0 kayıt kaybı ile) yeniden
+     çalıştırmak.
