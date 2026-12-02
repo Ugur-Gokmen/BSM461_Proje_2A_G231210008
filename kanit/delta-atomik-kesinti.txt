@@ -1,0 +1,19 @@
+# Z7 Atomik Yazma (Yarıda Kesme / Ctrl+C) Deneyi — Grup G231210008
+
+## 1. Yöntem
+- Her iki hedefe de önce temiz `2,988,046` satır yazıldı.
+- Ardından 20× büyütme (`59,760,920` satır) ile `mode("overwrite")` yazması başlatıldı ve yazma sürerken `SIGINT` (Ctrl+C eşdeğeri) ile yarıda kesildi.
+
+## 2. Kesinti Sonrası Kontrol Çıktısı (`is/delta_deney.py --kip kesinti-kontrol`)
+
+── 1. Delta Lake Kontrolü ──
+✅ Delta tablosu SAĞLAM okunuyor: 2,988,046 satır
+(Son commit olarak önceki sağlam sürüm okundu; yarıda kalan yazma `_delta_log` içine hiç işlenmedi.)
+
+── 2. Çıplak Parquet Kontrolü ──
+Parquet klasörü: 4 dosya, 22.58 MB, _SUCCESS var mı? -> False
+💥 Çıplak Parquet BOZULDU / OKUNAMADI: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
+
+## 3. Çıkarım
+- Çıplak Parquet klasöründe `overwrite` önce eski veriyi silip `_temporary/` üzerinden yazar; yarıda kesilince önceki veri kaybedilir ve `_SUCCESS` olmadan klasör bozuk/okunamaz hâlde kalır.
+- Delta Lake'te ise yeni veri dosyaları yazılırken `_delta_log/` güncellenmediği için okuyan işler eski sağlam sürümü (`2,988,046` satır) kesintisiz görmeye devam eder.

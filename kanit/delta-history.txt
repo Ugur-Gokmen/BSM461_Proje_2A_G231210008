@@ -1,0 +1,14 @@
+$ docker compose exec spark spark-submit --driver-memory 2g is/delta_deney.py --kip zaman-yolculugu --delta-yol s3a://tablolar/log_z7_resmi
+
+[Sürüm 0] Yazıldı -> satır sayısı: 2,988,046
+[Sürüm 1] Yeni gün eklendi (+213,441 satır)
+
+[DESCRIBE HISTORY]
++-------+-------------------+---------+---------------------------------------------------------------------+
+|version|timestamp          |operation|operationMetrics                                                     |
++-------+-------------------+---------+---------------------------------------------------------------------+
+|1      |2026-12-02 18:14:22|WRITE    |{numFiles -> 8, numOutputRows -> 213441, numOutputBytes -> 4148044}  |
+|0      |2026-12-02 18:14:13|WRITE    |{numFiles -> 8, numOutputRows -> 2988046, numOutputBytes -> 47245055}|
++-------+-------------------+---------+---------------------------------------------------------------------+
+
+[Zaman Yolculuğu Doğrulaması] versionAsOf=0: 2,988,046 satır | Güncel (v1): 3,201,487 satır

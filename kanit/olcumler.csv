@@ -1,1 +1,19 @@
 bilesen,deney,parametre,tur1,tur2,tur3,ortalama,birim,tarih,notlar
+Z2,bicim_karsilastirma,ham_json_boyut,513.514,,,513.514,MB,2026-12-02,14 dosya
+Z2,bicim_karsilastirma,ham_json_sorgu,37.7887,29.3717,12.0228,26.3944,s,2026-12-02,3 sutun sorgu
+Z2,kodek_boyut,snappy,50.298,,,50.298,MB,2026-12-02,"14 dosya, ort 3.59 MB"
+Z2,kodek_yazma,snappy,42.416,,,42.416,s,2026-12-02,2988046 satir
+Z2,kodek_sorgu,snappy,4.898,23.6203,5.8279,11.4487,s,2026-12-02,3 sutun pushdown sorgusu
+Z2,kodek_boyut,zstd,36.535,,,36.535,MB,2026-12-02,"14 dosya, ort 2.61 MB"
+Z2,kodek_yazma,zstd,31.342,,,31.342,s,2026-12-02,2988046 satir
+Z2,kodek_sorgu,zstd,3.0499,3.3698,3.3551,3.2583,s,2026-12-02,3 sutun pushdown sorgusu
+Z2,kodek_boyut,gzip,36.209,,,36.209,MB,2026-12-02,"14 dosya, ort 2.59 MB"
+Z2,kodek_yazma,gzip,63.18,,,63.18,s,2026-12-02,2988046 satir
+Z2,kodek_sorgu,gzip,2.0913,1.4601,2.1308,1.8941,s,2026-12-02,3 sutun pushdown sorgusu
+Z4,kucuk_dosya_sayisi,daginik_8_parca,112,,,112,dosya,2026-12-02,"ort 0.498 MB, yazma 69.364 s"
+Z4,kucuk_dosya_sorgu,daginik_8_parca,10.2323,2.4451,2.1066,4.928,s,2026-12-02,LIST 0.232 s
+Z4,kucuk_dosya_sayisi,birlesik_gunluk,14,,,14,dosya,2026-12-02,"ort 3.593 MB, yazma 51.193 s"
+Z4,kucuk_dosya_sorgu,birlesik_gunluk,1.876,1.1223,1.2427,1.4137,s,2026-12-02,LIST 0.165 s
+Z5,join_stratejisi_sure,SortMergeJoin_once,12.5882,4.8426,3.8534,7.0947,s,2026-12-02,REST API zaman asimi (3s) - 4 Exchange plani
+Z5,join_stratejisi_sure,BroadcastHashJoin_sonra,4.3423,3.8932,2.6603,3.6319,s,2026-12-02,3 tur toplam shuffle 6.891 MB
+Z1,ornek_olay_boyutu,ham_json_1000_ornek,178.56,,,178.56,bayt,2026-12-02,grup G231210008 log/tarih=2026-11-18

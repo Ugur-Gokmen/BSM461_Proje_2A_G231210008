@@ -1,0 +1,5 @@
+kategori,kayit_sayisi,oran_yuzde,karar,hedef_yol
+toplam_ham,3000000,100.00,okundu,s3a://ham/log/
+kirli_eksik_veya_aralik_disi,5957,0.20,karantina_ayrildi_ve_kvkk_maskelendi,s3a://islenmis/log_karantina/
+tekrar_eden_kayit,5997,0.20,tekillestirme_ile_elendi,dropDuplicates
+net_temiz_tekil,2988046,99.60,parquet_ve_delta_yazildi,s3a://tablolar/log
