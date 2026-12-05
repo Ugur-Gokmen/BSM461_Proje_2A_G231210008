@@ -1,0 +1,238 @@
+# Akış işi işlevsel testi (P4) · grup G231210008 · şablon log · 2026-12-05 · saatler UTC
+# Bu dosya ölçüm deneyi değildir (tek koşu); olcumler.csv'ye satır eklenmez.
+
+== 0) Duman testi: parse -> temiz filtre -> withWatermark(11 dk) -> olay_kimligi
+==    -> dropDuplicatesWithinWatermark -> groupBy(window 5 dk / 1 dk, yol), outputMode=update, konsol
+iş    : docker compose exec spark spark-submit calisma/duman_akis.py  (geçici betik, git dışı; 10 s tetik, 170 s)
+üretici: docker compose exec araclar python araclar/uretici.py --grup G231210008 --sablon log --hiz 50 --sure 120
+üretici çıktısı: toplam 6.000 olay (tekrarlar bu sayıya dahil değil)
+Spark 3.5.3
+14:30:59 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+SONUC: start() kabul edildi
+SONUC: kabul edildi, sorgu calisti
+
+yığın ilerlemesi (operatör: ad, durum satırı, watermark ile düşen, tekrar olarak düşen):
+yigin=0 girdi=0 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 0, 0, None), ('dedupeWithinWatermark', 0, 0, 0)]
+yigin=1 girdi=250 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 695, 0, None), ('dedupeWithinWatermark', 249, 0, 0)]
+yigin=2 girdi=501 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 1559, 0, None), ('dedupeWithinWatermark', 748, 0, 1)]
+yigin=3 girdi=501 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 2224, 0, None), ('dedupeWithinWatermark', 1247, 0, 1)]
+yigin=4 girdi=501 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 2772, 0, None), ('dedupeWithinWatermark', 1745, 0, 1)]
+yigin=5 girdi=500 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 3159, 0, None), ('dedupeWithinWatermark', 2243, 0, 0)]
+yigin=6 girdi=500 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 3457, 0, None), ('dedupeWithinWatermark', 2742, 0, 0)]
+yigin=7 girdi=501 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 3908, 0, None), ('dedupeWithinWatermark', 3241, 0, 1)]
+yigin=8 girdi=501 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 4271, 0, None), ('dedupeWithinWatermark', 3738, 0, 1)]
+yigin=9 girdi=501 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 4599, 0, None), ('dedupeWithinWatermark', 4236, 0, 1)]
+yigin=10 girdi=501 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 4881, 0, None), ('dedupeWithinWatermark', 4735, 0, 1)]
+yigin=11 girdi=501 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 5102, 0, None), ('dedupeWithinWatermark', 5235, 0, 1)]
+yigin=12 girdi=501 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 5308, 0, None), ('dedupeWithinWatermark', 5734, 0, 1)]
+yigin=13 girdi=250 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 5482, 0, None), ('dedupeWithinWatermark', 5984, 0, 0)]
+yigin=14 girdi=0 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 5469, 0, None), ('dedupeWithinWatermark', 5984, 0, 0)]
+yigin=15 girdi=0 operatorler(ad,satir,wm_dusen,tekrar_dusen)=[('stateStoreSave', 5469, 0, None), ('dedupeWithinWatermark', 5984, 0, 0)]
+
+toplam girdi satırı: 6009 | tekilleştirmede düşen tekrar (yığınların toplamı): 9 | tekilleştirme durum satırı (son): 5984
+fark (girdi - durum satırı - tekrar = kirli ya da başka nedenle elenen): 16
+
+örnek konsol çıktısı:
+Batch: 3
+-------------------------------------------
++------------------------------------------+-------------+-----+
+|window                                    |yol          |count|
++------------------------------------------+-------------+-----+
+|{2026-12-05 14:31:00, 2026-12-05 14:36:00}|/api/stok/436|1    |
+|{2026-12-05 14:28:00, 2026-12-05 14:33:00}|/urun/435    |2    |
+|{2026-12-05 14:31:00, 2026-12-05 14:36:00}|/api/arama   |56   |
+|{2026-12-05 14:29:00, 2026-12-05 14:34:00}|/            |62   |
+|{2026-12-05 14:27:00, 2026-12-05 14:32:00}|/            |62   |
++------------------------------------------+-------------+-----+
+only showing top 5 rows
+
+-------------------------------------------
+
+SONUÇ: Spark 3.5.3 zinciri update modunda KABUL ETTİ (AnalysisException / UnsupportedOperation yok). Yedek (a)/(b) gerekmedi.
+
+
+== 1) Kısa koşu, --cikti konsol (14:40:42 UTC, koşu 20261205T144042-3c3d)
+iş     : docker compose exec spark spark-submit is/akis_iskelet.py --sablon log
+üretici: ... uretici.py --grup G231210008 --sablon log --hiz 200 --sure 180  (14:41:05-14:44:06 UTC)
+✓ toplam 36.000 olay
+koşu 20261205T144042-3c3d · çıktı=konsol · watermark=11 dk · tetik=30 s · eşik=0.166667 · min_istek=30 · minPartitions=32 · maxOffsetsPerTrigger=1440000
+
+S1 blok sayısı 7 · S2 blok sayısı 19 · olay akışı blok sayısı 7
+Traceback/ERROR/OutOfMemory satırı: 0
+'Pool exceeds its soft max size' uyarısı: 64 (sonraki koşuda spark.kafka.consumer.cache.capacity=128 eklendi)
+bu koşuda S1 alarmı yok (koşu aralığında patlama dakikası yoktu)
+
+── S1 yığın 4: güncellenen (pencere, yol) 4956 · alarm 0 (eşik 0.166667, en az 30 istek) · en yoğun satırlar (UTC)
+pencere_baslangic  pencere_bitis  yol               istek  hata_5xx  hata_orani  alarm
+14:38:00           14:43:00       /giris            1088   43        0.0395      False
+14:39:00           14:44:00       /giris            1068   43        0.0403      False
+14:38:00           14:43:00       /static/app.js    1065   39        0.0366      False
+14:38:00           14:43:00       /api/arama        1060   56        0.0528      False
+14:38:00           14:43:00       /kampanya         1060   34        0.0321      False
+14:38:00           14:43:00       /static/logo.png  1054   44        0.0417      False
+14:38:00           14:43:00       /yardim           1054   50        0.0474      False
+14:39:00           14:44:00       /static/app.js    1050   39        0.0371      False
+14:40:00           14:45:00       /giris            1047   42        0.0401      False
+14:39:00           14:44:00       /kampanya         1041   34        0.0327      False
+
+── S2 yığın 6: pencere 14:30-14:35 UTC · en yavaş 10 yol (bu yığında güncellenenler arasında)
+sira  yol               istek  ort_sure_ms  p95_sure_ms  ort_bayt 
+1     /api/arama        63     260.8333     688.8000     7139.7778
+2     /sepet            64     101.5469     246.3000     6659.0000
+3     /urunler          74     58.8081      215.3000     5564.9865
+4     /kampanya         86     41.8744      151.7000     6380.4767
+5     /odeme            64     45.2484      134.7000     5695.3281
+6     /static/app.js    58     42.7638      123.1000     5595.0862
+7     /                 46     43.9630      117.2000     5267.3043
+8     /static/logo.png  58     41.7034      115.2000     5292.1379
+9     /hesabim          74     37.4405      102.2000     6824.0405
+10    /giris            73     42.1164      94.8000      8488.9178
+
+── Olay akışı yığın 5: maskeli örnek (en fazla 5 satır)
+olay_zamani  ip_maskeli       yontem  yol        durum  bayt   sure_ms
+14:43:05     10.79.123.0/24   GET     /hesabim   200    135    8.7000 
+14:43:19     10.71.174.0/24   GET     /hesabim   200    1826   15.2000
+14:43:19     10.177.45.0/24   POST    /urunler   200    2492   57.0000
+14:43:20     10.247.83.0/24   GET     /urun/285  200    878    61.3000
+14:33:59     10.214.162.0/24  GET     /giris     200    19536  33.1000
+
+-- konsol koşusu ilerleme özeti (akis_kontrol.py --sadece-ilerleme)
+══ ilerleme dosyası · koşu 20261205T144042-3c3d
+parametreler: cikti=konsol watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000
+
+-- akis_alarm: 9 yığın (7 tanesi girdili)
+girdi satırı toplamı: 36063 | kirli toplamı: 70 | tekil toplamı: 35930 | tekrar olarak düşen: 63
+mikro-yığın süresi (triggerExecution, girdili): ortalama 6.17 s, en az 3.98 s, en çok 8.57 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 35.84 s, en çok 38.57 s (6 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 35930, watermark ile düşen toplam 0, en çok durum belleği 5210112 bayt
+operatör stateStoreSave: en çok durum satırı 11157, watermark ile düşen toplam 0, en çok durum belleği 2516620 bayt
+son watermark: 2026-12-05T14:33:06.494Z
+foreachBatch süresi: ortalama 5.27 s, en çok 7.16 s
+
+-- akis_yavas_yol: 9 yığın (7 tanesi girdili)
+girdi satırı toplamı: 36063 | kirli toplamı: 70 | tekil toplamı: 35930 | tekrar olarak düşen: 63
+mikro-yığın süresi (triggerExecution, girdili): ortalama 5.99 s, en az 3.60 s, en çok 8.79 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 35.53 s, en çok 38.55 s (6 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 35930, watermark ile düşen toplam 0, en çok durum belleği 5210048 bayt
+operatör stateStoreSave: en çok durum satırı 1978, watermark ile düşen toplam 0, en çok durum belleği 4393832 bayt
+son watermark: 2026-12-05T14:33:06.494Z
+foreachBatch süresi: ortalama 5.33 s, en çok 7.88 s
+
+-- olaylar: 9 yığın (7 tanesi girdili)
+girdi satırı toplamı: 36063 | kirli toplamı: 70 | tekil toplamı: 35930 | tekrar olarak düşen: 63
+mikro-yığın süresi (triggerExecution, girdili): ortalama 3.80 s, en az 2.42 s, en çok 5.48 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 33.64 s, en çok 35.48 s (6 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 35930, watermark ile düşen toplam 0, en çok durum belleği 5210672 bayt
+son watermark: 2026-12-05T14:33:06.494Z
+
+
+== 2) Kısa koşu, --cikti s3 (14:46:27 UTC, koşu 20261205T144627-ad89; ilk başlangıç, checkpoint boş)
+iş     : docker compose exec spark spark-submit is/akis_iskelet.py --sablon log --cikti s3
+üretici: aynı komut, --hiz 200 --sure 180  (14:48:34-14:51:35 UTC; 14:50:00 küçük patlama dakikası koşunun içinde)
+✓ toplam 36.000 olay
+koşu 20261205T144627-ad89 · çıktı=s3 · watermark=11 dk · tetik=30 s · eşik=0.166667 · min_istek=30 · minPartitions=32 · maxOffsetsPerTrigger=1440000
+Traceback/ERROR/OutOfMemory satırı: 0 · 'Pool exceeds' uyarısı: 0
+14:49:03 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+
+-- tablo denetimi ve ilerleme özeti (docker compose exec spark spark-submit is/akis_kontrol.py)
+-- not: koşu 14:51'de bittiği için 14:50-14:55 gibi pencereler tamamlanmadı; 'son durum' kesin sonuç değildir.
+-- not: iş 14:46'da başladı; daha eski pencerelerde yalnızca geç gelen olaylar var (14:36-14:43 arasındaki pencerelerin alarmları bundan).
+══ Delta tabloları
+akis_alarm: 11318 satır · 18 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 2494 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 30 satır · 3 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 35921
+Parquet dosyası (işlem günlüğündeki): 56 adet · toplam 927257 bayt · ortalama 16558 bayt · en küçük 5661 · en büyük 19765
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 2494 anahtar, uyuşmayan 0
+olay Parquet'i vs akis_alarm (5 dk pencere, yol): 2494 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S2 örneği: en çok isteği olan 5 dk penceresi (UTC)
++-------------------+-------------------+----+----------------+-----+------+------+--------+
+|pencere_baslangic  |pencere_bitis      |sira|yol             |istek|ort_ms|p95_ms|ort_bayt|
++-------------------+-------------------+----+----------------+-----+------+------+--------+
+|2026-12-05 14:45:00|2026-12-05 14:50:00|1   |/api/arama      |869  |216.9 |589.9 |5995.0  |
+|2026-12-05 14:45:00|2026-12-05 14:50:00|2   |/sepet          |846  |114.8 |295.7 |6524.0  |
+|2026-12-05 14:45:00|2026-12-05 14:50:00|3   |/               |852  |47.5  |137.8 |5620.0  |
+|2026-12-05 14:45:00|2026-12-05 14:50:00|4   |/giris          |875  |45.8  |128.4 |6165.0  |
+|2026-12-05 14:45:00|2026-12-05 14:50:00|5   |/hesabim        |874  |47.1  |127.8 |5851.0  |
+|2026-12-05 14:45:00|2026-12-05 14:50:00|6   |/static/logo.png|885  |44.5  |125.4 |6106.0  |
+|2026-12-05 14:45:00|2026-12-05 14:50:00|7   |/odeme          |841  |45.3  |121.3 |6347.0  |
+|2026-12-05 14:45:00|2026-12-05 14:50:00|8   |/static/app.js  |899  |45.3  |120.1 |5645.0  |
+|2026-12-05 14:45:00|2026-12-05 14:50:00|9   |/urunler        |806  |43.7  |116.8 |6140.0  |
+|2026-12-05 14:45:00|2026-12-05 14:50:00|10  |/kampanya       |875  |45.7  |116.5 |6204.0  |
++-------------------+-------------------+----+----------------+-----+------+------+--------+
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 32 · son durumda alarm: 20 · geçici (sonradan alarm=false): 12 · alarm veren farklı yol: 20
++-------------------+-------------------+--------------+-----+--------+------+-----+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol           |istek|hata_5xx|oran  |alarm|ilk_alarm_zamani          |
++-------------------+-------------------+--------------+-----+--------+------+-----+--------------------------+
+|2026-12-05 14:50:00|2026-12-05 14:55:00|/odeme        |832  |147     |0.1767|true |2026-12-05 14:50:36.830814|
+|2026-12-05 14:50:00|2026-12-05 14:55:00|/hesabim      |810  |147     |0.1815|true |2026-12-05 14:50:36.830814|
+|2026-12-05 14:37:00|2026-12-05 14:42:00|/static/app.js|45   |9       |0.2   |true |2026-12-05 14:50:05.983022|
+|2026-12-05 14:48:00|2026-12-05 14:53:00|/urun/365     |35   |6       |0.1714|true |2026-12-05 14:51:05.019792|
+|2026-12-05 14:47:00|2026-12-05 14:52:00|/urun/365     |35   |6       |0.1714|true |2026-12-05 14:51:05.019792|
+|2026-12-05 14:36:00|2026-12-05 14:41:00|/urunler      |34   |6       |0.1765|true |2026-12-05 14:50:36.830814|
+|2026-12-05 14:46:00|2026-12-05 14:51:00|/urun/365     |33   |6       |0.1818|true |2026-12-05 14:51:05.019792|
+|2026-12-05 14:47:00|2026-12-05 14:52:00|/urun/435     |33   |6       |0.1818|true |2026-12-05 14:51:36.540746|
++-------------------+-------------------+--------------+-----+--------+------+-----+--------------------------+
+
+alarm vermiş (pencere, yol) sayısı, pencere ve ilk alarm yığınına göre:
++-------------------+-------------------+------------+-----------------+---------+---------+
+|pencere_baslangic  |pencere_bitis      |alarm_vermis|son_durumda_alarm|ilk_yigin|son_yigin|
++-------------------+-------------------+------------+-----------------+---------+---------+
+|2026-12-05 14:36:00|2026-12-05 14:41:00|1           |1                |4        |4        |
+|2026-12-05 14:37:00|2026-12-05 14:42:00|1           |1                |3        |3        |
+|2026-12-05 14:38:00|2026-12-05 14:43:00|1           |0                |3        |3        |
+|2026-12-05 14:46:00|2026-12-05 14:51:00|2           |2                |5        |5        |
+|2026-12-05 14:47:00|2026-12-05 14:52:00|9           |8                |5        |7        |
+|2026-12-05 14:48:00|2026-12-05 14:53:00|6           |6                |5        |7        |
+|2026-12-05 14:49:00|2026-12-05 14:54:00|1           |0                |6        |6        |
+|2026-12-05 14:50:00|2026-12-05 14:55:00|11          |2                |4        |4        |
++-------------------+-------------------+------------+-----------------+---------+---------+
+
+══ ilk alarm süresi (yalnızca koşu SIRASINDA başlayan :X0 patlama dakikaları)
+14:50:00 UTC patlaması → ilk alarm yığını 4, Delta yazımı bitti 14:50:41.440000 → 41.4 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 29 · son durumda hâlâ alarm: 18 · geri çekilen: 11
+
+══ ilerleme dosyası · koşu 20261205T144627-ad89
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000
+
+-- akis_alarm: 9 yığın (7 tanesi girdili)
+girdi satırı toplamı: 36057 | kirli toplamı: 79 | tekil toplamı: 35921 | tekrar olarak düşen: 57
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.28 s, en az 9.32 s, en çok 17.16 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.29 s, en çok 41.52 s (6 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 35921, watermark ile düşen toplam 0, en çok durum belleği 5229728 bayt
+operatör stateStoreSave: en çok durum satırı 22488, watermark ile düşen toplam 0, en çok durum belleği 5722632 bayt
+son watermark: 2026-12-05T14:40:34.977Z
+foreachBatch süresi: ortalama 10.23 s, en çok 16.57 s
+
+-- akis_yavas_yol: 9 yığın (7 tanesi girdili)
+girdi satırı toplamı: 36057 | kirli toplamı: 79 | tekil toplamı: 35921 | tekrar olarak düşen: 57
+mikro-yığın süresi (triggerExecution, girdili): ortalama 13.11 s, en az 10.55 s, en çok 20.64 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.85 s, en çok 42.77 s (6 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 35921, watermark ile düşen toplam 0, en çok durum belleği 5227712 bayt
+operatör stateStoreSave: en çok durum satırı 4966, watermark ile düşen toplam 0, en çok durum belleği 8218128 bayt
+son watermark: 2026-12-05T14:40:34.977Z
+foreachBatch süresi: ortalama 12.04 s, en çok 19.12 s
+
+-- olaylar: 9 yığın (7 tanesi girdili)
+girdi satırı toplamı: 36057 | kirli toplamı: 79 | tekil toplamı: 35921 | tekrar olarak düşen: 57
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.69 s, en az 2.68 s, en çok 7.11 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 34.28 s, en çok 35.46 s (6 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 35921, watermark ile düşen toplam 0, en çok durum belleği 5229584 bayt
+son watermark: 2026-12-05T14:40:34.977Z
+
+
+== 3) Bellek
+docker stats örnekleri (bsm461-spark, en yüksek): konsol koşusu 2.645 GiB (2 örnek) · s3 koşusu 3.325 GiB (16 örnek, 20 s arayla) · Docker sınırı 7.637 GiB
+docker inspect bsm461-spark OOMKilled=false (her iki koşudan sonra). OOM yok; --driver-memory değiştirilmedi (spark-defaults: 1g).
+MemoryManager uyarısı (s3 koşusu, bölüm 2) Parquet yazıcılarının heap payı uyarısıdır; iş hatasız devam etti.
+Konsol koşusunda yalnızca 2 bellek örneği var (başta ve sonda).
