@@ -17,3 +17,24 @@ Z4,kucuk_dosya_sorgu,birlesik_gunluk,1.876,1.1223,1.2427,1.4137,s,2026-12-02,LIS
 Z5,join_stratejisi_sure,SortMergeJoin_once,12.5882,4.8426,3.8534,7.0947,s,2026-12-02,REST API zaman asimi (3s) - 4 Exchange plani
 Z5,join_stratejisi_sure,BroadcastHashJoin_sonra,4.3423,3.8932,2.6603,3.6319,s,2026-12-02,3 tur toplam shuffle 6.891 MB
 Z1,ornek_olay_boyutu,ham_json_1000_ornek,178.56,,,178.56,bayt,2026-12-02,grup G231210008 log/tarih=2026-11-18
+Z3,anahtar_en_dolu_bolum_orani,ip,2.698,,,2.698,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; farkli 1999; en buyuk anahtar %27.842; kaynak kanit/bolumleme-olcum.log
+Z3,anahtar_en_dolu_bolum_orani,yol,1.663,,,1.663,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; farkli 1011; en buyuk anahtar %5.155; kaynak kanit/bolumleme-olcum.log
+Z3,anahtar_en_dolu_bolum_orani,tarih,2.286,,,2.286,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; farkli 14; en buyuk anahtar %7.144; kaynak kanit/bolumleme-olcum.log
+Z3,anahtar_en_dolu_bolum_orani,ip+yol,1.253,,,1.253,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; farkli 242777; en buyuk anahtar %1.439; kaynak kanit/bolumleme-olcum.log
+Z3,anahtar_en_dolu_bolum_orani,ip+salt(N=9),1.926,,,1.926,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; farkli 17975; en buyuk anahtar %3.112; kaynak kanit/bolumleme-olcum.log
+Z3,en_yogun_ip_payi,ip,27.842,,,27.842,%,2026-12-05,Kisi2; gecerli satirlar icinde; kaynak kanit/bolumleme-olcum.log
+Z3,tuz_sayisi_duyarlilik,ip+salt(N=18),1.307,,,1.307,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; kaynak kanit/bolumleme-olcum.log
+Z3,tuz_sayisi_duyarlilik,ip+salt(N=36),1.273,,,1.273,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; kaynak kanit/bolumleme-olcum.log
+Z3,groupby_ip_sure,duz_once,5.088,4.464,4.482,4.678,s,2026-12-05,Kisi2; groupBy(ip) count+ort sure_ms; S3 JSON okuma dahil; kaynak kanit/bolumleme-olcum.log
+Z3,groupby_ip_sure,tuzlu_sonra(N=9),6.011,5.499,6.941,6.15,s,2026-12-05,Kisi2; iki asamali toplulastirma; S3 JSON okuma dahil; kaynak kanit/bolumleme-olcum.log
+Z3,repartition_bolum_orani,duz_once,2.698,,,2.698,oran,2026-12-05,"Kisi2; ham satir; repartition(8,ip); kaynak kanit/bolumleme-olcum.log"
+Z3,repartition_bolum_orani,tuzlu_sonra(N=9),1.926,,,1.926,oran,2026-12-05,"Kisi2; ham satir; repartition(8,ip,salt); kaynak kanit/bolumleme-olcum.log"
+Z3,repartition_toplulastirma_sure,duz_once,5.04,11.979,8.518,8.512,s,2026-12-05,Kisi2; ham satir shuffle; S3 JSON okuma dahil; kaynak kanit/bolumleme-olcum.log
+Z3,repartition_toplulastirma_sure,tuzlu_sonra(N=9),7.455,11.424,6.26,8.379,s,2026-12-05,Kisi2; ham satir shuffle; S3 JSON okuma dahil; kaynak kanit/bolumleme-olcum.log
+Z3,repartition_en_uzun_gorev,duz_once,0.858,1.827,0.956,1.214,s,2026-12-05,Kisi2; en cok shuffle okuyan asama; executorRunTime; kaynak kanit/bolumleme-olcum.log
+Z3,repartition_en_uzun_gorev,tuzlu_sonra(N=9),1.449,1.59,0.673,1.237,s,2026-12-05,Kisi2; en cok shuffle okuyan asama; executorRunTime; kaynak kanit/bolumleme-olcum.log
+Z3,tekrar_idempotentlik,toplam,3000000,,,3000000,satir,2026-12-05,Kisi2; ham satir; kaynak kanit/bolumleme-olcum.log
+Z3,tekrar_idempotentlik,kirli,5949,,,5949,satir,2026-12-05,Kisi2; temizlik kuralindan gecmeyen; kaynak kanit/bolumleme-olcum.log
+Z3,tekrar_idempotentlik,gecerli,2994051,,,2994051,satir,2026-12-05,Kisi2; tekrarlar dahil; kaynak kanit/bolumleme-olcum.log
+Z3,tekrar_idempotentlik,tekrar,5989,,,5989,satir,2026-12-05,Kisi2; gecerli satirlarda tam satir tekrari; kaynak kanit/bolumleme-olcum.log
+Z3,tekrar_idempotentlik,tekil,2988062,,,2988062,satir,2026-12-05,Kisi2; tekillestirme sonrasi; iki kez teslimde degismedi; kaynak kanit/bolumleme-olcum.log
