@@ -38,3 +38,43 @@ Z3,tekrar_idempotentlik,kirli,5949,,,5949,satir,2026-12-05,Kisi2; temizlik kural
 Z3,tekrar_idempotentlik,gecerli,2994051,,,2994051,satir,2026-12-05,Kisi2; tekrarlar dahil; kaynak kanit/bolumleme-olcum.log
 Z3,tekrar_idempotentlik,tekrar,5989,,,5989,satir,2026-12-05,Kisi2; gecerli satirlarda tam satir tekrari; kaynak kanit/bolumleme-olcum.log
 Z3,tekrar_idempotentlik,tekil,2988062,,,2988062,satir,2026-12-05,Kisi2; tekillestirme sonrasi; iki kez teslimde degismedi; kaynak kanit/bolumleme-olcum.log
+Z8,olay_boyutu,json_deger,178.579,178.544,178.403,178.509,bayt,2026-12-05,Kisi2; uretici.py 200/s x 10 s; sikistirmasiz; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_hiz,acks=all idem=acik,233535.7,244858.0,250878.1,243090.6,kayit/s,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_hacim,acks=all idem=acik,39.87,41.8,42.83,41.5,MB/s,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_ort_gecikme,acks=all idem=acik,438.32,411.67,366.31,405.433,ms,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_p99_gecikme,acks=all idem=acik,649.0,677.0,554.0,626.667,ms,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_hiz,acks=1 idem=kapali,245218.2,297973.8,258531.5,267241.167,kayit/s,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_hacim,acks=1 idem=kapali,41.86,50.87,44.13,45.62,MB/s,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_ort_gecikme,acks=1 idem=kapali,409.94,301.71,339.91,350.52,ms,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_p99_gecikme,acks=1 idem=kapali,686.0,436.0,524.0,548.667,ms,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_hiz,acks=all idem=kapali,254582.5,266382.5,195160.0,238708.333,kayit/s,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_hacim,acks=all idem=kapali,43.46,45.47,33.32,40.75,MB/s,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_ort_gecikme,acks=all idem=kapali,345.1,350.25,546.62,413.99,ms,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_p99_gecikme,acks=all idem=kapali,551.0,582.0,908.0,680.333,ms,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_hiz,acks=all idem=acik,5997.6,5998.4,5997.8,5997.933,kayit/s,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_hacim,acks=all idem=acik,1.02,1.02,1.02,1.02,MB/s,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_ort_gecikme,acks=all idem=acik,8.57,8.34,8.44,8.45,ms,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_p99_gecikme,acks=all idem=acik,17.0,17.0,22.0,18.667,ms,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_hiz,acks=1 idem=kapali,5997.6,5998.2,5998.4,5998.067,kayit/s,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_hacim,acks=1 idem=kapali,1.02,1.02,1.02,1.02,MB/s,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_ort_gecikme,acks=1 idem=kapali,8.39,8.22,8.26,8.29,ms,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_p99_gecikme,acks=1 idem=kapali,19.0,17.0,17.0,17.667,ms,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_hiz,acks=all idem=kapali,5997.8,5998.4,5998.6,5998.267,kayit/s,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_hacim,acks=all idem=kapali,1.02,1.02,1.02,1.02,MB/s,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_ort_gecikme,acks=all idem=kapali,8.2,8.21,8.36,8.257,ms,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_p99_gecikme,acks=all idem=kapali,17.0,17.0,17.0,17.0,ms,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,tuketici_perf,fetch.nMsg.sec,687307.692,784263.323,726211.901,732594.306,kayit/s,2026-12-05,Kisi2; grup katilma suresi haric; 1 bolum; kaynak kanit/kafka-olcum.log
+Z8,tuketici_perf,nMsg.sec,124066.452,127642.857,125529.353,125746.221,kayit/s,2026-12-05,Kisi2; grup katilma suresi dahil; 1 bolum; kaynak kanit/kafka-olcum.log
+Z8,bolum_sayisi,web-loglari,16,,,16.0,bolum,2026-12-05,"Kisi2; max(P_hiz=1, cekirdek=16); RF=1; kaynak kanit/kafka-olcum.log"
+Z8,kafka_en_dolu_bolum_orani,3 bolum 200/s,1.511,1.547,1.519,1.526,oran,2026-12-05,Kisi2; anahtar ip; crc32 bolumleyici; offset farki; kaynak kanit/kafka-olcum.log
+Z8,kafka_en_dolu_bolum_orani,16 bolum 200/s,5.233,5.231,5.251,5.238,oran,2026-12-05,Kisi2; anahtar ip; crc32 bolumleyici; offset farki; kaynak kanit/kafka-olcum.log
+Z8,kafka_en_dolu_bolum_orani,16 bolum 2000/s,5.261,5.264,5.253,5.259,oran,2026-12-05,Kisi2; anahtar ip; crc32 bolumleyici; offset farki; kaynak kanit/kafka-olcum.log
+Z8,gerceklesen_hiz_duvar,hiz=200,202.064,202.102,202.03,202.066,olay/s,2026-12-05,Kisi2; gonderildi / duvar saati; kaynak kanit/kafka-olcum.log
+Z8,gerceklesen_hiz_damga,hiz=200,202.715,202.715,202.688,202.706,mesaj/s,2026-12-05,Kisi2; offset toplami / ilk-son zaman damgasi; kaynak kanit/kafka-olcum.log
+Z8,tekrar_mesaj,hiz=200,20,20,21,20.333,mesaj,2026-12-05,Kisi2; offset toplami - gonderildi; kaynak kanit/kafka-olcum.log
+Z8,gerceklesen_hiz_duvar,hiz=2000,1980.656,1977.783,1976.219,1978.219,olay/s,2026-12-05,Kisi2; gonderildi / duvar saati; kaynak kanit/kafka-olcum.log
+Z8,gerceklesen_hiz_damga,hiz=2000,1989.739,1987.437,1985.598,1987.591,mesaj/s,2026-12-05,Kisi2; offset toplami / ilk-son zaman damgasi; kaynak kanit/kafka-olcum.log
+Z8,tekrar_mesaj,hiz=2000,112,116,112,113.333,mesaj,2026-12-05,Kisi2; offset toplami - gonderildi; kaynak kanit/kafka-olcum.log
+Z8,gerceklesen_hiz_duvar,hiz=48000,25369.979,,,25369.979,olay/s,2026-12-05,Kisi2; tek deneme; sure=10; kaynak kanit/kafka-olcum.log
+Z8,saklama_disk,ortalama 6000/s,92.794,,,92.794,GB/gun,2026-12-05,Kisi2; hesap: 6000 x 179 x 86400; kopya 1; kaynak kanit/kafka-olcum.log
+Z8,saklama_disk,tepe 48000/s,742.349,,,742.349,GB/gun,2026-12-05,Kisi2; hesap: 48000 x 179 x 86400; kopya 1; kaynak kanit/kafka-olcum.log

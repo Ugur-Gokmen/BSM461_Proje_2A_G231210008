@@ -1,0 +1,773 @@
+=== P3 / Z8 Kafka olcumleri · grup G231210008 ===
+yardimci betikler repo disindadir; mesaj okuma betigi (araclar konteynerinde stdin ile):
+# araclar konteynerinde stdin'den calisir: bir offset araligini okuyup yalnizca istatistik basar
+import sys, json, zlib
+from confluent_kafka import Consumer, TopicPartition
+konu, once, sonra = sys.argv[1], json.loads(sys.argv[2]), json.loads(sys.argv[3])
+c = Consumer({"bootstrap.servers": "kafka:29092", "group.id": "p3-oku", "enable.auto.commit": False,
+              "enable.partition.eof": False})
+P = len(sonra)
+kalan = {int(b): sonra[b] - once.get(b, 0) for b in sonra}
+c.assign([TopicPartition(konu, int(b), once.get(b, 0)) for b in sonra])
+d, k, zaman, crc_ok, crc_n, bos = [], [], [], 0, 0, 0
+while sum(kalan.values()) > 0:
+    m = c.poll(10)
+    if m is None or m.error():
+        raise SystemExit(f"okuma hatasi: {m.error() if m else 'zaman asimi'}")
+    b = m.partition()
+    if kalan[b] <= 0:
+        continue
+    kalan[b] -= 1
+    d.append(len(m.value())); anahtar = m.key() or b""; k.append(len(anahtar))
+    zaman.append(m.timestamp()[1])
+    if anahtar:
+        crc_n += 1; crc_ok += (zlib.crc32(anahtar) % P) == b
+    else:
+        bos += 1
+c.close()
+print("ISTATISTIK " + json.dumps({"mesaj": len(d), "deger_ort": sum(d)/len(d), "deger_min": min(d),
+      "deger_max": max(d), "anahtar_ort": sum(k)/len(k), "zaman_aralik_s": (max(zaman)-min(zaman))/1000,
+      "crc32_uyusan": crc_ok, "crc32_denetlenen": crc_n, "bos_anahtar": bos}))
+
+=== 1) Olay boyutu (sikistirilmamis JSON) ===
+
+[2026-12-05T12:30:53Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --create --topic boyut-olcum --partitions 3 --replication-factor 1
+Created topic boyut-olcum.
+
+[2026-12-05T12:30:56Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic boyut-olcum
+boyut-olcum:0:0
+boyut-olcum:1:0
+boyut-olcum:2:0
+
+[2026-12-05T12:31:07Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu boyut-olcum --hiz 200 --sure 10
+%4|1796473858.065|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+→ Kafka 'boyut-olcum' · acks=all · idempotent=açık
+→ Kafka 'boyut-olcum' konusuna saniyede ~200 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 2.000 olay
+DUVAR 9.199
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:31:09Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic boyut-olcum
+boyut-olcum:0:373
+boyut-olcum:1:657
+boyut-olcum:2:972
+sonuc: {"rc": 0, "gonderildi": 2000, "duvar_s": 9.199, "mesaj": 2002, "deger_ort": 178.579, "deger_min": 149, "deger_max": 198, "anahtar_ort": 12.155, "zaman_aralik_s": 9.046, "crc32_uyusan": 2002, "crc32_denetlenen": 2002, "bos_anahtar": 0, "bolum_mesaj": [373, 657, 972], "offset_toplam": 2002, "oran": 1.457, "tekrar": 2, "hiz_duvar": 217.415, "hiz_damga": 221.313}
+
+[2026-12-05T12:31:13Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic boyut-olcum
+boyut-olcum:0:373
+boyut-olcum:1:657
+boyut-olcum:2:972
+
+[2026-12-05T12:31:23Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu boyut-olcum --hiz 200 --sure 10
+→ Kafka 'boyut-olcum' · acks=all · idempotent=açık
+→ Kafka 'boyut-olcum' konusuna saniyede ~200 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 2.000 olay
+DUVAR 9.118
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:31:27Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic boyut-olcum
+boyut-olcum:0:764
+boyut-olcum:1:1296
+boyut-olcum:2:1945
+sonuc: {"rc": 0, "gonderildi": 2000, "duvar_s": 9.118, "mesaj": 2003, "deger_ort": 178.544, "deger_min": 149, "deger_max": 198, "anahtar_ort": 12.125, "zaman_aralik_s": 9.042, "crc32_uyusan": 2003, "crc32_denetlenen": 2003, "bos_anahtar": 0, "bolum_mesaj": [391, 639, 973], "offset_toplam": 2003, "oran": 1.457, "tekrar": 3, "hiz_duvar": 219.346, "hiz_damga": 221.522}
+
+[2026-12-05T12:31:31Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic boyut-olcum
+boyut-olcum:0:764
+boyut-olcum:1:1296
+boyut-olcum:2:1945
+
+[2026-12-05T12:31:41Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu boyut-olcum --hiz 200 --sure 10
+→ Kafka 'boyut-olcum' · acks=all · idempotent=açık
+→ Kafka 'boyut-olcum' konusuna saniyede ~200 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 2.000 olay
+DUVAR 9.145
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:31:44Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic boyut-olcum
+boyut-olcum:0:1154
+boyut-olcum:1:1933
+boyut-olcum:2:2920
+sonuc: {"rc": 0, "gonderildi": 2000, "duvar_s": 9.145, "mesaj": 2002, "deger_ort": 178.403, "deger_min": 149, "deger_max": 198, "anahtar_ort": 12.127, "zaman_aralik_s": 9.047, "crc32_uyusan": 2002, "crc32_denetlenen": 2002, "bos_anahtar": 0, "bolum_mesaj": [390, 637, 975], "offset_toplam": 2002, "oran": 1.461, "tekrar": 2, "hiz_duvar": 218.699, "hiz_damga": 221.289}
+
+[2026-12-05T12:31:48Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --delete --topic boyut-olcum
+ortalama deger boyutu (3 tur): 178.509 bayt -> record-size = 179
+
+=== 2+6) perf-test (1 bolum), record-size=179 ===
+not: perf-test rastgele yuk uretir, sikistirma kapali; perf araclari broker ile ayni konteynerde calisir
+
+[2026-12-05T12:32:06Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --create --topic perf-test --partitions 1 --replication-factor 1
+Created topic perf-test.
+
+-- isinma kosusu (sayilmaz)
+
+[2026-12-05T12:32:12Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 500000 --record-size 179 --throughput -1 --producer-props bootstrap.servers=kafka:29092 acks=all enable.idempotence=true linger.ms=20
+500000 records sent, 143884.9 records/sec (24.56 MB/sec), 813.60 ms avg latency, 1145.00 ms max latency, 774 ms 50th, 1119 ms 95th, 1139 ms 99th, 1144 ms 99.9th.
+
+-- azami tur 1 ayar (a)
+
+[2026-12-05T12:32:17Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 500000 --record-size 179 --throughput -1 --producer-props bootstrap.servers=kafka:29092 acks=all enable.idempotence=true linger.ms=20
+500000 records sent, 233535.7 records/sec (39.87 MB/sec), 438.32 ms avg latency, 652.00 ms max latency, 465 ms 50th, 633 ms 95th, 649 ms 99th, 651 ms 99.9th.
+
+-- azami tur 1 ayar (b)
+
+[2026-12-05T12:32:22Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 500000 --record-size 179 --throughput -1 --producer-props bootstrap.servers=kafka:29092 acks=1 enable.idempotence=false linger.ms=20
+500000 records sent, 245218.2 records/sec (41.86 MB/sec), 409.94 ms avg latency, 690.00 ms max latency, 410 ms 50th, 681 ms 95th, 686 ms 99th, 690 ms 99.9th.
+
+-- azami tur 1 ayar (c)
+
+[2026-12-05T12:32:27Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 500000 --record-size 179 --throughput -1 --producer-props bootstrap.servers=kafka:29092 acks=all enable.idempotence=false linger.ms=20
+500000 records sent, 254582.5 records/sec (43.46 MB/sec), 345.10 ms avg latency, 554.00 ms max latency, 364 ms 50th, 543 ms 95th, 551 ms 99th, 553 ms 99.9th.
+
+-- azami tur 2 ayar (b)
+
+[2026-12-05T12:32:32Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 500000 --record-size 179 --throughput -1 --producer-props bootstrap.servers=kafka:29092 acks=1 enable.idempotence=false linger.ms=20
+500000 records sent, 297973.8 records/sec (50.87 MB/sec), 301.71 ms avg latency, 438.00 ms max latency, 340 ms 50th, 430 ms 95th, 436 ms 99th, 438 ms 99.9th.
+
+-- azami tur 2 ayar (c)
+
+[2026-12-05T12:32:36Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 500000 --record-size 179 --throughput -1 --producer-props bootstrap.servers=kafka:29092 acks=all enable.idempotence=false linger.ms=20
+500000 records sent, 266382.5 records/sec (45.47 MB/sec), 350.25 ms avg latency, 588.00 ms max latency, 373 ms 50th, 580 ms 95th, 582 ms 99th, 587 ms 99.9th.
+
+-- azami tur 2 ayar (a)
+
+[2026-12-05T12:32:41Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 500000 --record-size 179 --throughput -1 --producer-props bootstrap.servers=kafka:29092 acks=all enable.idempotence=true linger.ms=20
+500000 records sent, 244858.0 records/sec (41.80 MB/sec), 411.67 ms avg latency, 678.00 ms max latency, 474 ms 50th, 669 ms 95th, 677 ms 99th, 678 ms 99.9th.
+
+-- azami tur 3 ayar (c)
+
+[2026-12-05T12:32:47Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 500000 --record-size 179 --throughput -1 --producer-props bootstrap.servers=kafka:29092 acks=all enable.idempotence=false linger.ms=20
+500000 records sent, 195160.0 records/sec (33.32 MB/sec), 546.62 ms avg latency, 925.00 ms max latency, 556 ms 50th, 897 ms 95th, 908 ms 99th, 924 ms 99.9th.
+
+-- azami tur 3 ayar (a)
+
+[2026-12-05T12:32:53Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 500000 --record-size 179 --throughput -1 --producer-props bootstrap.servers=kafka:29092 acks=all enable.idempotence=true linger.ms=20
+500000 records sent, 250878.1 records/sec (42.83 MB/sec), 366.31 ms avg latency, 556.00 ms max latency, 389 ms 50th, 549 ms 95th, 554 ms 99th, 555 ms 99.9th.
+
+-- azami tur 3 ayar (b)
+
+[2026-12-05T12:32:58Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 500000 --record-size 179 --throughput -1 --producer-props bootstrap.servers=kafka:29092 acks=1 enable.idempotence=false linger.ms=20
+500000 records sent, 258531.5 records/sec (44.13 MB/sec), 339.91 ms avg latency, 527.00 ms max latency, 374 ms 50th, 511 ms 95th, 524 ms 99th, 526 ms 99.9th.
+
+-- sabit6000 tur 1 ayar (a)
+
+[2026-12-05T12:33:31Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 180000 --record-size 179 --throughput 6000 --producer-props bootstrap.servers=kafka:29092 acks=all enable.idempotence=true linger.ms=20
+29929 records sent, 5979.8 records/sec (1.02 MB/sec), 9.6 ms avg latency, 351.0 ms max latency.
+30100 records sent, 6004.4 records/sec (1.02 MB/sec), 8.6 ms avg latency, 21.0 ms max latency.
+30014 records sent, 6000.4 records/sec (1.02 MB/sec), 8.4 ms avg latency, 39.0 ms max latency.
+30014 records sent, 6000.4 records/sec (1.02 MB/sec), 8.4 ms avg latency, 22.0 ms max latency.
+30014 records sent, 6001.6 records/sec (1.02 MB/sec), 8.3 ms avg latency, 19.0 ms max latency.
+180000 records sent, 5997.6 records/sec (1.02 MB/sec), 8.57 ms avg latency, 351.00 ms max latency, 8 ms 50th, 16 ms 95th, 17 ms 99th, 25 ms 99.9th.
+
+-- sabit6000 tur 1 ayar (b)
+
+[2026-12-05T12:34:04Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 180000 --record-size 179 --throughput 6000 --producer-props bootstrap.servers=kafka:29092 acks=1 enable.idempotence=false linger.ms=20
+29929 records sent, 5983.4 records/sec (1.02 MB/sec), 9.6 ms avg latency, 402.0 ms max latency.
+30014 records sent, 6001.6 records/sec (1.02 MB/sec), 8.2 ms avg latency, 18.0 ms max latency.
+30014 records sent, 5999.2 records/sec (1.02 MB/sec), 8.2 ms avg latency, 19.0 ms max latency.
+30014 records sent, 5999.2 records/sec (1.02 MB/sec), 8.1 ms avg latency, 18.0 ms max latency.
+30014 records sent, 6001.6 records/sec (1.02 MB/sec), 8.1 ms avg latency, 18.0 ms max latency.
+180000 records sent, 5997.6 records/sec (1.02 MB/sec), 8.39 ms avg latency, 402.00 ms max latency, 8 ms 50th, 16 ms 95th, 19 ms 99th, 24 ms 99.9th.
+
+-- sabit6000 tur 1 ayar (c)
+
+[2026-12-05T12:34:37Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 180000 --record-size 179 --throughput 6000 --producer-props bootstrap.servers=kafka:29092 acks=all enable.idempotence=false linger.ms=20
+29929 records sent, 5982.2 records/sec (1.02 MB/sec), 8.8 ms avg latency, 281.0 ms max latency.
+30014 records sent, 6002.8 records/sec (1.02 MB/sec), 8.0 ms avg latency, 19.0 ms max latency.
+30014 records sent, 6000.4 records/sec (1.02 MB/sec), 8.1 ms avg latency, 20.0 ms max latency.
+30014 records sent, 6001.6 records/sec (1.02 MB/sec), 8.2 ms avg latency, 18.0 ms max latency.
+30014 records sent, 5999.2 records/sec (1.02 MB/sec), 8.0 ms avg latency, 18.0 ms max latency.
+180000 records sent, 5997.8 records/sec (1.02 MB/sec), 8.20 ms avg latency, 281.00 ms max latency, 8 ms 50th, 15 ms 95th, 17 ms 99th, 20 ms 99.9th.
+
+-- sabit6000 tur 2 ayar (b)
+
+[2026-12-05T12:35:10Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 180000 --record-size 179 --throughput 6000 --producer-props bootstrap.servers=kafka:29092 acks=1 enable.idempotence=false linger.ms=20
+29929 records sent, 5981.0 records/sec (1.02 MB/sec), 8.7 ms avg latency, 263.0 ms max latency.
+30014 records sent, 6002.8 records/sec (1.02 MB/sec), 8.1 ms avg latency, 21.0 ms max latency.
+30014 records sent, 6001.6 records/sec (1.02 MB/sec), 8.1 ms avg latency, 18.0 ms max latency.
+30014 records sent, 5999.2 records/sec (1.02 MB/sec), 8.1 ms avg latency, 20.0 ms max latency.
+30014 records sent, 6000.4 records/sec (1.02 MB/sec), 8.1 ms avg latency, 20.0 ms max latency.
+180000 records sent, 5998.2 records/sec (1.02 MB/sec), 8.22 ms avg latency, 263.00 ms max latency, 8 ms 50th, 15 ms 95th, 17 ms 99th, 18 ms 99.9th.
+
+-- sabit6000 tur 2 ayar (c)
+
+[2026-12-05T12:35:43Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 180000 --record-size 179 --throughput 6000 --producer-props bootstrap.servers=kafka:29092 acks=all enable.idempotence=false linger.ms=20
+29929 records sent, 5981.0 records/sec (1.02 MB/sec), 8.8 ms avg latency, 271.0 ms max latency.
+30100 records sent, 6002.0 records/sec (1.02 MB/sec), 8.2 ms avg latency, 19.0 ms max latency.
+30014 records sent, 6000.4 records/sec (1.02 MB/sec), 8.1 ms avg latency, 18.0 ms max latency.
+30014 records sent, 6001.6 records/sec (1.02 MB/sec), 8.2 ms avg latency, 18.0 ms max latency.
+30014 records sent, 6002.8 records/sec (1.02 MB/sec), 8.1 ms avg latency, 18.0 ms max latency.
+180000 records sent, 5998.4 records/sec (1.02 MB/sec), 8.21 ms avg latency, 271.00 ms max latency, 8 ms 50th, 15 ms 95th, 17 ms 99th, 20 ms 99.9th.
+
+-- sabit6000 tur 2 ayar (a)
+
+[2026-12-05T12:36:15Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 180000 --record-size 179 --throughput 6000 --producer-props bootstrap.servers=kafka:29092 acks=all enable.idempotence=true linger.ms=20
+29929 records sent, 5979.8 records/sec (1.02 MB/sec), 8.7 ms avg latency, 269.0 ms max latency.
+30100 records sent, 6004.4 records/sec (1.02 MB/sec), 8.5 ms avg latency, 20.0 ms max latency.
+30014 records sent, 5998.0 records/sec (1.02 MB/sec), 8.4 ms avg latency, 19.0 ms max latency.
+30014 records sent, 6002.8 records/sec (1.02 MB/sec), 8.1 ms avg latency, 19.0 ms max latency.
+30014 records sent, 6000.4 records/sec (1.02 MB/sec), 8.2 ms avg latency, 19.0 ms max latency.
+180000 records sent, 5998.4 records/sec (1.02 MB/sec), 8.34 ms avg latency, 269.00 ms max latency, 8 ms 50th, 15 ms 95th, 17 ms 99th, 19 ms 99.9th.
+
+-- sabit6000 tur 3 ayar (c)
+
+[2026-12-05T12:36:48Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 180000 --record-size 179 --throughput 6000 --producer-props bootstrap.servers=kafka:29092 acks=all enable.idempotence=false linger.ms=20
+29929 records sent, 5982.2 records/sec (1.02 MB/sec), 9.0 ms avg latency, 259.0 ms max latency.
+30100 records sent, 6002.0 records/sec (1.02 MB/sec), 8.2 ms avg latency, 18.0 ms max latency.
+30014 records sent, 6001.6 records/sec (1.02 MB/sec), 8.4 ms avg latency, 21.0 ms max latency.
+30014 records sent, 6000.4 records/sec (1.02 MB/sec), 8.4 ms avg latency, 20.0 ms max latency.
+30014 records sent, 6001.6 records/sec (1.02 MB/sec), 8.1 ms avg latency, 19.0 ms max latency.
+180000 records sent, 5998.6 records/sec (1.02 MB/sec), 8.36 ms avg latency, 259.00 ms max latency, 8 ms 50th, 15 ms 95th, 17 ms 99th, 21 ms 99.9th.
+
+-- sabit6000 tur 3 ayar (a)
+
+[2026-12-05T12:37:21Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 180000 --record-size 179 --throughput 6000 --producer-props bootstrap.servers=kafka:29092 acks=all enable.idempotence=true linger.ms=20
+29929 records sent, 5981.0 records/sec (1.02 MB/sec), 9.8 ms avg latency, 341.0 ms max latency.
+30014 records sent, 6002.8 records/sec (1.02 MB/sec), 8.2 ms avg latency, 20.0 ms max latency.
+30014 records sent, 6000.4 records/sec (1.02 MB/sec), 8.3 ms avg latency, 20.0 ms max latency.
+30014 records sent, 5998.0 records/sec (1.02 MB/sec), 8.1 ms avg latency, 19.0 ms max latency.
+30014 records sent, 6002.8 records/sec (1.02 MB/sec), 8.3 ms avg latency, 18.0 ms max latency.
+180000 records sent, 5997.8 records/sec (1.02 MB/sec), 8.44 ms avg latency, 341.00 ms max latency, 8 ms 50th, 16 ms 95th, 22 ms 99th, 37 ms 99.9th.
+
+-- sabit6000 tur 3 ayar (b)
+
+[2026-12-05T12:37:54Z] $ kafka-producer-perf-test.sh --topic perf-test --num-records 180000 --record-size 179 --throughput 6000 --producer-props bootstrap.servers=kafka:29092 acks=1 enable.idempotence=false linger.ms=20
+29929 records sent, 5981.0 records/sec (1.02 MB/sec), 8.9 ms avg latency, 295.0 ms max latency.
+30014 records sent, 6001.6 records/sec (1.02 MB/sec), 8.1 ms avg latency, 19.0 ms max latency.
+30100 records sent, 6002.0 records/sec (1.02 MB/sec), 8.2 ms avg latency, 19.0 ms max latency.
+30014 records sent, 6000.4 records/sec (1.02 MB/sec), 8.2 ms avg latency, 20.0 ms max latency.
+30014 records sent, 6002.8 records/sec (1.02 MB/sec), 8.2 ms avg latency, 19.0 ms max latency.
+180000 records sent, 5998.4 records/sec (1.02 MB/sec), 8.26 ms avg latency, 295.00 ms max latency, 8 ms 50th, 15 ms 95th, 17 ms 99th, 19 ms 99.9th.
+
+-- tuketici tur 1
+
+[2026-12-05T12:38:01Z] $ kafka-consumer-perf-test.sh --bootstrap-server kafka:29092 --topic perf-test --messages 500000
+start.time, end.time, data.consumed.in.MB, MB.sec, data.consumed.in.nMsg, nMsg.sec, rebalance.time.ms, fetch.time.ms, fetch.MB.sec, fetch.nMsg.sec
+2026-12-05 12:37:57:063, 2026-12-05 12:38:01:096, 85.4153, 21.1791, 500360, 124066.4518, 3305, 728, 117.3287, 687307.6923
+
+-- tuketici tur 2
+
+[2026-12-05T12:38:08Z] $ kafka-consumer-perf-test.sh --bootstrap-server kafka:29092 --topic perf-test --messages 500000
+start.time, end.time, data.consumed.in.MB, MB.sec, data.consumed.in.nMsg, nMsg.sec, rebalance.time.ms, fetch.time.ms, fetch.MB.sec, fetch.nMsg.sec
+2026-12-05 12:38:04:037, 2026-12-05 12:38:07:957, 85.4153, 21.7896, 500360, 127642.8571, 3282, 638, 133.8798, 784263.3229
+
+-- tuketici tur 3
+
+[2026-12-05T12:38:15Z] $ kafka-consumer-perf-test.sh --bootstrap-server kafka:29092 --topic perf-test --messages 500000
+start.time, end.time, data.consumed.in.MB, MB.sec, data.consumed.in.nMsg, nMsg.sec, rebalance.time.ms, fetch.time.ms, fetch.MB.sec, fetch.nMsg.sec
+2026-12-05 12:38:10:983, 2026-12-05 12:38:14:969, 85.4153, 21.4288, 500360, 125529.3527, 3297, 689, 123.9700, 726211.9013
+
+[2026-12-05T12:38:18Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --delete --topic perf-test
+
+=== 3) Bolum sayisi hesabi ===
+# web-loglari konu tasarimi - G231210008 (Sablon 1)
+# Olusturma (UTC): 2026-12-05T12:38:29Z
+# Kaynak olcumler: kanit/kafka-olcum.log
+# Bolum basi uretici kapasitesi (acks=all, idempotent, 3 tur ort.): 243090.6 kayit/s
+# Bolum basi tuketici kapasitesi (fetch.nMsg.sec, 3 tur ort.): 732594.3 kayit/s
+# P_hiz = ceil(48000 x 2 / min(243090.6, 732594.3)) = 1
+# Alt sinir = Spark local[*] cekirdek sayisi (nproc, spark konteyneri) = 16
+# P = max(1, 16) = 16
+# Denetim: en sicak IP payi %27,842 (kanit/bolumleme-olcum.log) -> tepe 48000'de en az 13364 kayit/s tek bolume
+# RF = 1 (kitte tek broker). Tek makine olcumu uretimi temsil etmez.
+# Bolum sayisi sonradan artirilirsa anahtar->bolum eslemesi degisir; anahtar bazli sira garantisi kirilir.
+# Yeniden olusturma (docker compose down -v sonrasi konu kendiliginden 3 bolumle acilir):
+#   kafka-topics.sh --bootstrap-server kafka:29092 --create --topic web-loglari --partitions 16 --replication-factor 1
+calisan uretici sureci sayisi: 0
+
+=== 4) Konunun yeniden olusturulmasi ===
+
+[2026-12-05T12:38:33Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --describe --topic web-loglari
+Topic: web-loglari	TopicId: P1opl1sNT7m35eMLgtn_jg	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: web-loglari	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+
+[2026-12-05T12:38:36Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari
+web-loglari:0:6
+web-loglari:1:12
+web-loglari:2:32
+
+[2026-12-05T12:38:39Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --delete --topic web-loglari
+
+[2026-12-05T12:38:44Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --create --topic web-loglari --partitions 16 --replication-factor 1
+Created topic web-loglari.
+
+[2026-12-05T12:38:47Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --describe --topic web-loglari
+Topic: web-loglari	TopicId: CYyj-ks7RVC3GZDCvsoOWw	PartitionCount: 16	ReplicationFactor: 1	Configs: 
+	Topic: web-loglari	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 3	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 4	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 5	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 6	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 7	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 8	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 9	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 10	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 11	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 12	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 13	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 14	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 15	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+
+=== 5) Gercek anahtar dagilimi ve gerceklesen hiz ===
+
+[2026-12-05T12:38:56Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --create --topic web-loglari-3b --partitions 3 --replication-factor 1
+Created topic web-loglari-3b.
+
+[2026-12-05T12:38:59Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari-3b
+web-loglari-3b:0:0
+web-loglari-3b:1:0
+web-loglari-3b:2:0
+
+[2026-12-05T12:39:59Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu web-loglari-3b --hiz 200 --sure 60
+→ Kafka 'web-loglari-3b' · acks=all · idempotent=açık
+→ Kafka 'web-loglari-3b' konusuna saniyede ~200 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 12.000 olay
+DUVAR 59.365
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:40:02Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari-3b
+web-loglari-3b:0:2296
+web-loglari-3b:1:3669
+web-loglari-3b:2:6054
+sonuc: {"rc": 0, "gonderildi": 12000, "duvar_s": 59.365, "mesaj": 12019, "deger_ort": 178.561, "deger_min": 148, "deger_max": 198, "anahtar_ort": 12.106, "zaman_aralik_s": 59.277, "crc32_uyusan": 12018, "crc32_denetlenen": 12018, "bos_anahtar": 1, "bolum_mesaj": [2296, 3669, 6054], "offset_toplam": 12019, "oran": 1.511, "tekrar": 19, "hiz_duvar": 202.139, "hiz_damga": 202.76}
+
+[2026-12-05T12:40:06Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari-3b
+web-loglari-3b:0:2296
+web-loglari-3b:1:3669
+web-loglari-3b:2:6054
+
+[2026-12-05T12:41:06Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu web-loglari-3b --hiz 200 --sure 60
+→ Kafka 'web-loglari-3b' · acks=all · idempotent=açık
+→ Kafka 'web-loglari-3b' konusuna saniyede ~200 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 12.000 olay
+DUVAR 59.394
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:41:09Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari-3b
+web-loglari-3b:0:4508
+web-loglari-3b:1:7277
+web-loglari-3b:2:12254
+sonuc: {"rc": 0, "gonderildi": 12000, "duvar_s": 59.394, "mesaj": 12020, "deger_ort": 178.543, "deger_min": 144, "deger_max": 198, "anahtar_ort": 12.091, "zaman_aralik_s": 59.294, "crc32_uyusan": 12016, "crc32_denetlenen": 12016, "bos_anahtar": 4, "bolum_mesaj": [2212, 3608, 6200], "offset_toplam": 12020, "oran": 1.547, "tekrar": 20, "hiz_duvar": 202.041, "hiz_damga": 202.719}
+
+[2026-12-05T12:41:13Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari-3b
+web-loglari-3b:0:4508
+web-loglari-3b:1:7277
+web-loglari-3b:2:12254
+
+[2026-12-05T12:42:14Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu web-loglari-3b --hiz 200 --sure 60
+→ Kafka 'web-loglari-3b' · acks=all · idempotent=açık
+→ Kafka 'web-loglari-3b' konusuna saniyede ~200 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 12.000 olay
+DUVAR 59.359
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:42:16Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari-3b
+web-loglari-3b:0:6770
+web-loglari-3b:1:10951
+web-loglari-3b:2:18339
+sonuc: {"rc": 0, "gonderildi": 12000, "duvar_s": 59.359, "mesaj": 12021, "deger_ort": 178.53, "deger_min": 145, "deger_max": 199, "anahtar_ort": 12.101, "zaman_aralik_s": 59.269, "crc32_uyusan": 12021, "crc32_denetlenen": 12021, "bos_anahtar": 0, "bolum_mesaj": [2262, 3674, 6085], "offset_toplam": 12021, "oran": 1.519, "tekrar": 21, "hiz_duvar": 202.16, "hiz_damga": 202.821}
+
+[2026-12-05T12:42:20Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari
+web-loglari:0:0
+web-loglari:1:0
+web-loglari:10:0
+web-loglari:11:0
+web-loglari:12:0
+web-loglari:13:0
+web-loglari:14:0
+web-loglari:15:0
+web-loglari:2:0
+web-loglari:3:0
+web-loglari:4:0
+web-loglari:5:0
+web-loglari:6:0
+web-loglari:7:0
+web-loglari:8:0
+web-loglari:9:0
+
+[2026-12-05T12:43:21Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu web-loglari --hiz 200 --sure 60
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~200 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 12.000 olay
+DUVAR 59.387
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:43:24Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari
+web-loglari:0:610
+web-loglari:1:3931
+web-loglari:10:757
+web-loglari:11:605
+web-loglari:12:215
+web-loglari:13:387
+web-loglari:14:605
+web-loglari:15:282
+web-loglari:2:106
+web-loglari:3:238
+web-loglari:4:454
+web-loglari:5:189
+web-loglari:6:400
+web-loglari:7:1027
+web-loglari:8:2044
+web-loglari:9:170
+sonuc: {"rc": 0, "gonderildi": 12000, "duvar_s": 59.387, "mesaj": 12020, "deger_ort": 178.541, "deger_min": 138, "deger_max": 198, "anahtar_ort": 12.108, "zaman_aralik_s": 59.295, "crc32_uyusan": 12019, "crc32_denetlenen": 12019, "bos_anahtar": 1, "bolum_mesaj": [610, 3931, 106, 238, 454, 189, 400, 1027, 2044, 170, 757, 605, 215, 387, 605, 282], "offset_toplam": 12020, "oran": 5.233, "tekrar": 20, "hiz_duvar": 202.064, "hiz_damga": 202.715}
+
+[2026-12-05T12:43:28Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari
+web-loglari:0:610
+web-loglari:1:3931
+web-loglari:10:757
+web-loglari:11:605
+web-loglari:12:215
+web-loglari:13:387
+web-loglari:14:605
+web-loglari:15:282
+web-loglari:2:106
+web-loglari:3:238
+web-loglari:4:454
+web-loglari:5:189
+web-loglari:6:400
+web-loglari:7:1027
+web-loglari:8:2044
+web-loglari:9:170
+
+[2026-12-05T12:44:28Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu web-loglari --hiz 200 --sure 60
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~200 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 12.000 olay
+DUVAR 59.376
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:44:31Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari
+web-loglari:0:1215
+web-loglari:1:7861
+web-loglari:10:1520
+web-loglari:11:1235
+web-loglari:12:425
+web-loglari:13:774
+web-loglari:14:1202
+web-loglari:15:556
+web-loglari:2:209
+web-loglari:3:466
+web-loglari:4:912
+web-loglari:5:385
+web-loglari:6:813
+web-loglari:7:2068
+web-loglari:8:4068
+web-loglari:9:331
+sonuc: {"rc": 0, "gonderildi": 12000, "duvar_s": 59.376, "mesaj": 12020, "deger_ort": 178.529, "deger_min": 145, "deger_max": 198, "anahtar_ort": 12.11, "zaman_aralik_s": 59.295, "crc32_uyusan": 12020, "crc32_denetlenen": 12020, "bos_anahtar": 0, "bolum_mesaj": [605, 3930, 103, 228, 458, 196, 413, 1041, 2024, 161, 763, 630, 210, 387, 597, 274], "offset_toplam": 12020, "oran": 5.231, "tekrar": 20, "hiz_duvar": 202.102, "hiz_damga": 202.715}
+
+[2026-12-05T12:44:35Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari
+web-loglari:0:1215
+web-loglari:1:7861
+web-loglari:10:1520
+web-loglari:11:1235
+web-loglari:12:425
+web-loglari:13:774
+web-loglari:14:1202
+web-loglari:15:556
+web-loglari:2:209
+web-loglari:3:466
+web-loglari:4:912
+web-loglari:5:385
+web-loglari:6:813
+web-loglari:7:2068
+web-loglari:8:4068
+web-loglari:9:331
+
+[2026-12-05T12:45:35Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu web-loglari --hiz 200 --sure 60
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~200 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 12.000 olay
+DUVAR 59.397
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:45:38Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari
+web-loglari:0:1817
+web-loglari:1:11806
+web-loglari:10:2283
+web-loglari:11:1860
+web-loglari:12:648
+web-loglari:13:1163
+web-loglari:14:1792
+web-loglari:15:835
+web-loglari:2:316
+web-loglari:3:699
+web-loglari:4:1345
+web-loglari:5:569
+web-loglari:6:1233
+web-loglari:7:3067
+web-loglari:8:6120
+web-loglari:9:508
+sonuc: {"rc": 0, "gonderildi": 12000, "duvar_s": 59.397, "mesaj": 12021, "deger_ort": 178.549, "deger_min": 145, "deger_max": 198, "anahtar_ort": 12.109, "zaman_aralik_s": 59.308, "crc32_uyusan": 12021, "crc32_denetlenen": 12021, "bos_anahtar": 0, "bolum_mesaj": [602, 3945, 107, 233, 433, 184, 420, 999, 2052, 177, 763, 625, 223, 389, 590, 279], "offset_toplam": 12021, "oran": 5.251, "tekrar": 21, "hiz_duvar": 202.03, "hiz_damga": 202.688}
+
+[2026-12-05T12:45:42Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --delete --topic web-loglari-3b
+
+[2026-12-05T12:45:48Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari
+web-loglari:0:1817
+web-loglari:1:11806
+web-loglari:10:2283
+web-loglari:11:1860
+web-loglari:12:648
+web-loglari:13:1163
+web-loglari:14:1792
+web-loglari:15:835
+web-loglari:2:316
+web-loglari:3:699
+web-loglari:4:1345
+web-loglari:5:569
+web-loglari:6:1233
+web-loglari:7:3067
+web-loglari:8:6120
+web-loglari:9:508
+
+[2026-12-05T12:46:19Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu web-loglari --hiz 2000 --sure 30
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~2000 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 60.000 olay
+DUVAR 30.293
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:46:22Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari
+web-loglari:0:4871
+web-loglari:1:31570
+web-loglari:10:6149
+web-loglari:11:4981
+web-loglari:12:1771
+web-loglari:13:3198
+web-loglari:14:4707
+web-loglari:15:2204
+web-loglari:2:925
+web-loglari:3:1879
+web-loglari:4:3395
+web-loglari:5:1519
+web-loglari:6:3300
+web-loglari:7:8347
+web-loglari:8:16116
+web-loglari:9:1241
+sonuc: {"rc": 0, "gonderildi": 60000, "duvar_s": 30.293, "mesaj": 60112, "deger_ort": 178.46, "deger_min": 138, "deger_max": 199, "anahtar_ort": 12.095, "zaman_aralik_s": 30.211, "crc32_uyusan": 60104, "crc32_denetlenen": 60104, "bos_anahtar": 8, "bolum_mesaj": [3054, 19764, 609, 1180, 2050, 950, 2067, 5280, 9996, 733, 3866, 3121, 1123, 2035, 2915, 1369], "offset_toplam": 60112, "oran": 5.261, "tekrar": 112, "hiz_duvar": 1980.656, "hiz_damga": 1989.739}
+
+[2026-12-05T12:46:26Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari
+web-loglari:0:4871
+web-loglari:1:31570
+web-loglari:10:6149
+web-loglari:11:4981
+web-loglari:12:1771
+web-loglari:13:3198
+web-loglari:14:4707
+web-loglari:15:2204
+web-loglari:2:925
+web-loglari:3:1879
+web-loglari:4:3395
+web-loglari:5:1519
+web-loglari:6:3300
+web-loglari:7:8347
+web-loglari:8:16116
+web-loglari:9:1241
+
+[2026-12-05T12:46:57Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu web-loglari --hiz 2000 --sure 30
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~2000 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 60.000 olay
+DUVAR 30.337
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:47:00Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari
+web-loglari:0:7954
+web-loglari:1:51349
+web-loglari:10:10032
+web-loglari:11:8072
+web-loglari:12:2915
+web-loglari:13:5244
+web-loglari:14:7611
+web-loglari:15:3561
+web-loglari:2:1556
+web-loglari:3:3070
+web-loglari:4:5468
+web-loglari:5:2465
+web-loglari:6:5348
+web-loglari:7:13601
+web-loglari:8:26065
+web-loglari:9:1978
+sonuc: {"rc": 0, "gonderildi": 60000, "duvar_s": 30.337, "mesaj": 60116, "deger_ort": 178.457, "deger_min": 138, "deger_max": 200, "anahtar_ort": 12.093, "zaman_aralik_s": 30.248, "crc32_uyusan": 60109, "crc32_denetlenen": 60109, "bos_anahtar": 7, "bolum_mesaj": [3083, 19779, 631, 1191, 2073, 946, 2048, 5254, 9949, 737, 3883, 3091, 1144, 2046, 2904, 1357], "offset_toplam": 60116, "oran": 5.264, "tekrar": 116, "hiz_duvar": 1977.783, "hiz_damga": 1987.437}
+
+[2026-12-05T12:47:04Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari
+web-loglari:0:7954
+web-loglari:1:51349
+web-loglari:10:10032
+web-loglari:11:8072
+web-loglari:12:2915
+web-loglari:13:5244
+web-loglari:14:7611
+web-loglari:15:3561
+web-loglari:2:1556
+web-loglari:3:3070
+web-loglari:4:5468
+web-loglari:5:2465
+web-loglari:6:5348
+web-loglari:7:13601
+web-loglari:8:26065
+web-loglari:9:1978
+
+[2026-12-05T12:47:36Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu web-loglari --hiz 2000 --sure 30
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~2000 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 60.000 olay
+DUVAR 30.361
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:47:38Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari
+web-loglari:0:11053
+web-loglari:1:71084
+web-loglari:10:13911
+web-loglari:11:11210
+web-loglari:12:4052
+web-loglari:13:7272
+web-loglari:14:10519
+web-loglari:15:4932
+web-loglari:2:2191
+web-loglari:3:4254
+web-loglari:4:7555
+web-loglari:5:3417
+web-loglari:6:7359
+web-loglari:7:18817
+web-loglari:8:36048
+web-loglari:9:2727
+sonuc: {"rc": 0, "gonderildi": 60000, "duvar_s": 30.361, "mesaj": 60112, "deger_ort": 178.472, "deger_min": 138, "deger_max": 200, "anahtar_ort": 12.097, "zaman_aralik_s": 30.274, "crc32_uyusan": 60104, "crc32_denetlenen": 60104, "bos_anahtar": 8, "bolum_mesaj": [3099, 19735, 635, 1184, 2087, 952, 2011, 5216, 9983, 749, 3879, 3138, 1137, 2028, 2908, 1371], "offset_toplam": 60112, "oran": 5.253, "tekrar": 112, "hiz_duvar": 1976.219, "hiz_damga": 1985.598}
+
+-- tek deneme: --hiz 48000 (gecici konu)
+
+[2026-12-05T12:47:43Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --create --topic tepe-deneme --partitions 16 --replication-factor 1
+Created topic tepe-deneme.
+
+[2026-12-05T12:47:46Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic tepe-deneme
+tepe-deneme:0:0
+tepe-deneme:1:0
+tepe-deneme:10:0
+tepe-deneme:11:0
+tepe-deneme:12:0
+tepe-deneme:13:0
+tepe-deneme:14:0
+tepe-deneme:15:0
+tepe-deneme:2:0
+tepe-deneme:3:0
+tepe-deneme:4:0
+tepe-deneme:5:0
+tepe-deneme:6:0
+tepe-deneme:7:0
+tepe-deneme:8:0
+tepe-deneme:9:0
+
+[2026-12-05T12:48:06Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu tepe-deneme --hiz 48000 --sure 10
+→ Kafka 'tepe-deneme' · acks=all · idempotent=açık
+→ Kafka 'tepe-deneme' konusuna saniyede ~48000 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 480.000 olay
+DUVAR 18.920
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:48:09Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic tepe-deneme
+tepe-deneme:0:24454
+tepe-deneme:1:157828
+tepe-deneme:10:30801
+tepe-deneme:11:25015
+tepe-deneme:12:9157
+tepe-deneme:13:16047
+tepe-deneme:14:23437
+tepe-deneme:15:10575
+tepe-deneme:2:4958
+tepe-deneme:3:10043
+tepe-deneme:4:16717
+tepe-deneme:5:7760
+tepe-deneme:6:16077
+tepe-deneme:7:41676
+tepe-deneme:8:80721
+tepe-deneme:9:5713
+sonuc: {"rc": 0, "gonderildi": 480000, "duvar_s": 18.92, "mesaj": 480979, "deger_ort": 178.427, "deger_min": 138, "deger_max": 200, "anahtar_ort": 12.102, "zaman_aralik_s": 18.828, "crc32_uyusan": 480921, "crc32_denetlenen": 480921, "bos_anahtar": 58, "bolum_mesaj": [24454, 157828, 4958, 10043, 16717, 7760, 16077, 41676, 80721, 5713, 30801, 25015, 9157, 16047, 23437, 10575], "offset_toplam": 480979, "oran": 5.25, "tekrar": 979, "hiz_duvar": 25369.979, "hiz_damga": 25545.942}
+
+[2026-12-05T12:48:15Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --delete --topic tepe-deneme
+
+=== 6b) uretici.py --acks 1 ve --idempotent-kapali (gecici konu) ===
+
+[2026-12-05T12:48:21Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --create --topic bayrak-deneme --partitions 3 --replication-factor 1
+Created topic bayrak-deneme.
+
+[2026-12-05T12:48:24Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic bayrak-deneme
+bayrak-deneme:0:0
+bayrak-deneme:1:0
+bayrak-deneme:2:0
+
+[2026-12-05T12:48:34Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu bayrak-deneme --hiz 200 --sure 10 --acks 1
+ℹ️  acks=1 ile idempotent üretici çalışmaz; kapatıldı.
+→ Kafka 'bayrak-deneme' · acks=1 · idempotent=kapalı
+→ Kafka 'bayrak-deneme' konusuna saniyede ~200 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 2.000 olay
+DUVAR 9.133
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:48:37Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic bayrak-deneme
+bayrak-deneme:0:395
+bayrak-deneme:1:627
+bayrak-deneme:2:979
+sonuc: {"rc": 0, "gonderildi": 2000, "duvar_s": 9.133, "mesaj": 2001, "deger_ort": 178.476, "deger_min": 148, "deger_max": 198, "anahtar_ort": 12.134, "zaman_aralik_s": 9.054, "crc32_uyusan": 2001, "crc32_denetlenen": 2001, "bos_anahtar": 0, "bolum_mesaj": [395, 627, 979], "offset_toplam": 2001, "oran": 1.468, "tekrar": 1, "hiz_duvar": 218.986, "hiz_damga": 221.007}
+
+[2026-12-05T12:48:41Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic bayrak-deneme
+bayrak-deneme:0:395
+bayrak-deneme:1:627
+bayrak-deneme:2:979
+
+[2026-12-05T12:48:51Z] $ python araclar/uretici.py --grup G231210008 --sablon log --konu bayrak-deneme --hiz 200 --sure 10 --idempotent-kapali
+→ Kafka 'bayrak-deneme' · acks=all · idempotent=kapalı
+→ Kafka 'bayrak-deneme' konusuna saniyede ~200 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 2.000 olay
+DUVAR 9.209
+(cikis kodu 0; ara ilerleme satirlari atlandi)
+
+[2026-12-05T12:48:54Z] $ kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic bayrak-deneme
+bayrak-deneme:0:782
+bayrak-deneme:1:1255
+bayrak-deneme:2:1967
+sonuc: {"rc": 0, "gonderildi": 2000, "duvar_s": 9.209, "mesaj": 2003, "deger_ort": 178.457, "deger_min": 148, "deger_max": 198, "anahtar_ort": 12.119, "zaman_aralik_s": 9.05, "crc32_uyusan": 2003, "crc32_denetlenen": 2003, "bos_anahtar": 0, "bolum_mesaj": [387, 628, 988], "offset_toplam": 2003, "oran": 1.48, "tekrar": 3, "hiz_duvar": 217.179, "hiz_damga": 221.326}
+
+[2026-12-05T12:48:58Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --delete --topic bayrak-deneme
+
+[2026-12-05T12:49:04Z] $ kafka-topics.sh --bootstrap-server kafka:29092 --list
+__consumer_offsets
+kit-dogrulama
+web-loglari
+
+=== Saklama (retention) ayarlari ve disk hesabi ===
+-- konu duzeyi (etkin deger ve kaynagi)
+
+[2026-12-05T12:49:08Z] $ kafka-configs.sh --bootstrap-server kafka:29092 --describe --all --entity-type topics --entity-name web-loglari  (yalnizca saklama satirlari)
+cleanup.policy=delete sensitive=false synonyms={DEFAULT_CONFIG:log.cleanup.policy=delete}
+compression.type=producer sensitive=false synonyms={DEFAULT_CONFIG:compression.type=producer}
+retention.bytes=-1 sensitive=false synonyms={DEFAULT_CONFIG:log.retention.bytes=-1}
+retention.ms=604800000 sensitive=false synonyms={}
+segment.bytes=1073741824 sensitive=false synonyms={DEFAULT_CONFIG:log.segment.bytes=1073741824}
+segment.ms=604800000 sensitive=false synonyms={}
+
+[2026-12-05T12:49:11Z] $ kafka-configs.sh --bootstrap-server kafka:29092 --describe --all --entity-type brokers --entity-name 1  (yalnizca saklama satirlari)
+compression.type=producer sensitive=false synonyms={DEFAULT_CONFIG:compression.type=producer}
+log.retention.bytes=-1 sensitive=false synonyms={DEFAULT_CONFIG:log.retention.bytes=-1}
+log.retention.hours=168 sensitive=false synonyms={DEFAULT_CONFIG:log.retention.hours=168}
+log.retention.minutes=null sensitive=false synonyms={}
+log.retention.ms=null sensitive=false synonyms={}
+log.segment.bytes=1073741824 sensitive=false synonyms={DEFAULT_CONFIG:log.segment.bytes=1073741824}
+ortalama: 6000 olay/s x 179 bayt x 86400 s = 92.8 GB/gun (kopya 1); kopya 3: 278.4 GB/gun
+tepe: 48000 olay/s x 179 bayt x 86400 s = 742.3 GB/gun (kopya 1); kopya 3: 2227.0 GB/gun
+not: yalnizca deger baytlari; anahtar, kayit basligi, indeks ve sikistirma hesaba katilmadi (1 GB = 1e9 bayt)
+
+-- saklama penceresine gore disk (ortalama 6000 olay/s, yalnizca deger baytlari)
+3 gun: 278.4 GB (kopya 1); 835.1 GB (kopya 3)
+7 gun: 649.6 GB (kopya 1); 1948.7 GB (kopya 3)
+tepe hizi 3 gun boyunca surerse: 2227.0 GB (kopya 1)
+S3 ham veri 365 gun: 33.9 TB (kopya 1, sikistirmasiz; 1 TB = 1e12 bayt)
+
+-- en sicak bolum (web-loglari, 16 bolum, 6 kosu: 200/s ve 2000/s)
+dagP tur 1: en sicak bolum payi %32.70 -> tepe 48000'de 15698 kayit/s
+dagP tur 2: en sicak bolum payi %32.70 -> tepe 48000'de 15694 kayit/s
+dagP tur 3: en sicak bolum payi %32.82 -> tepe 48000'de 15752 kayit/s
+hiz2000 tur 1: en sicak bolum payi %32.88 -> tepe 48000'de 15782 kayit/s
+hiz2000 tur 2: en sicak bolum payi %32.90 -> tepe 48000'de 15793 kayit/s
+hiz2000 tur 3: en sicak bolum payi %32.83 -> tepe 48000'de 15759 kayit/s

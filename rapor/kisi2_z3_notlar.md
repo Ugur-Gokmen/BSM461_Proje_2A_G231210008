@@ -34,7 +34,7 @@ Kaynak: log, bölüm 1.
 - `salt = pmod(xxhash64(8 ham alan), N)`: rastgele değil, deterministiktir; tekrar gönderilen olay aynı parçaya düşer.
 - N kuralı (ölçümden önce belirlendi): en yoğun IP'nin her parçası ortalama bölüm yükünün en fazla 1/4'ü olsun, `N = max(2, ceil(p×8×4))`. p = 0,27842 → N = 9.
 - N=9 sonucu 1,926: iyileşme var, ama 1,5'in altına inmedi. Duyarlılık: N=18 → 1,307, N=36 → 1,273. N=9 sonucu hedefe uydurmak için değiştirilmedi.
-- Bölüm numaraları Spark hash'i (murmur3) iledir. Kafka'nın varsayılan bölümleyicisi (murmur2) farklı dağıtır; Kafka konusundaki gerçek dağılım ayrıca ölçülecek.
+- Bölüm numaraları Spark hash'i (murmur3) iledir. Üreticimizin kullandığı librdkafka'nın varsayılan bölümleyicisi (`consistent_random`, CRC32) farklı dağıtır; Kafka'daki gerçek dağılım `rapor/kisi2_z8_kafka_notlar.md` içindedir. (`kanit/bolumleme-olcum.log` içindeki "murmur2" ifadesi Java istemcisi içindir, bu üretici için geçerli değildir.)
 
 ### Seçim
 
