@@ -62,7 +62,7 @@ def main():
     BOYUT = "s3a://ham/boyut/log/ip_bilgisi.csv"
 
     pq_df = spark.read.parquet(PARQUET)
-    boyut_df = spark.read.schema(spark_boyut_semasi()).option("header", True).csv(BOYUT)
+    boyut_df = spark.read.schema(spark_boyut_semasi()).option("header", True).csv(BOYUT).dropDuplicates(["ip"])
 
     # Isınma turu (JVM + S3A önbellek/bağlantı ısınması)
     sorgu_kur(pq_df, boyut_df, True).limit(5).collect()
