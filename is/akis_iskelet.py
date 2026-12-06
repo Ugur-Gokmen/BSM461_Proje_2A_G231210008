@@ -17,12 +17,20 @@ Diğer şablonlar (satis, iot, haber) kitteki iskelet davranışıyla çalışı
   s3a://tablolar/akis_yavas_yol/    Delta · S2 · pencere başına en yavaş ilk 10 yol
   s3a://islenmis/akis/log/          Parquet · maskeli, temiz, tekil olay akışı
   s3a://islenmis/_checkpoint/log/<sorgu>/   her sorgunun kendi checkpoint'i
+  --deney-etiketi X ile hepsi deneye özel yollara gider (bkz. yollar()).
+
+Alarm durumu (akis_alarm.alarm_durumu), update modunun geçici sonucunu kesin sonuçtan ayırır:
+  on            alarm koşulu bir yığında doğdu, pencere henüz kesinleşmedi (geçici)
+  kesin         pencere kesinleşti (bitişi ≤ watermark) ve alarm koşulu hâlâ sağlanıyor
+  geri_cekildi  pencere kesinleşti, daha önce ön alarm verilmişti, ama koşul artık sağlanmıyor
+  (boş)         hiç alarm verilmedi
 
 Bağlantılı haftalar: H3 (idempotentlik) · H10 (Kafka, ofset, teslim) · H11 (pencere, watermark, garanti)
 """
 import argparse
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -38,6 +46,28 @@ TABLO_ALARM = "s3a://tablolar/akis_alarm"
 TABLO_YOL = "s3a://tablolar/akis_yol_gecikme"
 TABLO_YAVAS = "s3a://tablolar/akis_yavas_yol"
 ANAHTAR_SUTUNLARI = ("pencere_baslangic", "pencere_bitis", "yol")
+# Bir kez verilen değer sonraki MERGE'lerde ezilmez (coalesce(hedef, yeni)).
+ILK_DEGER_KORUNAN = ("ilk_alarm_zamani", "ilk_alarm_batch_id",
+                     "alarm_durumu", "kesinlesme_zamani", "kesinlesme_batch_id")
+
+
+def yollar(etiket=None, sablon="log"):
+    """Çıktı ve checkpoint yollarını üreten TEK yer (akis_kontrol.py ve akis_referans.py da kullanır).
+    Etiket yoksa üretim yolları aynen kalır; varsa her şey deneye özel bir önekin altına gider."""
+    if etiket:
+        t = f"s3a://tablolar/akis_deney/{etiket}/"
+        return {"alarm": t + "akis_alarm", "yol": t + "akis_yol_gecikme", "yavas": t + "akis_yavas_yol",
+                "olay": f"s3a://islenmis/akis_deney/{etiket}/log/",
+                "kok": f"{CHECKPOINT_KOK}akis_deney/{etiket}/"}
+    return {"alarm": TABLO_ALARM, "yol": TABLO_YOL, "yavas": TABLO_YAVAS, "olay": OLAY_YOLU,
+            "kok": f"{CHECKPOINT_KOK}{sablon}/"}
+
+
+def olay_kimligi_ifadesi():
+    """Olayın içerik kimliği (P2 ile aynı tanım): 8 alanın dizgeleri '|' ile birleştirilip sha2-256.
+    Ham IP'yi içeren bir özettir; hiçbir çıktıya yazılmaz (KVKK). Referans betiği de bunu kullanır."""
+    from kvkk_ve_kalite import ZORUNLU_ALANLAR
+    return F.sha2(F.concat_ws("|", *[F.col(c).cast("string") for c in ZORUNLU_ALANLAR]), 256)
 
 
 def argumanlar():
@@ -65,7 +95,12 @@ def argumanlar():
     ap.add_argument("--max-offset", type=int, default=1_440_000, help="maxOffsetsPerTrigger")
     ap.add_argument("--ilerleme-dosya", default="/kit/calisma/akis_ilerleme.jsonl",
                     help="mikro-yığın ölçümlerinin yazıldığı JSONL (git dışı)")
-    return ap.parse_args()
+    # Deney koşuları üretim tablolarına ve checkpoint'ine dokunmasın diye ayrı yollar (yollar()).
+    ap.add_argument("--deney-etiketi", default=None, help="tablo, olay ve checkpoint yollarına deney öneki")
+    a = ap.parse_args()
+    if a.deney_etiketi and not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", a.deney_etiketi):
+        ap.error("--deney-etiketi yalnızca harf, rakam, _ ve - içerebilir")
+    return a
 
 
 # ═══════════════════════════════════════════ kitteki iskelet (satis, iot, haber)
@@ -172,7 +207,7 @@ def dinleyici(ilerleme):
 # ═══════════════════════════════════════════ ortak hazırlık
 def temiz_tekil_olaylar(spark, a):
     """Kafka → ayrıştır → kirliyi ayır → watermark → tekilleştir. Her sorgu kendi kopyasını kurar."""
-    from kvkk_ve_kalite import ZORUNLU_ALANLAR, spark_log_semasi, spark_temiz_kosul
+    from kvkk_ve_kalite import spark_log_semasi, spark_temiz_kosul
 
     # startingOffsets=latest yalnızca İLK başlangıçta kullanılır: sıcak yol "son 5 dakika" sorusuna
     # bakar, geçmiş soğuk yolun işidir. Yeniden başlatmada Spark checkpoint'teki offset'ten devam
@@ -192,7 +227,7 @@ def temiz_tekil_olaylar(spark, a):
         okuyucu = okuyucu.option("minPartitions", a.min_bolum)
 
     temiz = spark_temiz_kosul()
-    kimlik = F.sha2(F.concat_ws("|", *[F.col(c).cast("string") for c in ZORUNLU_ALANLAR]), 256)
+    kimlik = olay_kimligi_ifadesi()
     return (okuyucu.load()
             .select(F.from_json(F.col("value").cast("string"), spark_log_semasi()).alias("o"),
                     F.col("timestamp").alias("kafka_zamani"))
@@ -241,6 +276,10 @@ def s1_zenginlestir(df, batch_id, a):
         "son_kafka_zamani",
         F.when(alarm, F.current_timestamp()).alias("ilk_alarm_zamani"),
         F.when(alarm, F.lit(batch_id)).cast("bigint").alias("ilk_alarm_batch_id"),
+        # Update modunda her sonuç geçicidir: alarm ise 'on'. Kesinleşme kesinlestir() ile gelir.
+        F.when(alarm, F.lit("on")).cast("string").alias("alarm_durumu"),
+        F.lit(None).cast("timestamp").alias("kesinlesme_zamani"),
+        F.lit(None).cast("bigint").alias("kesinlesme_batch_id"),
         F.lit(batch_id).cast("bigint").alias("batch_id"),
         F.current_timestamp().alias("guncelleme_zamani"),
         F.to_date("pencere_baslangic").alias("tarih"),
@@ -257,16 +296,17 @@ def olay_ciktisi(olaylar):
 
 
 # ═══════════════════════════════════════════ S3 / Delta yazıcıları
-def tablolari_hazirla(spark):
+def tablolari_hazirla(spark, y):
     pencere = "pencere_baslangic TIMESTAMP, pencere_bitis TIMESTAMP, yol STRING, istek BIGINT"
     semalar = {
-        TABLO_ALARM: f"{pencere}, hata_5xx BIGINT, hata_orani DOUBLE, alarm BOOLEAN, esik DOUBLE, "
-                     "son_kafka_zamani TIMESTAMP, ilk_alarm_zamani TIMESTAMP, ilk_alarm_batch_id BIGINT, "
-                     "batch_id BIGINT, guncelleme_zamani TIMESTAMP, tarih DATE",
-        TABLO_YOL: f"{pencere}, ort_sure_ms DOUBLE, p95_sure_ms DOUBLE, ort_bayt DOUBLE, "
-                   "batch_id BIGINT, guncelleme_zamani TIMESTAMP, tarih DATE",
-        TABLO_YAVAS: f"{pencere}, sira INT, ort_sure_ms DOUBLE, p95_sure_ms DOUBLE, ort_bayt DOUBLE, "
-                     "batch_id BIGINT, guncelleme_zamani TIMESTAMP, tarih DATE",
+        y["alarm"]: f"{pencere}, hata_5xx BIGINT, hata_orani DOUBLE, alarm BOOLEAN, esik DOUBLE, "
+                    "son_kafka_zamani TIMESTAMP, ilk_alarm_zamani TIMESTAMP, ilk_alarm_batch_id BIGINT, "
+                    "alarm_durumu STRING, kesinlesme_zamani TIMESTAMP, kesinlesme_batch_id BIGINT, "
+                    "batch_id BIGINT, guncelleme_zamani TIMESTAMP, tarih DATE",
+        y["yol"]: f"{pencere}, ort_sure_ms DOUBLE, p95_sure_ms DOUBLE, ort_bayt DOUBLE, "
+                  "batch_id BIGINT, guncelleme_zamani TIMESTAMP, tarih DATE",
+        y["yavas"]: f"{pencere}, sira INT, ort_sure_ms DOUBLE, p95_sure_ms DOUBLE, ort_bayt DOUBLE, "
+                    "batch_id BIGINT, guncelleme_zamani TIMESTAMP, tarih DATE",
     }
     for yol, sema in semalar.items():
         spark.sql(f"CREATE TABLE IF NOT EXISTS delta.`{yol}` ({sema}) USING delta PARTITIONED BY (tarih)")
@@ -304,21 +344,56 @@ def en_yavas_on(df, a):
             .filter(F.col("sira") <= 10))
 
 
-def s1_delta(a, ilerleme):
+def yigin_watermark_ms(spark, sorgu_checkpoint, batch_id):
+    """Yığının watermark'ı: <checkpoint>/offsets/<batchId> dosyasındaki batchWatermarkMs.
+    Spark bunu yığın çalışmadan ÖNCE yazar; yığın yeniden çalıştırılırsa aynı değeri verir."""
+    satirlar = spark.read.text(f"{sorgu_checkpoint}offsets/{batch_id}").collect()
+    for s in satirlar:
+        m = re.search(r'"batchWatermarkMs"\s*:\s*(-?\d+)', s["value"])
+        if m:
+            return int(m.group(1))
+    return None
+
+
+def kesinlestir(spark, tablo, batch_id, wm_ms):
+    """Pencere bitişi ≤ watermark olan satırları kesinleştirir (boş yığında da çağrılır).
+    Dayanak: k yığınında geç veri eşiği önceki watermark, durum atma eşiği wm_k; yani k'dan sonra
+    bitişi ≤ wm_k olan pencereye güncelleme gelemez. Kesinleşmiş satır koşul dışı kalır → idempotent."""
+    wm = datetime.fromtimestamp(wm_ms / 1000, tz=timezone.utc)
+    sonuc = spark.sql(f"""
+        UPDATE delta.`{tablo}`
+        SET alarm_durumu = CASE WHEN alarm THEN 'kesin'
+                                WHEN ilk_alarm_zamani IS NOT NULL THEN 'geri_cekildi' END,
+            kesinlesme_zamani = current_timestamp(),
+            kesinlesme_batch_id = {int(batch_id)}
+        WHERE kesinlesme_zamani IS NULL
+          AND tarih <= DATE '{wm:%Y-%m-%d}'
+          AND pencere_bitis <= TIMESTAMP '{wm:%Y-%m-%d %H:%M:%S.%f}'""").first()
+    return int(sonuc["num_affected_rows"]) if sonuc is not None else 0
+
+
+def s1_delta(a, ilerleme, y):
     def yaz(df, batch_id):
         t0 = time.time()
+        spark = df.sparkSession
         df = s1_zenginlestir(df, batch_id, a).persist()
         satir = df.count()
         alarm = df.filter("alarm").count() if satir else 0
         if satir:
-            upsert(df, TABLO_ALARM, "s1_yeni", ilk_deger_korunan=("ilk_alarm_zamani", "ilk_alarm_batch_id"))
+            upsert(df, y["alarm"], "s1_yeni", ilk_deger_korunan=ILK_DEGER_KORUNAN)
         df.unpersist()
+        # Kesinleştirme veri içermeyen yığında da çalışır: watermark yalnızca yeni veriyle değil,
+        # veri gelmeyen yığında da ilerleyebilir.
+        t1 = time.time()
+        wm_ms = yigin_watermark_ms(spark, f"{y['kok']}akis_alarm/", batch_id)
+        kesinlesen = kesinlestir(spark, y["alarm"], batch_id, wm_ms) if wm_ms and wm_ms > 0 else 0
         ilerleme.yaz("cikti", sorgu="akis_alarm", batch=batch_id, satir=satir, alarm=alarm,
-                     yazma_ms=int((time.time() - t0) * 1000), bitis=simdi())
+                     yazma_ms=int((t1 - t0) * 1000), watermark_ms=wm_ms, kesinlesen=kesinlesen,
+                     kesinlestirme_ms=int((time.time() - t1) * 1000), bitis=simdi())
     return yaz
 
 
-def s2_delta(a, ilerleme):
+def s2_delta(a, ilerleme, y):
     def yaz(df, batch_id):
         t0 = time.time()
         df = df.select("*",
@@ -328,7 +403,7 @@ def s2_delta(a, ilerleme):
         satir = df.count()
         yazilan_ilk10 = 0
         if satir:
-            upsert(df, TABLO_YOL, "s2_yeni")
+            upsert(df, y["yol"], "s2_yeni")
             # update modunda yığında yalnızca değişen yollar vardır; ilk 10, etkilenen pencerelerin
             # BÜTÜN yollarından yeniden hesaplanır ve o pencereler tabloda değiştirilir.
             etkilenen = df.select(F.col("tarih").cast("string").alias("t"),
@@ -336,12 +411,12 @@ def s2_delta(a, ilerleme):
             tarihler = ", ".join(f"DATE '{t}'" for t in sorted({s["t"] for s in etkilenen}))
             kosul = (f"tarih IN ({tarihler}) AND "
                      f"pencere_baslangic IN ({zaman_listesi(sorted({s['p'] for s in etkilenen}))})")
-            ilk10 = (en_yavas_on(df.sparkSession.read.format("delta").load(TABLO_YOL).filter(kosul), a)
+            ilk10 = (en_yavas_on(df.sparkSession.read.format("delta").load(y["yol"]).filter(kosul), a)
                      .select("pencere_baslangic", "pencere_bitis", "yol", "istek", "sira", "ort_sure_ms",
                              "p95_sure_ms", "ort_bayt", "batch_id", "guncelleme_zamani", "tarih")
                      .coalesce(1).persist())
             yazilan_ilk10 = ilk10.count()
-            ilk10.write.format("delta").mode("overwrite").option("replaceWhere", kosul).save(TABLO_YAVAS)
+            ilk10.write.format("delta").mode("overwrite").option("replaceWhere", kosul).save(y["yavas"])
             ilk10.unpersist()
         df.unpersist()
         ilerleme.yaz("cikti", sorgu="akis_yavas_yol", batch=batch_id, satir=satir, ilk10_satir=yazilan_ilk10,
@@ -445,7 +520,8 @@ def log_akisi(a):
     kosu_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:4]
     ilerleme = Ilerleme(a.ilerleme_dosya, kosu_id)
     ilerleme.yaz("parametre", cikti=a.cikti, watermark_dk=a.watermark_dk, tetik_sn=a.tetik_sn, esik=a.esik,
-                 min_istek=a.min_istek, min_bolum=a.min_bolum, max_offset=a.max_offset)
+                 min_istek=a.min_istek, min_bolum=a.min_bolum, max_offset=a.max_offset,
+                 deney_etiketi=a.deney_etiketi)
     spark.streams.addListener(dinleyici(ilerleme))
     print(f"koşu {kosu_id} · çıktı={a.cikti} · watermark={a.watermark_dk} dk · tetik={a.tetik_sn} s · "
           f"eşik={a.esik} · min_istek={a.min_istek} · minPartitions={a.min_bolum} · "
@@ -465,13 +541,15 @@ def log_akisi(a):
     if a.cikti == "s3":
         # Teslim garantisi: offset + durum checkpoint'te, sink'ler idempotent (MERGE, replaceWhere)
         # ya da kendi işlem günlüğü olan dosya sink'i → uçtan uca tam-bir-kez ETKİSİ.
-        kok = f"{CHECKPOINT_KOK}{a.sablon}/"
-        tablolari_hazirla(spark)
-        toplulastirma_sorgusu(s1_toplulastir(temiz_tekil_olaylar(spark, a)), "akis_alarm", s1_delta(a, ilerleme), kok)
-        toplulastirma_sorgusu(s2_toplulastir(temiz_tekil_olaylar(spark, a)), "akis_yavas_yol", s2_delta(a, ilerleme), kok)
+        y = yollar(a.deney_etiketi, a.sablon)
+        kok = y["kok"]
+        print(f"yollar: {y}", flush=True)
+        tablolari_hazirla(spark, y)
+        toplulastirma_sorgusu(s1_toplulastir(temiz_tekil_olaylar(spark, a)), "akis_alarm", s1_delta(a, ilerleme, y), kok)
+        toplulastirma_sorgusu(s2_toplulastir(temiz_tekil_olaylar(spark, a)), "akis_yavas_yol", s2_delta(a, ilerleme, y), kok)
         (olay_ciktisi(temiz_tekil_olaylar(spark, a)).writeStream.queryName("olaylar")
          .outputMode("append").format("parquet").partitionBy("tarih")
-         .option("path", OLAY_YOLU)
+         .option("path", y["olay"])
          .option("checkpointLocation", f"{kok}olaylar/")
          .trigger(processingTime=tetik).start())
     else:
