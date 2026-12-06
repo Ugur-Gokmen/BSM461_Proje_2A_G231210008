@@ -1,0 +1,180 @@
+{
+  "_aciklama": "Sablon 1 Elasticsearch semasi (Z9). arama_pano/kur_es_mongo.py bu dosyayi okuyup ES'e kurar. Ad ve alan sozlesmesi: arama_pano/sozlesme.py, arama_pano/SOZLESME.md",
+
+  "ilm_politikalari": {
+    "web-loglari-saklama": {
+      "policy": {
+        "_meta": {"aciklama": "ES sicak arama katmani: 30 gun. Ham veri 365 gun S3'te (senaryo karti), ES'te tutulmaz."},
+        "phases": {
+          "hot": {"actions": {}},
+          "delete": {"min_age": "30d", "actions": {"delete": {}}}
+        }
+      }
+    },
+    "log-ozet-saklama": {
+      "policy": {
+        "_meta": {"aciklama": "Akis ozetleri (alarm, yavas yol) kucuk; 90 gun tutulur."},
+        "phases": {
+          "hot": {"actions": {}},
+          "delete": {"min_age": "90d", "actions": {"delete": {}}}
+        }
+      }
+    }
+  },
+
+  "ingest_pipelines": {
+    "web-loglari-hazirla": {
+      "description": "web-loglari-* icin varsayilan pipeline: KVKK korumasi + turetilmis alanlar",
+      "processors": [
+        {"remove": {"field": ["ip", "ip_adresi", "istemci_ip"], "ignore_missing": true,
+                    "tag": "kvkk-ham-ip-sil",
+                    "description": "KVKK emniyet kemeri: yazar yanlislikla ham IP gonderse bile indekse girmez"}},
+        {"set": {"field": "yol_sablon", "copy_from": "yol", "if": "ctx.yol != null"}},
+        {"gsub": {"field": "yol_sablon", "pattern": "/[0-9]+", "replacement": "/{id}", "ignore_missing": true,
+                  "description": "/urun/123 -> /urun/{id}: en yavas yol / en cok hata toplamalari yol sablonu uzerinden anlamli olur"}},
+        {"script": {"lang": "painless", "tag": "durum-sinifi",
+                    "source": "if (ctx.durum != null) { ctx.durum_sinifi = ((int) (((Number) ctx.durum).intValue() / 100)) + 'xx'; }"}},
+        {"script": {"lang": "painless", "tag": "ip-ag",
+                    "source": "if (ctx.ip_maskeli instanceof String && ctx.ip_maskeli.endsWith('/24')) { ctx.ip_ag = ctx.ip_maskeli.substring(0, ctx.ip_maskeli.length() - 3); }"}},
+        {"script": {"lang": "painless", "tag": "bot-mu",
+                    "source": "String a = ctx.ajan == null ? '' : ctx.ajan.toString().toLowerCase(); ctx.bot_mu = a.contains('bot') || a.contains('curl') || a.contains('spider') || a.contains('crawl');"}},
+        {"set": {"field": "es_alinma_zamani", "value": "{{{_ingest.timestamp}}}"}}
+      ],
+      "on_failure": [
+        {"set": {"field": "_index", "value": "hatali-web-loglari"}},
+        {"set": {"field": "hata_mesaji", "value": "{{{_ingest.on_failure_message}}}"}}
+      ]
+    }
+  },
+
+  "indeks_sablonlari": {
+    "web-loglari": {
+      "index_patterns": ["web-loglari-*"],
+      "priority": 200,
+      "_meta": {"sahip": "Kisi 3", "yazar": "Kisi 2 (akis) / Kisi 3 (ornek, toplu)", "surum": 1},
+      "template": {
+        "settings": {
+          "number_of_shards": 1,
+          "number_of_replicas": 0,
+          "refresh_interval": "5s",
+          "index.default_pipeline": "web-loglari-hazirla",
+          "index.lifecycle.name": "web-loglari-saklama",
+          "analysis": {
+            "tokenizer": {
+              "yol_hiyerarsi_tok": {"type": "path_hierarchy", "delimiter": "/"},
+              "yol_parca_tok": {"type": "pattern", "pattern": "[\\s/?&=#._\\-]+"},
+              "ajan_tok": {"type": "pattern", "pattern": "[^\\p{L}\\p{N}.]+"}
+            },
+            "analyzer": {
+              "yol_hiyerarsi": {"type": "custom", "tokenizer": "yol_hiyerarsi_tok", "filter": ["lowercase"]},
+              "yol_arama": {"type": "custom", "tokenizer": "keyword", "filter": ["lowercase"]},
+              "yol_parca": {"type": "custom", "tokenizer": "yol_parca_tok", "filter": ["lowercase"]},
+              "ajan_analiz": {"type": "custom", "tokenizer": "ajan_tok", "filter": ["lowercase"]}
+            },
+            "normalizer": {
+              "kucuk_harf": {"type": "custom", "filter": ["lowercase"]}
+            }
+          }
+        },
+        "mappings": {
+          "dynamic": "strict",
+          "properties": {
+            "olay_id":          {"type": "keyword"},
+            "olay_zamani":      {"type": "date", "format": "strict_date_optional_time||epoch_millis"},
+            "islem_zamani":     {"type": "date", "format": "strict_date_optional_time||epoch_millis"},
+            "es_alinma_zamani": {"type": "date"},
+            "ip_maskeli":       {"type": "keyword"},
+            "ip_ag":            {"type": "ip"},
+            "yontem":           {"type": "keyword", "normalizer": "kucuk_harf"},
+            "yol": {
+              "type": "keyword", "ignore_above": 512,
+              "fields": {
+                "hiyerarsi": {"type": "text", "analyzer": "yol_hiyerarsi", "search_analyzer": "yol_arama"},
+                "parca":     {"type": "text", "analyzer": "yol_parca"},
+                "std":       {"type": "text", "analyzer": "standard"}
+              }
+            },
+            "yol_sablon":   {"type": "keyword"},
+            "durum":        {"type": "short"},
+            "durum_sinifi": {"type": "keyword"},
+            "bayt":         {"type": "long"},
+            "sure_ms":      {"type": "float"},
+            "ajan": {
+              "type": "text", "analyzer": "ajan_analiz",
+              "fields": {
+                "keyword": {"type": "keyword", "ignore_above": 256},
+                "std":     {"type": "text", "analyzer": "standard"}
+              }
+            },
+            "bot_mu":      {"type": "boolean"},
+            "ulke":        {"type": "keyword"},
+            "kurum_turu":  {"type": "keyword"},
+            "kaynak":      {"type": "keyword"},
+            "hata_mesaji": {"type": "text"}
+          }
+        }
+      }
+    },
+
+    "log-alarmlar": {
+      "index_patterns": ["log-alarmlar-*"],
+      "priority": 200,
+      "_meta": {"sahip": "Kisi 3", "yazar": "Kisi 2 (Akis Sorusu 1)", "surum": 1},
+      "template": {
+        "settings": {
+          "number_of_shards": 1,
+          "number_of_replicas": 0,
+          "refresh_interval": "5s",
+          "index.lifecycle.name": "log-ozet-saklama"
+        },
+        "mappings": {
+          "dynamic": "strict",
+          "properties": {
+            "alarm_id":          {"type": "keyword"},
+            "pencere_baslangic": {"type": "date"},
+            "pencere_bitis":     {"type": "date"},
+            "yol":               {"type": "keyword"},
+            "toplam_istek":      {"type": "integer"},
+            "hata_5xx_sayisi":   {"type": "integer"},
+            "hata_orani":        {"type": "float"},
+            "esik":              {"type": "float"},
+            "alarm_durumu":      {"type": "keyword"},
+            "parti_id":          {"type": "long"},
+            "yazilma_zamani":    {"type": "date"}
+          }
+        }
+      }
+    },
+
+    "log-yavas-yollar": {
+      "index_patterns": ["log-yavas-yollar-*"],
+      "priority": 200,
+      "_meta": {"sahip": "Kisi 3", "yazar": "Kisi 2 (Akis Sorusu 2)", "surum": 1},
+      "template": {
+        "settings": {
+          "number_of_shards": 1,
+          "number_of_replicas": 0,
+          "refresh_interval": "5s",
+          "index.lifecycle.name": "log-ozet-saklama"
+        },
+        "mappings": {
+          "dynamic": "strict",
+          "properties": {
+            "kayit_id":          {"type": "keyword"},
+            "pencere_baslangic": {"type": "date"},
+            "pencere_bitis":     {"type": "date"},
+            "sira":              {"type": "byte"},
+            "yol":               {"type": "keyword"},
+            "istek_sayisi":      {"type": "integer"},
+            "ort_sure_ms":       {"type": "float"},
+            "p95_sure_ms":       {"type": "float"},
+            "toplam_bayt":       {"type": "long"},
+            "ort_bayt":          {"type": "float"},
+            "parti_id":          {"type": "long"},
+            "yazilma_zamani":    {"type": "date"}
+          }
+        }
+      }
+    }
+  }
+}
