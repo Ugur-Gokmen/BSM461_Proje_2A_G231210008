@@ -56,3 +56,36 @@ Z6,mongo_gecikme_S5,p99,0.089,0.086,0.09,0.088,ms,2026-12-06,"S5 tek belge (_id)
 Z6,mongo_gecikme_S4',p50,1.813,1.801,1.808,1.807,ms,2026-12-06,"S4' aynı sorgu İNDEKSSİZ (koleksiyon taraması); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
 Z6,mongo_gecikme_S4',p95,1.901,1.851,1.85,1.867,ms,2026-12-06,"S4' aynı sorgu İNDEKSSİZ (koleksiyon taraması); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
 Z6,mongo_gecikme_S4',p99,2.144,1.893,1.873,1.97,ms,2026-12-06,"S4' aynı sorgu İNDEKSSİZ (koleksiyon taraması); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z11,es_yuk,bosta_sorgu_p99,,,,33.363,ms,2026-12-06,heap 768 MB; 300 sorgu
+Z11,es_yuk,analitik_orta_ms,919.2,475.8,465.6,620.2,ms,2026-12-06,heap 768 MB; 3/3 basarili; hata yok
+Z11,es_yuk,analitik_orta_toparlanma_s,0.0,0.0,0.0,0.0,s,2026-12-06,heap 768 MB; arama istegi yeniden kabul edilene ve heap %75 altina inene kadar
+Z11,es_yuk,analitik_agir_ms,3453.1,4050.4,2939.3,3480.9,ms,2026-12-06,heap 768 MB; 0/3 basarili; 400 search_phase_execution_exception; 429 search_phase_execution_exception
+Z11,es_yuk,analitik_agir_toparlanma_s,0.0,1.0,1.0,0.7,s,2026-12-06,heap 768 MB; arama istegi yeniden kabul edilene ve heap %75 altina inene kadar
+Z11,es_yuk,1x500_belge_s,7247.2,14416.9,7874.8,9846.3,belge/s,2026-12-06,heap 768 MB; 1000000 belge/tur
+Z11,es_yuk,1x500_sorgu_p99,47.750,32.158,40.684,40.197,ms,2026-12-06,heap 768 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_yuk,1x500_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 768 MB; 1000000 belge/tur; hata yok
+Z11,es_yuk,2x2000_belge_s,15507.5,14970.5,15255.0,15244.3,belge/s,2026-12-06,heap 768 MB; 1000000 belge/tur
+Z11,es_yuk,2x2000_sorgu_p99,116.460,113.650,123.881,117.997,ms,2026-12-06,heap 768 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_yuk,2x2000_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 768 MB; 1000000 belge/tur; hata yok
+Z11,es_yuk,4x5000_belge_s,22402.6,21885.0,20530.3,21606.0,belge/s,2026-12-06,heap 768 MB; 1000000 belge/tur
+Z11,es_yuk,4x5000_sorgu_p99,212.809,224.351,264.837,233.999,ms,2026-12-06,heap 768 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_yuk,4x5000_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 768 MB; 1000000 belge/tur; hata yok
+Z11,es_yuk,8x10000_belge_s,18812.8,22969.7,24210.7,21997.8,belge/s,2026-12-06,heap 768 MB; 1000000 belge/tur
+Z11,es_yuk,8x10000_sorgu_p99,287.068,250.980,264.774,267.607,ms,2026-12-06,heap 768 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_yuk,8x10000_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 768 MB; 1000000 belge/tur; hata yok
+Z11,es_bellek,agir_sorgu_dugum_coktu,,,,1,olay,2026-12-06,"heap 256 MB; OutOfMemoryError, exit 3; request breaker 162,4>153,5 MB x2"
+Z11,es_bellek,bosta_sorgu_p99,,,,50.863,ms,2026-12-06,heap 256 MB; 300 sorgu
+Z11,es_bellek,analitik_orta_ms,960.6,521.7,450.0,644.1,ms,2026-12-06,heap 256 MB; 3/3 basarili; hata yok
+Z11,es_bellek,analitik_orta_toparlanma_s,2.1,0.0,0.0,0.7,s,2026-12-06,heap 256 MB; arama istegi yeniden kabul edilene ve heap %75 altina inene kadar
+Z11,es_bellek,1x500_belge_s,9136.0,7558.8,9745.0,8813.3,belge/s,2026-12-06,heap 256 MB; 1000000 belge/tur
+Z11,es_bellek,1x500_sorgu_p99,50.182,42.343,39.496,44.007,ms,2026-12-06,heap 256 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_bellek,1x500_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 256 MB; 1000000 belge/tur; hata yok
+Z11,es_bellek,2x2000_belge_s,35091.5,33593.8,33364.0,34016.4,belge/s,2026-12-06,heap 256 MB; 1000000 belge/tur
+Z11,es_bellek,2x2000_sorgu_p99,53.296,58.535,54.862,55.564,ms,2026-12-06,heap 256 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_bellek,2x2000_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 256 MB; 1000000 belge/tur; hata yok
+Z11,es_bellek,4x5000_belge_s,41908.2,27375.9,16783.5,28689.2,belge/s,2026-12-06,heap 256 MB; 1000000 belge/tur
+Z11,es_bellek,4x5000_sorgu_p99,147.831,215.248,273.404,212.161,ms,2026-12-06,heap 256 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_bellek,4x5000_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 256 MB; 1000000 belge/tur; hata yok
+Z11,es_bellek,8x10000_belge_s,13366.2,15069.5,14019.8,14151.8,belge/s,2026-12-06,heap 256 MB; 1000000 belge/tur
+Z11,es_bellek,8x10000_sorgu_p99,408.342,357.689,375.680,380.571,ms,2026-12-06,heap 256 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_bellek,8x10000_basarisiz_yazim,310000,250000,280000,280000.0,belge,2026-12-06,heap 256 MB; 1000000 belge/tur; 429 ApiError x840000

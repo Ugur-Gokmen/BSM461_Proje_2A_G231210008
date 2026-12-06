@@ -68,6 +68,26 @@ docker compose exec araclar python analiz/toplu_grafikler.py
 Çıktılar `kanit/grafik-1.png`, `kanit/grafik-2.png`, bunların tabloları (`grafik-*-tablo.csv`) ve
 `kanit/grafik-bulgular.txt`. Bulgu cümleleri veriden hesaplanır, rapora doğrudan alınabilir.
 
+## 6. Z11: ES kırılma deneyi (yazma yükü + bellek baskısı)
+
+Panodaki `web-loglari-*` verisine dokunmaz; yazma ayrı `z11-es-deney` indeksine yapılır ve sonunda silinir.
+Tur başına 1.000.000 belge × 3 tur × 4 seviye, yaklaşık 10 dk/faz.
+
+```bash
+# A: normal heap (768 MB)
+docker compose exec araclar python -u analiz/z11_es_kirilma.py --asama yuk --adet 1000000
+
+# B: heap 256 MB. ES_JAVA_OPTS'u -Xms256m -Xmx256m yapan bir override ile ES'i yeniden başlatın.
+# Ağır sorgu bu bellekte düğümü OOM ile öldürüyor (B0), bu yüzden yazma ölçümünde atlanır.
+docker compose exec araclar python -u analiz/z11_es_kirilma.py --asama bellek --agir-atla --adet 1000000
+
+# Sonra ES'i normal heap ile yeniden başlatın. Yalnızca raporu yeniden üretmek için:
+docker compose exec araclar python analiz/z11_es_kirilma.py --rapor
+```
+
+Çıktılar: `kanit/kirilma-deneyi-es.{json,txt,png}`, `kanit/kirilma-deneyi-es-log.txt` (ES günlüğü alıntısı) ve
+`kanit/olcumler.csv` içindeki `Z11,es_*` satırları.
+
 ## Testler
 
 ```bash

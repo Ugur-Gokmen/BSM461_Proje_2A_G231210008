@@ -1,0 +1,83 @@
+====================================================================================================
+Z11 KIRILMA DENEYİ 4: ELASTICSEARCH YAZMA YÜKÜ VE BELLEK BASKISI (bsm461-es)
+Grup: G231210008 · Şablon: log · Kişi 3 · betik: analiz/z11_es_kirilma.py · ham sonuç: kirilma-deneyi-es.json
+====================================================================================================
+
+Düzenek: yazma ayrı deney indeksine (z11-es-deney, web-loglari şablonunun mapping/analizör/pipeline
+ayarlarıyla) yapıldı; panodaki web-loglari-* verisine dokunulmadı, deney sonunda indeks silindi.
+Yazarken arka planda servis sorgusu (son 3 gün 5xx + yol şablonu kırılımı + p95) web-loglari-* üzerinde
+art arda çalıştırılıp gecikmesi ölçüldü. Senaryo kartı sınırı: p99 ≤ 200 ms. İstemci yeniden
+denemesi kapalı (max_retries=0): reddedilen istek gizlenmeden sayılır.
+
+A. NORMAL BELLEK (heap 768 MB) — yazma yükü basamakları
+----------------------------------------------------------------------------------------------------
+ES 8.15.3 · web-loglari-* 2.988.079 belge · kaynak 2026-12-05 (213.448 belge) · tur başına 1.000.000 belge · 3 tur · 2026-12-06T14:27:26+00:00
+Boşta servis sorgusu (300 kez): p50 16,4 · p95 26,9 · p99 33,4 ms
+Analitik sorgu (14 gün, date_histogram + percentiles + cardinality):
+  orta  (1h kova)     919 ms · başarılı, 336 kova · hemen ardından başka istek: kabul · toparlanma 0,0 s · sigorta - · heap 21%
+  orta  (1h kova)     476 ms · başarılı, 336 kova · hemen ardından başka istek: kabul · toparlanma 0,0 s · sigorta - · heap 68%
+  orta  (1h kova)     466 ms · başarılı, 336 kova · hemen ardından başka istek: kabul · toparlanma 0,0 s · sigorta - · heap 68%
+  agir  (1m kova)   3.453 ms · HATA 400 search_phase_execution_exception · hemen ardından başka istek: kabul · toparlanma 0,0 s · sigorta parent:5 · heap 29%
+  agir  (1m kova)   4.050 ms · HATA 429 search_phase_execution_exception · hemen ardından başka istek: 429 circuit_breaking_exception · toparlanma 1,0 s · sigorta parent:6 · heap 52%
+  agir  (1m kova)   2.939 ms · HATA 429 search_phase_execution_exception · hemen ardından başka istek: 429 circuit_breaking_exception · toparlanma 1,0 s · sigorta parent:3 · heap 20%
+
+yazıcı×parti  belge/s (3 tur)                 başarısız sorgu p99 ms (3 tur)         p99≤200  yazma reddi baskı reddi sigorta    hata türleri
+1×500         7.247 / 14.417 / 7.875                  0 47,8 / 32,2 / 40,7           EVET               0           0 -          -
+2×2000        15.507 / 14.971 / 15.255                0 116,5 / 113,7 / 123,9        EVET               0           0 -          -
+4×5000        22.403 / 21.885 / 20.530                0 212,8 / 224,4 / 264,8        HAYIR              0           0 -          -
+8×10000       18.813 / 22.970 / 24.211                0 287,1 / 251,0 / 264,8        HAYIR              0           0 -          -
+Deney indeksindeki belge (silinmeden önce): 12000000
+
+B0. KISILMIŞ BELLEK (heap 256 MB) — ağır analitik sorgu: DÜĞÜM ÇÖKTÜ
+----------------------------------------------------------------------------------------------------
+Orta sorgu (1 saatlik kova) ×3: 279,1 / 111,3 / 91,1 ms, başarılı (336 kova), heap %70.
+Ağır sorgu (1 dakikalık kova): 972 ms sonra bağlantı koptu — ConnectionError (süreç öldü).
+2 deneme daha ConnectionError; ES kendiliğinden geri gelmedi (restart: no).
+Düğüm 2026-12-06T14:05:26Z başladı, 2026-12-06T14:05:49.897Z çıkış kodu 3 ile kapandı (Docker OOM-kill değil, JVM'in kendisi).
+ES günlüğü (kirilma-deneyi-es-log.txt):
+  [request] New used memory 170333616 [162.4mb] for data of [<reused_arrays>] would be larger than configured breaker: 161061273 [153.5mb], breaking
+  [request] New used memory 170296528 [162.4mb] for data of [<reused_arrays>] would be larger than configured breaker: 161061273 [153.5mb], breaking
+  java.lang.OutOfMemoryError: Java heap space
+  Heap dump file created [346123125 bytes in 0.626 secs]
+  Terminating due to java.lang.OutOfMemoryError: Java heap space
+  ERROR: Elasticsearch exited unexpectedly, with exit code 3
+Yorum: request sigortası (heap'in %60'ı = 153,5 MB) iki kez devreye girdi, ama aynı anda çalışan diğer
+parçalar ve sabit yükler (segment, önbellek) 256 MB'lık heap'i doldurdu; sigorta yalnızca tahmin ettiği
+ayrımları sayar. 768 MB'ta aynı sorgu 429 ile geri çevrilip 2–3 s'de toparlanırken, 256 MB'ta tüm servis
+(yazma + okuma + Kibana) elle yeniden başlatılana kadar kapalı kaldı.
+
+B. KISILMIŞ BELLEK (heap 256 MB) — aynı yük, bellek baskısı altında
+----------------------------------------------------------------------------------------------------
+ES 8.15.3 · web-loglari-* 2.988.079 belge · kaynak 2026-12-05 (213.448 belge) · tur başına 1.000.000 belge · 3 tur · 2026-12-06T14:42:30+00:00
+Boşta servis sorgusu (300 kez): p50 17,9 · p95 31,2 · p99 50,9 ms
+Analitik sorgu (14 gün, date_histogram + percentiles + cardinality): — ağır sorgu atlandı (bu bellekte düğümü öldürdüğü B0'da görüldü)
+  orta  (1h kova)     961 ms · başarılı, 336 kova · hemen ardından başka istek: kabul · toparlanma 2,1 s · sigorta - · heap 41%
+  orta  (1h kova)     522 ms · başarılı, 336 kova · hemen ardından başka istek: kabul · toparlanma 0,0 s · sigorta - · heap 41%
+  orta  (1h kova)     450 ms · başarılı, 336 kova · hemen ardından başka istek: kabul · toparlanma 0,0 s · sigorta - · heap 64%
+
+yazıcı×parti  belge/s (3 tur)                 başarısız sorgu p99 ms (3 tur)         p99≤200  yazma reddi baskı reddi sigorta    hata türleri
+1×500         9.136 / 7.559 / 9.745                   0 50,2 / 42,3 / 39,5           EVET               0           0 -          -
+2×2000        35.092 / 33.594 / 33.364                0 53,3 / 58,5 / 54,9           EVET               0           0 -          -
+4×5000        41.908 / 27.376 / 16.783                0 147,8 / 215,2 / 273,4        HAYIR              0           0 -          -
+8×10000       13.366 / 15.069 / 14.020          840.000 408,3 / 357,7 / 375,7        HAYIR              0          84 -          429 ApiError ×840000
+Deney indeksindeki belge (silinmeden önce): 11160000
+
+SONUÇ — KIRILMA NOKTALARI
+----------------------------------------------------------------------------------------------------
+1. Sürekli yazma tavanı (seviye ortalamalarının en yükseği): 21.998 belge/s (768 MB), 34.016 belge/s (256 MB).
+   Z1'deki tepe ihtiyacı 48.000 olay/s: tek düğüm ES sürekli yükte bunun altında kalıyor → ES katmanı
+   Kafka'dan doğrudan değil, tampon + toplu (bulk) yazıcıyla beslenmeli ya da düğüm/shard sayısı artmalı.
+   (100.000 belgelik kısa turlarda 100k+ belge/s görülmüştü; o hız yalnızca bellekteki indeksleme
+   tamponunu ölçüyordu — birleştirme (merge) ve refresh maliyeti sürekli yükte ortaya çıkıyor.)
+2. Okuma tarafı: yazarken servis sorgusu p99 ≤ 200 ms sınırı ilk kez 4×5000 (768 MB) ve 4×5000 (256 MB)
+   seviyesinde aşıldı: yazma eşzamanlılığını artırmak okuma gecikmesini doğrudan büyütüyor.
+3. Ağır analitik sorgu (14 gün × 1 dk kova): 768 MB'ta parent sigortası devreye girip 429 döndü, düğüm 1–3 s'de
+   toparlandı (kontrollü bozulma). 256 MB'ta sigorta yetmedi, JVM OutOfMemoryError ile düğüm kapandı
+   (kontrolsüz bozulma: yazma + okuma + Kibana tamamen durdu, elle yeniden başlatma gerekti).
+4. 256 MB + 8×10.000: indexing_pressure sınırı (heap'in %10'u ≈ 25,6 MB) aşıldı; 1.000.000 belgelik 3 turda 840.000 belge 429 ile reddedildi
+   (8×10.000 seviyesinin %28'i; tüm B fazında %7,0).
+   İstemci yeniden denemesi kapalı olduğu için bunlar gerçek veri kaybı; üretimde geri çekilmeli (backoff)
+   yeniden deneme + Kafka offset'ini ancak başarılı bulk sonrası ilerletme gerekiyor.
+Not: A ve B aynı dizüstünde art arda koşuldu; düşük seviyelerde belge/s turdan tura ±%50 oynuyor (Docker VM,
+arka plan merge'leri). Karşılaştırmada mutlak hızdan çok ret/çökme/p99-sınırı olaylarına bakılmalı.
+

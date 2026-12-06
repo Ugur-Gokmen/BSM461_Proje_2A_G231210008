@@ -1,0 +1,760 @@
+{
+ "yuk": {
+  "asama": "yuk",
+  "tarih": "2026-12-06T14:27:26+00:00",
+  "es_surum": "8.15.3",
+  "heap_mb": 768,
+  "web_loglari_belge": 2988079,
+  "adet_tur": 1000000,
+  "tekrar": 3,
+  "kaynak_gun": "2026-12-05",
+  "kaynak_belge": 213448,
+  "bosta": {
+   "p50": 16.352312499975596,
+   "p95": 26.860420499997424,
+   "p99": 33.36332259025307,
+   "adet": 300
+  },
+  "agir_atlandi": false,
+  "agir_sorgu": [
+   {
+    "tur": "orta",
+    "aralik": "1h",
+    "ms": 919.1842919999544,
+    "kova": 336,
+    "hemen_sonra": "kabul",
+    "toparlanma_s": 0.0,
+    "sayac": {
+     "yazma_reddi": 0,
+     "arama_reddi": 0,
+     "sigorta": {},
+     "baski_reddi": 0,
+     "gc_eski": 0,
+     "heap_son_yuzde": 21
+    }
+   },
+   {
+    "tur": "orta",
+    "aralik": "1h",
+    "ms": 475.8303749999868,
+    "kova": 336,
+    "hemen_sonra": "kabul",
+    "toparlanma_s": 0.0,
+    "sayac": {
+     "yazma_reddi": 0,
+     "arama_reddi": 0,
+     "sigorta": {},
+     "baski_reddi": 0,
+     "gc_eski": 0,
+     "heap_son_yuzde": 68
+    }
+   },
+   {
+    "tur": "orta",
+    "aralik": "1h",
+    "ms": 465.55145899992567,
+    "kova": 336,
+    "hemen_sonra": "kabul",
+    "toparlanma_s": 0.0,
+    "sayac": {
+     "yazma_reddi": 0,
+     "arama_reddi": 0,
+     "sigorta": {},
+     "baski_reddi": 0,
+     "gc_eski": 0,
+     "heap_son_yuzde": 68
+    }
+   },
+   {
+    "tur": "agir",
+    "aralik": "1m",
+    "ms": 3453.137835000234,
+    "hata": "400 search_phase_execution_exception",
+    "hemen_sonra": "kabul",
+    "toparlanma_s": 0.0,
+    "sayac": {
+     "yazma_reddi": 0,
+     "arama_reddi": 0,
+     "sigorta": {
+      "parent": 5
+     },
+     "baski_reddi": 0,
+     "gc_eski": 2,
+     "heap_son_yuzde": 29
+    }
+   },
+   {
+    "tur": "agir",
+    "aralik": "1m",
+    "ms": 4050.4405439996845,
+    "hata": "429 search_phase_execution_exception",
+    "hemen_sonra": "429 circuit_breaking_exception",
+    "toparlanma_s": 1.0,
+    "sayac": {
+     "yazma_reddi": 0,
+     "arama_reddi": 0,
+     "sigorta": {
+      "parent": 6
+     },
+     "baski_reddi": 0,
+     "gc_eski": 8,
+     "heap_son_yuzde": 52
+    }
+   },
+   {
+    "tur": "agir",
+    "aralik": "1m",
+    "ms": 2939.25450200004,
+    "hata": "429 search_phase_execution_exception",
+    "hemen_sonra": "429 circuit_breaking_exception",
+    "toparlanma_s": 1.0,
+    "sayac": {
+     "yazma_reddi": 0,
+     "arama_reddi": 0,
+     "sigorta": {
+      "parent": 3
+     },
+     "baski_reddi": 0,
+     "gc_eski": 5,
+     "heap_son_yuzde": 20
+    }
+   }
+  ],
+  "seviyeler": [
+   {
+    "is_parcacigi": 1,
+    "parti": 500,
+    "turlar": [
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 137.98461410499976,
+      "belge_s": 7247.184814671057,
+      "hatalar": {},
+      "sorgu_adet": 7720,
+      "sorgu_p50": 15.485063000141963,
+      "sorgu_p95": 31.620903849943716,
+      "sorgu_p99": 47.75003694019698,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 80
+      }
+     },
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 69.36309569800005,
+      "belge_s": 14416.888259340378,
+      "hatalar": {},
+      "sorgu_adet": 7174,
+      "sorgu_p50": 6.964436999851387,
+      "sorgu_p95": 23.16152939997665,
+      "sorgu_p99": 32.157827480014184,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 76
+      }
+     },
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 126.987319974,
+      "belge_s": 7874.801989716334,
+      "hatalar": {},
+      "sorgu_adet": 7761,
+      "sorgu_p50": 14.487791999727051,
+      "sorgu_p95": 27.996750000056636,
+      "sorgu_p99": 40.684475199759476,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 42
+      }
+     }
+    ]
+   },
+   {
+    "is_parcacigi": 2,
+    "parti": 2000,
+    "turlar": [
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 64.48504602799994,
+      "belge_s": 15507.471291340813,
+      "hatalar": {},
+      "sorgu_adet": 2431,
+      "sorgu_p50": 19.186582999736856,
+      "sorgu_p95": 58.02341649996379,
+      "sorgu_p99": 116.45987119982227,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 46
+      }
+     },
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 66.79788890500004,
+      "belge_s": 14970.532997265827,
+      "hatalar": {},
+      "sorgu_adet": 2487,
+      "sorgu_p50": 20.286749999741005,
+      "sorgu_p95": 58.41569199992587,
+      "sorgu_p99": 113.65002885982884,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 35
+      }
+     },
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 65.55236994699999,
+      "belge_s": 15254.9785890047,
+      "hatalar": {},
+      "sorgu_adet": 2395,
+      "sorgu_p50": 19.941332999678707,
+      "sorgu_p95": 61.245608199988105,
+      "sorgu_p99": 123.88090550014563,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 84
+      }
+     }
+    ]
+   },
+   {
+    "is_parcacigi": 4,
+    "parti": 5000,
+    "turlar": [
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 44.63759668700004,
+      "belge_s": 22402.639797389304,
+      "hatalar": {},
+      "sorgu_adet": 732,
+      "sorgu_p50": 48.8599789998716,
+      "sorgu_p95": 162.01205000006678,
+      "sorgu_p99": 212.80870755978455,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 41
+      }
+     },
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 45.693459688000075,
+      "belge_s": 21884.970121065664,
+      "hatalar": {},
+      "sorgu_adet": 725,
+      "sorgu_p50": 51.39954200012653,
+      "sorgu_p95": 165.6926998000017,
+      "sorgu_p99": 224.35127192020445,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 72
+      }
+     },
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 48.70850052099968,
+      "belge_s": 20530.29736706574,
+      "hatalar": {},
+      "sorgu_adet": 773,
+      "sorgu_p50": 50.078750000011496,
+      "sorgu_p95": 160.68735860008016,
+      "sorgu_p99": 264.8369980001553,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 40
+      }
+     }
+    ]
+   },
+   {
+    "is_parcacigi": 8,
+    "parti": 10000,
+    "turlar": [
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 53.15527994000013,
+      "belge_s": 18812.806575918064,
+      "hatalar": {},
+      "sorgu_adet": 785,
+      "sorgu_p50": 50.17020900004354,
+      "sorgu_p95": 211.91231699995072,
+      "sorgu_p99": 287.06784171965404,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 44
+      }
+     },
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 43.535608563000096,
+      "belge_s": 22969.70303178159,
+      "hatalar": {},
+      "sorgu_adet": 688,
+      "sorgu_p50": 47.948458500286506,
+      "sorgu_p95": 187.25005009971483,
+      "sorgu_p99": 250.98048874978755,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 77
+      }
+     },
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 41.30397681099976,
+      "belge_s": 24210.743788082113,
+      "hatalar": {},
+      "sorgu_adet": 621,
+      "sorgu_p50": 48.474457999873266,
+      "sorgu_p95": 195.63758399999642,
+      "sorgu_p99": 264.7739415996511,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 66
+      }
+     }
+    ]
+   }
+  ],
+  "deney_indeksi_belge": 12000000
+ },
+ "bellek_cokme": {
+  "aciklama": "heap 256 MB ile ilk B koşusu: ağır analitik sorguda ES süreci OutOfMemoryError ile kapandı",
+  "heap_mb": 256,
+  "es_surum": "8.15.3",
+  "web_loglari_belge": 2988079,
+  "dugum_baslangic_utc": "2026-12-06T14:05:26Z",
+  "dugum_bitis_utc": "2026-12-06T14:05:49.897Z",
+  "cikis_kodu": 3,
+  "docker_oomkilled": false,
+  "orta_ms": [
+   279.1,
+   111.3,
+   91.1
+  ],
+  "orta_kova": 336,
+  "orta_heap_yuzde": 70,
+  "agir_ilk_ms": 971.7,
+  "agir_hata": "ConnectionError (süreç öldü)",
+  "agir_sonraki": "2 deneme daha ConnectionError; ES kendiliğinden geri gelmedi (restart: no)",
+  "es_log": [
+   "[request] New used memory 170333616 [162.4mb] for data of [<reused_arrays>] would be larger than configured breaker: 161061273 [153.5mb], breaking",
+   "[request] New used memory 170296528 [162.4mb] for data of [<reused_arrays>] would be larger than configured breaker: 161061273 [153.5mb], breaking",
+   "java.lang.OutOfMemoryError: Java heap space",
+   "Heap dump file created [346123125 bytes in 0.626 secs]",
+   "Terminating due to java.lang.OutOfMemoryError: Java heap space",
+   "ERROR: Elasticsearch exited unexpectedly, with exit code 3"
+  ]
+ },
+ "bellek": {
+  "asama": "bellek",
+  "tarih": "2026-12-06T14:42:30+00:00",
+  "es_surum": "8.15.3",
+  "heap_mb": 256,
+  "web_loglari_belge": 2988079,
+  "adet_tur": 1000000,
+  "tekrar": 3,
+  "kaynak_gun": "2026-12-05",
+  "kaynak_belge": 213448,
+  "bosta": {
+   "p50": 17.91260400000283,
+   "p95": 31.150687200215557,
+   "p99": 50.86266450008223,
+   "adet": 300
+  },
+  "agir_atlandi": true,
+  "agir_sorgu": [
+   {
+    "tur": "orta",
+    "aralik": "1h",
+    "ms": 960.5872090000958,
+    "kova": 336,
+    "hemen_sonra": "kabul",
+    "toparlanma_s": 2.1,
+    "sayac": {
+     "yazma_reddi": 0,
+     "arama_reddi": 0,
+     "sigorta": {},
+     "baski_reddi": 0,
+     "gc_eski": 0,
+     "heap_son_yuzde": 41
+    }
+   },
+   {
+    "tur": "orta",
+    "aralik": "1h",
+    "ms": 521.7004170003747,
+    "kova": 336,
+    "hemen_sonra": "kabul",
+    "toparlanma_s": 0.0,
+    "sayac": {
+     "yazma_reddi": 0,
+     "arama_reddi": 0,
+     "sigorta": {},
+     "baski_reddi": 0,
+     "gc_eski": 0,
+     "heap_son_yuzde": 41
+    }
+   },
+   {
+    "tur": "orta",
+    "aralik": "1h",
+    "ms": 449.9655009999515,
+    "kova": 336,
+    "hemen_sonra": "kabul",
+    "toparlanma_s": 0.0,
+    "sayac": {
+     "yazma_reddi": 0,
+     "arama_reddi": 0,
+     "sigorta": {},
+     "baski_reddi": 0,
+     "gc_eski": 0,
+     "heap_son_yuzde": 64
+    }
+   }
+  ],
+  "seviyeler": [
+   {
+    "is_parcacigi": 1,
+    "parti": 500,
+    "turlar": [
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 109.45765313099992,
+      "belge_s": 9135.953233011409,
+      "hatalar": {},
+      "sorgu_adet": 7058,
+      "sorgu_p50": 13.634853999974439,
+      "sorgu_p95": 33.34716075014511,
+      "sorgu_p99": 50.18205930991829,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 69
+      }
+     },
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 132.29549543599978,
+      "belge_s": 7558.836351187537,
+      "hatalar": {},
+      "sorgu_adet": 7449,
+      "sorgu_p50": 16.041083999880357,
+      "sorgu_p95": 30.426667200026717,
+      "sorgu_p99": 42.342516479984646,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 68
+      }
+     },
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 102.61668508799994,
+      "belge_s": 9745.003935202547,
+      "hatalar": {},
+      "sorgu_adet": 7399,
+      "sorgu_p50": 12.143250000008265,
+      "sorgu_p95": 28.57443750008316,
+      "sorgu_p99": 39.495556479887476,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 75
+      }
+     }
+    ]
+   },
+   {
+    "is_parcacigi": 2,
+    "parti": 2000,
+    "turlar": [
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 28.496922680000353,
+      "belge_s": 35091.50834387524,
+      "hatalar": {},
+      "sorgu_adet": 2358,
+      "sorgu_p50": 8.88595800006442,
+      "sorgu_p95": 26.623918700033755,
+      "sorgu_p99": 53.29600111982012,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 68
+      }
+     },
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 29.76742126299996,
+      "belge_s": 33593.773245080214,
+      "hatalar": {},
+      "sorgu_adet": 2468,
+      "sorgu_p50": 8.883479499900204,
+      "sorgu_p95": 26.77038770004857,
+      "sorgu_p99": 58.534881329715006,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 79
+      }
+     },
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 29.972428972000216,
+      "belge_s": 33363.995988919836,
+      "hatalar": {},
+      "sorgu_adet": 2606,
+      "sorgu_p50": 8.697375000110696,
+      "sorgu_p95": 25.18527100016854,
+      "sorgu_p99": 54.861664249938066,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 57
+      }
+     }
+    ]
+   },
+   {
+    "is_parcacigi": 4,
+    "parti": 5000,
+    "turlar": [
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 23.86166176100005,
+      "belge_s": 41908.2296118378,
+      "hatalar": {},
+      "sorgu_adet": 789,
+      "sorgu_p50": 21.643667000262212,
+      "sorgu_p95": 107.85277480008517,
+      "sorgu_p99": 147.83101591991002,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 2,
+       "heap_son_yuzde": 84
+      }
+     },
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 36.52848880800002,
+      "belge_s": 27375.892970995075,
+      "hatalar": {},
+      "sorgu_adet": 819,
+      "sorgu_p50": 34.17670900034864,
+      "sorgu_p95": 106.36390390018278,
+      "sorgu_p99": 215.2477669998281,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 1,
+       "heap_son_yuzde": 69
+      }
+     },
+     {
+      "basarili": 1000000,
+      "basarisiz": 0,
+      "sure_s": 59.582431111000005,
+      "belge_s": 16783.470921772805,
+      "hatalar": {},
+      "sorgu_adet": 875,
+      "sorgu_p50": 54.969083000287355,
+      "sorgu_p95": 191.63480360016354,
+      "sorgu_p99": 273.403596259859,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 0,
+       "gc_eski": 0,
+       "heap_son_yuzde": 82
+      }
+     }
+    ]
+   },
+   {
+    "is_parcacigi": 8,
+    "parti": 10000,
+    "turlar": [
+     {
+      "basarili": 690000,
+      "basarisiz": 310000,
+      "sure_s": 51.622804606000045,
+      "belge_s": 13366.185841049835,
+      "hatalar": {
+       "429 ApiError": 310000
+      },
+      "sorgu_adet": 502,
+      "sorgu_p50": 75.31602099993506,
+      "sorgu_p95": 317.59917229971956,
+      "sorgu_p99": 408.34230958975695,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 31,
+       "gc_eski": 18,
+       "heap_son_yuzde": 76
+      }
+     },
+     {
+      "basarili": 750000,
+      "basarisiz": 250000,
+      "sure_s": 49.76942935599982,
+      "belge_s": 15069.491647880142,
+      "hatalar": {
+       "429 ApiError": 250000
+      },
+      "sorgu_adet": 518,
+      "sorgu_p50": 71.1951460000364,
+      "sorgu_p95": 284.10999020031795,
+      "sorgu_p99": 357.6889626399587,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 25,
+       "gc_eski": 18,
+       "heap_son_yuzde": 79
+      }
+     },
+     {
+      "basarili": 720000,
+      "basarisiz": 280000,
+      "sure_s": 51.35602931499989,
+      "belge_s": 14019.77546947355,
+      "hatalar": {
+       "429 ApiError": 280000
+      },
+      "sorgu_adet": 535,
+      "sorgu_p50": 72.7059589999044,
+      "sorgu_p95": 272.29429189987974,
+      "sorgu_p99": 375.6804158400245,
+      "sorgu_hata": {},
+      "sayac": {
+       "yazma_reddi": 0,
+       "arama_reddi": 0,
+       "sigorta": {},
+       "baski_reddi": 28,
+       "gc_eski": 22,
+       "heap_son_yuzde": 67
+      }
+     }
+    ]
+   }
+  ],
+  "deney_indeksi_belge": 11160000
+ }
+}
