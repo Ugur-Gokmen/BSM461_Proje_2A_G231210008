@@ -14,6 +14,6 @@ Z4,kucuk_dosya_sayisi,daginik_8_parca,112,,,112,dosya,2026-12-02,"ort 0.498 MB, 
 Z4,kucuk_dosya_sorgu,daginik_8_parca,10.2323,2.4451,2.1066,4.928,s,2026-12-02,LIST 0.232 s
 Z4,kucuk_dosya_sayisi,birlesik_gunluk,14,,,14,dosya,2026-12-02,"ort 3.593 MB, yazma 51.193 s"
 Z4,kucuk_dosya_sorgu,birlesik_gunluk,1.876,1.1223,1.2427,1.4137,s,2026-12-02,LIST 0.165 s
-Z5,join_stratejisi_sure,SortMergeJoin_once,12.5882,4.8426,3.8534,7.0947,s,2026-12-02,REST API zaman asimi (3s) - 4 Exchange plani
-Z5,join_stratejisi_sure,BroadcastHashJoin_sonra,4.3423,3.8932,2.6603,3.6319,s,2026-12-02,3 tur toplam shuffle 6.891 MB
+Z5,join_stratejisi_sure,SortMergeJoin_once,17.552,11.6571,6.1077,11.7723,s,2026-12-06,REST API zaman asimi (3s) - 4 Exchange plani
+Z5,join_stratejisi_sure,BroadcastHashJoin_sonra,3.9516,3.2241,2.4665,3.2141,s,2026-12-06,3 tur toplam shuffle 7.008 MB
 Z1,ornek_olay_boyutu,ham_json_1000_ornek,178.56,,,178.56,bayt,2026-12-02,grup G231210008 log/tarih=2026-11-18
