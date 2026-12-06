@@ -1,0 +1,1927 @@
+# Watermark deneyi ve ön/kesin alarm (P5) · grup G231210008 · şablon log · saatler UTC
+# Sayılar bu dosyada ve kanit/watermark-deneyi.csv'de; yorum rapor/kisi2_z8_akis_notlar.md'de.
+
+== 0) Temizlik: silmeden önce S3'ün tam listesi (2026-12-06T07:26:11Z)
+komut: docker compose exec -T araclar python calisma/watermark/yardimci.py liste   (ortak.s3(); nesne<TAB>bayt)
+== kova ham: 15 nesne, 538500980 bayt
+ham/boyut/log/ip_bilgisi.csv	43352
+ham/log/tarih=2026-11-21/parca-c18dc2a0.jsonl	38461410
+ham/log/tarih=2026-11-22/parca-5dbcaacf.jsonl	38462834
+ham/log/tarih=2026-11-23/parca-6770c186.jsonl	38464777
+ham/log/tarih=2026-11-24/parca-e60a9876.jsonl	38463731
+ham/log/tarih=2026-11-25/parca-a3758460.jsonl	38465217
+ham/log/tarih=2026-11-26/parca-508d57b0.jsonl	38462641
+ham/log/tarih=2026-11-27/parca-f2395f66.jsonl	38456845
+ham/log/tarih=2026-11-28/parca-caabf883.jsonl	38460367
+ham/log/tarih=2026-11-29/parca-c3d221c6.jsonl	38463915
+ham/log/tarih=2026-11-30/parca-53240bb5.jsonl	38462938
+ham/log/tarih=2026-12-01/parca-23a1c2ff.jsonl	38460806
+ham/log/tarih=2026-12-02/parca-e134f66f.jsonl	38456039
+ham/log/tarih=2026-12-03/parca-10ea235e.jsonl	38454872
+ham/log/tarih=2026-12-04/parca-b76e65e8.jsonl	38461236
+== kova islenmis: 960 nesne, 21200418 bayt
+islenmis/_checkpoint/log/akis_alarm/commits/0	29
+islenmis/_checkpoint/log/akis_alarm/commits/1	41
+islenmis/_checkpoint/log/akis_alarm/commits/2	41
+islenmis/_checkpoint/log/akis_alarm/commits/3	41
+islenmis/_checkpoint/log/akis_alarm/commits/4	41
+islenmis/_checkpoint/log/akis_alarm/commits/5	41
+islenmis/_checkpoint/log/akis_alarm/commits/6	41
+islenmis/_checkpoint/log/akis_alarm/commits/7	41
+islenmis/_checkpoint/log/akis_alarm/commits/8	41
+islenmis/_checkpoint/log/akis_alarm/metadata	45
+islenmis/_checkpoint/log/akis_alarm/offsets/0	810
+islenmis/_checkpoint/log/akis_alarm/offsets/1	810
+islenmis/_checkpoint/log/akis_alarm/offsets/2	822
+islenmis/_checkpoint/log/akis_alarm/offsets/3	822
+islenmis/_checkpoint/log/akis_alarm/offsets/4	822
+islenmis/_checkpoint/log/akis_alarm/offsets/5	823
+islenmis/_checkpoint/log/akis_alarm/offsets/6	823
+islenmis/_checkpoint/log/akis_alarm/offsets/7	824
+islenmis/_checkpoint/log/akis_alarm/offsets/8	824
+islenmis/_checkpoint/log/akis_alarm/sources/0/0	178
+islenmis/_checkpoint/log/akis_alarm/state/0/0/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/0/0/2.zip	3455
+islenmis/_checkpoint/log/akis_alarm/state/0/0/3.zip	3559
+islenmis/_checkpoint/log/akis_alarm/state/0/0/4.zip	3643
+islenmis/_checkpoint/log/akis_alarm/state/0/0/5.zip	3726
+islenmis/_checkpoint/log/akis_alarm/state/0/0/6.zip	3751
+islenmis/_checkpoint/log/akis_alarm/state/0/0/7.zip	3642
+islenmis/_checkpoint/log/akis_alarm/state/0/0/8.zip	3728
+islenmis/_checkpoint/log/akis_alarm/state/0/0/9.zip	3698
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000012-3e1e3863-8caf-48c3-8e9d-4cf3844a8941.sst	14483
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000012-f5ae6116-ea33-49d2-b58f-522aad5bd83a.sst	14483
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000019-1720ab0c-8436-4bda-9247-f74c6127dfef.sst	15274
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000019-ed0cbb5e-dfab-464e-98b1-b54f77b3c26e.sst	15274
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000026-11cb3b94-a9ec-426c-b75e-aeee5ca18bd2.sst	15820
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000026-e7fd5d86-8ae0-46b2-b333-06507a3c27ff.sst	15820
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000033-0d950ada-f41a-48b6-887d-9c5be803241b.sst	15763
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000033-f55864a1-8171-415c-8944-367c0853d420.sst	15763
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000040-b4479712-a82d-44ec-897a-6db77a1b9877.sst	23139
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000040-dd561841-ad85-4394-a193-26c68c82c14b.sst	23139
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000041-cb978163-09f8-4bbd-b4f1-56b74fc08cb7.sst	15744
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000041-cd377590-410d-4422-a92c-4dd48867feac.sst	15744
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000048-4aae53c4-c2d7-48f9-b736-49f4de4276cb.sst	15857
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000048-737e006e-8ec8-4bfa-8d4d-31fdde2c905a.sst	15857
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000055-024d2dba-f2ef-444b-b438-f51e1fd11093.sst	7062
+islenmis/_checkpoint/log/akis_alarm/state/0/0/SSTs/000055-8bf09d20-53e6-4117-89fd-0416ddd4fa01.sst	7062
+islenmis/_checkpoint/log/akis_alarm/state/0/0/_metadata/schema	587
+islenmis/_checkpoint/log/akis_alarm/state/0/1/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/0/1/2.zip	3457
+islenmis/_checkpoint/log/akis_alarm/state/0/1/3.zip	3586
+islenmis/_checkpoint/log/akis_alarm/state/0/1/4.zip	3673
+islenmis/_checkpoint/log/akis_alarm/state/0/1/5.zip	3762
+islenmis/_checkpoint/log/akis_alarm/state/0/1/6.zip	3840
+islenmis/_checkpoint/log/akis_alarm/state/0/1/7.zip	3840
+islenmis/_checkpoint/log/akis_alarm/state/0/1/8.zip	3637
+islenmis/_checkpoint/log/akis_alarm/state/0/1/9.zip	3610
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000012-d3a8a635-1b65-4d05-a380-e39d6dcfa443.sst	14772
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000012-e0b72986-6c5d-47bc-9128-157189570976.sst	14772
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000019-6ade9869-4c35-458d-98eb-c1e46d89d43a.sst	16115
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000019-81ca5b64-324f-4322-8cbd-c08c414ca354.sst	16115
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000026-8114b372-c2b2-4738-929a-a2454a85fff6.sst	15366
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000026-cb0d2c67-761b-41a4-953b-bbadf5dddbe7.sst	15366
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000033-57ef48bf-1a6d-4408-99b4-a09c5a915ee2.sst	16149
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000033-75befd45-a6ca-4c42-94b1-236a30dd6b3f.sst	16149
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000040-081ca8a1-4b3d-4cd1-8be0-0e9fd5f0e69e.sst	16293
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000040-5dbee464-f267-469d-b04a-0b8db6202b5c.sst	23213
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000041-52e6fea5-80fd-4ed5-8c9f-e72c4a283fc6.sst	16293
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000047-81b45568-51fa-4694-8f96-277e77497056.sst	25267
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000047-c18366ec-61b1-48fa-87e8-cdbd20ce866b.sst	25267
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000048-0b27b155-3c43-433f-a125-416a3251a856.sst	16488
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000048-f6353c50-7e01-403f-8081-515dd26c0096.sst	16488
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000055-6dab3ac9-5c32-4137-b9ba-bea339c5294a.sst	6860
+islenmis/_checkpoint/log/akis_alarm/state/0/1/SSTs/000055-f2003dcd-a001-4451-ac7c-a32ef1179182.sst	6860
+islenmis/_checkpoint/log/akis_alarm/state/0/2/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/0/2/2.zip	3456
+islenmis/_checkpoint/log/akis_alarm/state/0/2/3.zip	3558
+islenmis/_checkpoint/log/akis_alarm/state/0/2/4.zip	3644
+islenmis/_checkpoint/log/akis_alarm/state/0/2/5.zip	3730
+islenmis/_checkpoint/log/akis_alarm/state/0/2/6.zip	3808
+islenmis/_checkpoint/log/akis_alarm/state/0/2/7.zip	3817
+islenmis/_checkpoint/log/akis_alarm/state/0/2/8.zip	3647
+islenmis/_checkpoint/log/akis_alarm/state/0/2/9.zip	3618
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000012-6a989f67-1614-42e8-b064-fe7279058814.sst	13807
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000012-ab4671c2-6fcc-4927-b9a8-a9f02243749a.sst	13807
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000019-9e77872f-d9f9-4a9d-9fb0-3692d7726698.sst	14486
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000019-ec9eb72c-b433-49d1-9739-a548a13ffb47.sst	14486
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000026-066e5ff7-ae53-4cc8-9057-ba4997a73e3a.sst	14756
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000026-49eac764-8449-43f6-8cb4-a7992baa9787.sst	14756
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000033-42955f42-aff5-4d97-8760-ca90fad14b7c.sst	15178
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000033-d750d5ae-2b3a-4619-865a-e455f9a258c5.sst	15178
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000040-9d59c275-02b0-4fe0-a14b-32f6a03e7c7f.sst	14972
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000040-b09373ec-a587-4f62-8576-b66a96068481.sst	22202
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000041-fbc3c021-8a5b-49bd-bcd9-c9e9a36abbf0.sst	14972
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000047-96bce538-b50e-4f54-983d-64098d01364f.sst	23760
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000047-a77774e6-715d-42d0-ab2c-948cbc8227c5.sst	23760
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000048-219c13f5-4e54-4e8a-bdd2-8a5c904d0319.sst	15205
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000048-9df02a84-0684-4f0d-969f-a7c221161bb0.sst	15205
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000055-94220e17-d2d5-4297-9a59-5cbe1ba83a30.sst	6961
+islenmis/_checkpoint/log/akis_alarm/state/0/2/SSTs/000055-f72ee409-fca5-4c5d-b4e1-d5e578fa0487.sst	6961
+islenmis/_checkpoint/log/akis_alarm/state/0/3/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/0/3/2.zip	3454
+islenmis/_checkpoint/log/akis_alarm/state/0/3/3.zip	3558
+islenmis/_checkpoint/log/akis_alarm/state/0/3/4.zip	3644
+islenmis/_checkpoint/log/akis_alarm/state/0/3/5.zip	3726
+islenmis/_checkpoint/log/akis_alarm/state/0/3/6.zip	3752
+islenmis/_checkpoint/log/akis_alarm/state/0/3/7.zip	3629
+islenmis/_checkpoint/log/akis_alarm/state/0/3/8.zip	3711
+islenmis/_checkpoint/log/akis_alarm/state/0/3/9.zip	3683
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000012-43307b86-ce6f-4b68-b755-3d2fe6d38d95.sst	15230
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000012-7a5bfd18-e447-4106-869d-a610acaef272.sst	15230
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000019-1fc9cec4-ac26-488c-acc2-4dc4133a9d4c.sst	14906
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000019-77625d89-164e-454d-8a1b-1d18d03eb22e.sst	14906
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000026-21d89551-b66a-4af3-9360-41afbab6d4a0.sst	15424
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000026-4fb87235-a54f-4a98-a0c8-0ebbd76b0505.sst	15424
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000033-11f0e787-703c-4b73-be35-1179236c6a64.sst	16300
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000033-f9b54727-62a8-45a1-8085-f80b36ca65d3.sst	16300
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000040-ed3f83bc-3e47-4076-9bfe-400c47789e0f.sst	23081
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000040-ed4d72c4-7b63-4668-b109-c01ac25916ce.sst	23081
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000041-c7c59679-6b17-42d2-af63-1d0a7186a88b.sst	16093
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000041-f03c5121-e649-4917-8a3d-e8435459aa81.sst	16093
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000048-4aab050c-d876-402a-a20c-57b96bdeb95a.sst	16861
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000048-86da6ca2-346d-4097-a9da-261c49043ea7.sst	16861
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000055-b4d0b88e-b1b8-492f-b172-a86ec64eb909.sst	7304
+islenmis/_checkpoint/log/akis_alarm/state/0/3/SSTs/000055-e3bbf0ea-f263-4a5e-8c2a-ac71dc3dab00.sst	7304
+islenmis/_checkpoint/log/akis_alarm/state/0/4/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/0/4/2.zip	3458
+islenmis/_checkpoint/log/akis_alarm/state/0/4/3.zip	3561
+islenmis/_checkpoint/log/akis_alarm/state/0/4/4.zip	3647
+islenmis/_checkpoint/log/akis_alarm/state/0/4/5.zip	3729
+islenmis/_checkpoint/log/akis_alarm/state/0/4/6.zip	3756
+islenmis/_checkpoint/log/akis_alarm/state/0/4/7.zip	3632
+islenmis/_checkpoint/log/akis_alarm/state/0/4/8.zip	3715
+islenmis/_checkpoint/log/akis_alarm/state/0/4/9.zip	3686
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000012-487e2b93-897a-442f-97d2-65349ff07077.sst	14697
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000012-b46eedca-3a03-47e3-8bc1-c4625b7ab759.sst	14697
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000019-4a5848e6-5514-4430-ac6b-33b84ae44f09.sst	15492
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000019-dcfea057-5819-4162-a975-c473efebd354.sst	15492
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000026-d55d556d-dc74-48e6-aef7-32aded1cbaf0.sst	15875
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000026-de2b8e49-246b-4a01-a0f3-ead955aaad8b.sst	15875
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000033-1876a1e4-06d9-489c-b5e1-178e1c46659c.sst	15688
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000033-70ff0488-487a-4295-9e7a-4392882a472b.sst	15688
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000040-1f916f3f-ee9d-44dc-a160-687489ef8d6d.sst	23056
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000040-c560f1d4-7d95-46aa-8290-c87dac10d305.sst	23056
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000041-4c4c93c2-257c-4be4-b2df-36a04b7c7fcd.sst	16008
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000041-71d20964-563c-4f70-8569-75cc45238776.sst	16008
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000048-28f6ef4d-513d-47ab-9279-8fe063204fab.sst	16153
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000048-3bc96415-69bf-4e59-9c0d-84a4086b04af.sst	16153
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000055-53b32fa7-3c66-4257-9cd4-e34b7e477c74.sst	6739
+islenmis/_checkpoint/log/akis_alarm/state/0/4/SSTs/000055-ad17ceeb-030c-4e8f-b6d1-28185a289f12.sst	6739
+islenmis/_checkpoint/log/akis_alarm/state/0/5/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/0/5/2.zip	3459
+islenmis/_checkpoint/log/akis_alarm/state/0/5/3.zip	3593
+islenmis/_checkpoint/log/akis_alarm/state/0/5/4.zip	3680
+islenmis/_checkpoint/log/akis_alarm/state/0/5/5.zip	3790
+islenmis/_checkpoint/log/akis_alarm/state/0/5/6.zip	3821
+islenmis/_checkpoint/log/akis_alarm/state/0/5/7.zip	3647
+islenmis/_checkpoint/log/akis_alarm/state/0/5/8.zip	3731
+islenmis/_checkpoint/log/akis_alarm/state/0/5/9.zip	3705
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000012-40b847d1-84dd-4a83-a5b1-c9a004c157d1.sst	14341
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000012-ed084c8d-f480-4722-963c-c3302a575358.sst	14341
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000019-3766da6a-2f1b-4d8f-b60d-1628ce502476.sst	14653
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000019-a09ee17b-72af-40e7-a509-a29d29a88eb3.sst	14653
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000026-42f19d05-e9a5-4c12-aedb-51a78bfd0822.sst	14666
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000026-8a0a077c-ab22-4754-b09e-58489a1c26e2.sst	14666
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000033-00fdd87c-8fd7-4cb9-8cc3-3d7d9568174d.sst	14507
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000033-a41920cc-57ec-450f-a4ec-3d6c89c84059.sst	14507
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000040-0fa43e79-e209-484e-9ce6-8cc2b0dac642.sst	15332
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000040-c818e8af-12fe-4109-9ae8-80cdd4eb0caf.sst	22307
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000041-881145bc-eb10-4838-9197-5c7ecd2a6376.sst	15332
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000048-6ad31cc6-e521-439f-a73c-30a792db4ad0.sst	15255
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000048-f0dbef3b-7339-412c-906d-5c8cc3808672.sst	15255
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000055-1865bc24-8ae3-4d82-8dee-ec4f3033c268.sst	6380
+islenmis/_checkpoint/log/akis_alarm/state/0/5/SSTs/000055-f154c2da-89ca-4e67-b640-ab50de84839f.sst	6380
+islenmis/_checkpoint/log/akis_alarm/state/0/6/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/0/6/2.zip	3454
+islenmis/_checkpoint/log/akis_alarm/state/0/6/3.zip	3558
+islenmis/_checkpoint/log/akis_alarm/state/0/6/4.zip	3647
+islenmis/_checkpoint/log/akis_alarm/state/0/6/5.zip	3728
+islenmis/_checkpoint/log/akis_alarm/state/0/6/6.zip	3804
+islenmis/_checkpoint/log/akis_alarm/state/0/6/7.zip	3801
+islenmis/_checkpoint/log/akis_alarm/state/0/6/8.zip	3630
+islenmis/_checkpoint/log/akis_alarm/state/0/6/9.zip	3602
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000012-d429094e-7cf2-4025-aa7e-6f45a0a35059.sst	15236
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000012-e33fbf50-57e9-404f-8999-1146f150ae4a.sst	15236
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000019-0b574a78-c24a-4a90-9587-b92edd75b1da.sst	15670
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000019-a3d523e1-252c-43ff-b9df-c41c6bfa0831.sst	15670
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000026-9e1bcc57-17b2-43dd-9513-427dd6699f60.sst	14947
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000026-f4dd7bcd-42ad-4ad0-b6d6-25b67ec981bb.sst	14947
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000033-245f7b37-3058-4469-bb3f-8f95546c6ac0.sst	16460
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000033-f8af5f05-75c1-4a4b-a5b2-036e8a9cbde7.sst	16460
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000040-5b8cafe4-c8c6-4205-a9af-94b7be36041e.sst	16126
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000040-7524d95b-6056-422b-ba5e-a552e4c2d9df.sst	23207
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000041-a4b1a4ab-4828-4f80-89c5-fefe463fec6f.sst	16126
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000047-8d374d0a-e2ae-41f8-a674-d04762802c74.sst	24872
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000047-b922cb52-614c-4f39-a6f7-2f13f5eef790.sst	24872
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000048-aeb44bb8-4d76-467d-a363-7069ff914058.sst	16358
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000048-bf71ff9a-3dab-4d41-8fac-8624e6460452.sst	16358
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000055-8c0953f9-c02b-4a76-abb4-4820c06714de.sst	6904
+islenmis/_checkpoint/log/akis_alarm/state/0/6/SSTs/000055-9f1b1d05-8ba7-4f6a-8c42-46085743a089.sst	6904
+islenmis/_checkpoint/log/akis_alarm/state/0/7/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/0/7/2.zip	3456
+islenmis/_checkpoint/log/akis_alarm/state/0/7/3.zip	3562
+islenmis/_checkpoint/log/akis_alarm/state/0/7/4.zip	3655
+islenmis/_checkpoint/log/akis_alarm/state/0/7/5.zip	3740
+islenmis/_checkpoint/log/akis_alarm/state/0/7/6.zip	3787
+islenmis/_checkpoint/log/akis_alarm/state/0/7/7.zip	3663
+islenmis/_checkpoint/log/akis_alarm/state/0/7/8.zip	3751
+islenmis/_checkpoint/log/akis_alarm/state/0/7/9.zip	3721
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000012-93c17129-b4dc-40d0-9b5b-1a438269a04a.sst	13604
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000012-aaa32a3f-a7fc-4c5d-b0af-c96ce651ca2a.sst	13604
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000019-51501fd6-280c-4f91-a4b9-e7dc4efea155.sst	14529
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000019-8c8558d7-7e86-42f5-ae82-1206337acfcd.sst	14529
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000026-1526e891-46a0-4ee1-9b9f-9b8e2b878c2c.sst	14423
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000026-f7418547-0252-43e9-b8a3-2c5045044afe.sst	14423
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000033-4009f4e7-2287-41e1-a794-e0c079e065c1.sst	15269
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000033-5fec9836-fcb8-4fab-8542-f4e8d29768bd.sst	15269
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000040-1357aa0d-9eee-4030-8439-25edabbc9576.sst	21868
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000040-4287876e-e33d-446d-a4da-b246aa28ae8c.sst	21868
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000041-2c131352-dd84-4917-be48-673e74810338.sst	15532
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000041-880c022f-1b59-4b05-9782-a53a1bed6a98.sst	15532
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000048-b0e4669b-86b6-403e-8f7d-f720a9df9f5e.sst	15400
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000048-d7cf8625-3a91-4148-bd30-2b8eb1fcbaf0.sst	15400
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000055-244c0ef7-51db-4230-8b24-89c41bbf0608.sst	6696
+islenmis/_checkpoint/log/akis_alarm/state/0/7/SSTs/000055-d0a9c61a-a825-44ca-a245-60481cb2d7d7.sst	6696
+islenmis/_checkpoint/log/akis_alarm/state/1/0/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/1/0/2.zip	3527
+islenmis/_checkpoint/log/akis_alarm/state/1/0/3.zip	3714
+islenmis/_checkpoint/log/akis_alarm/state/1/0/4.zip	3889
+islenmis/_checkpoint/log/akis_alarm/state/1/0/5.zip	4069
+islenmis/_checkpoint/log/akis_alarm/state/1/0/6.zip	4198
+islenmis/_checkpoint/log/akis_alarm/state/1/0/7.zip	4374
+islenmis/_checkpoint/log/akis_alarm/state/1/0/8.zip	4548
+islenmis/_checkpoint/log/akis_alarm/state/1/0/9.zip	4548
+islenmis/_checkpoint/log/akis_alarm/state/1/0/SSTs/000008-e680edf7-aff7-4af8-82fa-8333f8b0904b.sst	52267
+islenmis/_checkpoint/log/akis_alarm/state/1/0/SSTs/000009-47f7d317-75b4-4635-b585-6cfc50cbabb4.sst	58728
+islenmis/_checkpoint/log/akis_alarm/state/1/0/SSTs/000010-9f1ebdaa-f4ca-47bd-b537-aed811706139.sst	57673
+islenmis/_checkpoint/log/akis_alarm/state/1/0/SSTs/000011-387437d9-313f-41c5-a670-6944b7333cf5.sst	61913
+islenmis/_checkpoint/log/akis_alarm/state/1/0/SSTs/000012-afa36daf-2267-4303-88e3-f3abec5ba89a.sst	218218
+islenmis/_checkpoint/log/akis_alarm/state/1/0/SSTs/000013-a5b1b5e4-4164-4e68-9a63-fc251c79e149.sst	59583
+islenmis/_checkpoint/log/akis_alarm/state/1/0/SSTs/000014-52b9e36f-a00e-49cd-8b79-26518d7b6917.sst	64491
+islenmis/_checkpoint/log/akis_alarm/state/1/0/SSTs/000015-c7ffd709-d75f-46a4-87ce-aaa6030ad6e5.sst	11402
+islenmis/_checkpoint/log/akis_alarm/state/1/0/_metadata/schema	214
+islenmis/_checkpoint/log/akis_alarm/state/1/1/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/1/1/2.zip	3531
+islenmis/_checkpoint/log/akis_alarm/state/1/1/3.zip	3716
+islenmis/_checkpoint/log/akis_alarm/state/1/1/4.zip	3895
+islenmis/_checkpoint/log/akis_alarm/state/1/1/5.zip	4066
+islenmis/_checkpoint/log/akis_alarm/state/1/1/6.zip	4202
+islenmis/_checkpoint/log/akis_alarm/state/1/1/7.zip	4370
+islenmis/_checkpoint/log/akis_alarm/state/1/1/8.zip	4547
+islenmis/_checkpoint/log/akis_alarm/state/1/1/9.zip	4547
+islenmis/_checkpoint/log/akis_alarm/state/1/1/SSTs/000008-7a559cc5-2d65-4741-8cac-43eacd469c70.sst	54842
+islenmis/_checkpoint/log/akis_alarm/state/1/1/SSTs/000009-75b7fcc8-eaa2-48a3-a298-44ccf6c9cf1e.sst	59778
+islenmis/_checkpoint/log/akis_alarm/state/1/1/SSTs/000010-03b7e090-ada0-4ec7-90e9-118d73db9b52.sst	62847
+islenmis/_checkpoint/log/akis_alarm/state/1/1/SSTs/000011-bb9a557a-ddf8-4aaf-ac97-36cc0fac5ee2.sst	63823
+islenmis/_checkpoint/log/akis_alarm/state/1/1/SSTs/000012-62417056-41ef-4265-a94c-0199585d1166.sst	228833
+islenmis/_checkpoint/log/akis_alarm/state/1/1/SSTs/000013-45b09d33-9f7e-4e59-a6ac-d0ac0bc6378a.sst	61210
+islenmis/_checkpoint/log/akis_alarm/state/1/1/SSTs/000014-6f07463f-dbe1-43ef-82b4-c4e9d6157b35.sst	63324
+islenmis/_checkpoint/log/akis_alarm/state/1/1/SSTs/000015-9b1eb2dc-6e7d-4b3b-87c5-c058a979a9b3.sst	11480
+islenmis/_checkpoint/log/akis_alarm/state/1/2/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/1/2/2.zip	3530
+islenmis/_checkpoint/log/akis_alarm/state/1/2/3.zip	3710
+islenmis/_checkpoint/log/akis_alarm/state/1/2/4.zip	3886
+islenmis/_checkpoint/log/akis_alarm/state/1/2/5.zip	4059
+islenmis/_checkpoint/log/akis_alarm/state/1/2/6.zip	4197
+islenmis/_checkpoint/log/akis_alarm/state/1/2/7.zip	4376
+islenmis/_checkpoint/log/akis_alarm/state/1/2/8.zip	4547
+islenmis/_checkpoint/log/akis_alarm/state/1/2/9.zip	4547
+islenmis/_checkpoint/log/akis_alarm/state/1/2/SSTs/000008-e4dc3c14-f7ee-4574-a016-f2b4d157cba1.sst	52309
+islenmis/_checkpoint/log/akis_alarm/state/1/2/SSTs/000009-ec92ff3c-e698-4936-9009-02e55e09a92b.sst	61493
+islenmis/_checkpoint/log/akis_alarm/state/1/2/SSTs/000010-966d40f0-831b-4390-8bb1-0637faea41ec.sst	61941
+islenmis/_checkpoint/log/akis_alarm/state/1/2/SSTs/000011-f902fccc-f902-4ae3-a154-2eb2af72ddd7.sst	60008
+islenmis/_checkpoint/log/akis_alarm/state/1/2/SSTs/000012-7a6a25fe-4020-425a-b670-af199213b747.sst	223284
+islenmis/_checkpoint/log/akis_alarm/state/1/2/SSTs/000013-55183c2a-aefd-4bbe-9fb4-576bbc4021fe.sst	58848
+islenmis/_checkpoint/log/akis_alarm/state/1/2/SSTs/000014-43682d9b-36ca-4edb-8f30-bc1534ae94c6.sst	56127
+islenmis/_checkpoint/log/akis_alarm/state/1/2/SSTs/000015-cb6a6351-ce7d-4e55-94d9-36772f57dc75.sst	10921
+islenmis/_checkpoint/log/akis_alarm/state/1/3/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/1/3/2.zip	3531
+islenmis/_checkpoint/log/akis_alarm/state/1/3/3.zip	3715
+islenmis/_checkpoint/log/akis_alarm/state/1/3/4.zip	3893
+islenmis/_checkpoint/log/akis_alarm/state/1/3/5.zip	4072
+islenmis/_checkpoint/log/akis_alarm/state/1/3/6.zip	4202
+islenmis/_checkpoint/log/akis_alarm/state/1/3/7.zip	4375
+islenmis/_checkpoint/log/akis_alarm/state/1/3/8.zip	4549
+islenmis/_checkpoint/log/akis_alarm/state/1/3/9.zip	4549
+islenmis/_checkpoint/log/akis_alarm/state/1/3/SSTs/000008-d5eb2392-96a2-4f9c-b4c4-9ac7977bb64a.sst	51514
+islenmis/_checkpoint/log/akis_alarm/state/1/3/SSTs/000009-6e5abd4e-5a15-466f-9c69-33c830453ba0.sst	57910
+islenmis/_checkpoint/log/akis_alarm/state/1/3/SSTs/000010-b474d114-d993-492c-86f2-16cfdff3513e.sst	60926
+islenmis/_checkpoint/log/akis_alarm/state/1/3/SSTs/000011-d4b567f1-6a57-48ad-b8f3-647642129c37.sst	61636
+islenmis/_checkpoint/log/akis_alarm/state/1/3/SSTs/000012-f0568129-a011-4a32-aa30-5a7bf37d4085.sst	219205
+islenmis/_checkpoint/log/akis_alarm/state/1/3/SSTs/000013-95ec436c-0670-41a1-99c9-f008765396aa.sst	63247
+islenmis/_checkpoint/log/akis_alarm/state/1/3/SSTs/000014-fe31a63b-e5b7-4d5e-865d-01621606403f.sst	60171
+islenmis/_checkpoint/log/akis_alarm/state/1/3/SSTs/000015-ead2181b-2a31-42d7-97f1-d591cd459e27.sst	10240
+islenmis/_checkpoint/log/akis_alarm/state/1/4/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/1/4/2.zip	3530
+islenmis/_checkpoint/log/akis_alarm/state/1/4/3.zip	3717
+islenmis/_checkpoint/log/akis_alarm/state/1/4/4.zip	3896
+islenmis/_checkpoint/log/akis_alarm/state/1/4/5.zip	4071
+islenmis/_checkpoint/log/akis_alarm/state/1/4/6.zip	4203
+islenmis/_checkpoint/log/akis_alarm/state/1/4/7.zip	4377
+islenmis/_checkpoint/log/akis_alarm/state/1/4/8.zip	4554
+islenmis/_checkpoint/log/akis_alarm/state/1/4/9.zip	4554
+islenmis/_checkpoint/log/akis_alarm/state/1/4/SSTs/000008-2cd1655c-dac9-41e2-b6f7-4cd46b718519.sst	51914
+islenmis/_checkpoint/log/akis_alarm/state/1/4/SSTs/000009-d0d2df2c-6089-4988-ae49-07a215dfda9a.sst	57398
+islenmis/_checkpoint/log/akis_alarm/state/1/4/SSTs/000010-f6a9bd28-6cb7-44c8-a882-e0f60e8fccce.sst	59961
+islenmis/_checkpoint/log/akis_alarm/state/1/4/SSTs/000011-73825548-0d34-4195-9971-d835c3cad6f5.sst	59050
+islenmis/_checkpoint/log/akis_alarm/state/1/4/SSTs/000012-d253a743-fb75-45ca-8765-3cd2e90699c1.sst	216055
+islenmis/_checkpoint/log/akis_alarm/state/1/4/SSTs/000013-53588d33-d754-4fe9-8d70-3972c4f75e8e.sst	58058
+islenmis/_checkpoint/log/akis_alarm/state/1/4/SSTs/000014-7d3da8a5-b2bf-45c3-a536-b8ff99cc0ad4.sst	59286
+islenmis/_checkpoint/log/akis_alarm/state/1/4/SSTs/000015-1e014670-53f0-46c6-b68a-e4257b95f264.sst	10424
+islenmis/_checkpoint/log/akis_alarm/state/1/5/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/1/5/2.zip	3532
+islenmis/_checkpoint/log/akis_alarm/state/1/5/3.zip	3721
+islenmis/_checkpoint/log/akis_alarm/state/1/5/4.zip	3894
+islenmis/_checkpoint/log/akis_alarm/state/1/5/5.zip	4066
+islenmis/_checkpoint/log/akis_alarm/state/1/5/6.zip	4205
+islenmis/_checkpoint/log/akis_alarm/state/1/5/7.zip	4376
+islenmis/_checkpoint/log/akis_alarm/state/1/5/8.zip	4547
+islenmis/_checkpoint/log/akis_alarm/state/1/5/9.zip	4547
+islenmis/_checkpoint/log/akis_alarm/state/1/5/SSTs/000008-b851e161-443b-45b7-ac74-0d0380d410d5.sst	52283
+islenmis/_checkpoint/log/akis_alarm/state/1/5/SSTs/000009-503fa010-99a1-4c5d-9a6c-6fb38b9bee70.sst	56362
+islenmis/_checkpoint/log/akis_alarm/state/1/5/SSTs/000010-a28ed913-9e17-4210-8149-0285c1805742.sst	62579
+islenmis/_checkpoint/log/akis_alarm/state/1/5/SSTs/000011-b47dd69f-6aa7-4607-a91b-2331a297ec86.sst	59357
+islenmis/_checkpoint/log/akis_alarm/state/1/5/SSTs/000012-2dd73453-b738-49cb-9ce8-9a51ffdcacfd.sst	218311
+islenmis/_checkpoint/log/akis_alarm/state/1/5/SSTs/000013-2c767f6c-6e43-4dba-b056-3f4d0a5eadbd.sst	62732
+islenmis/_checkpoint/log/akis_alarm/state/1/5/SSTs/000014-a613190d-1c0c-4441-a5b0-258395445bf6.sst	61713
+islenmis/_checkpoint/log/akis_alarm/state/1/5/SSTs/000015-e4f1b414-803f-4a6f-91e2-37c31bca4a0d.sst	11215
+islenmis/_checkpoint/log/akis_alarm/state/1/6/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/1/6/2.zip	3531
+islenmis/_checkpoint/log/akis_alarm/state/1/6/3.zip	3714
+islenmis/_checkpoint/log/akis_alarm/state/1/6/4.zip	3894
+islenmis/_checkpoint/log/akis_alarm/state/1/6/5.zip	4072
+islenmis/_checkpoint/log/akis_alarm/state/1/6/6.zip	4200
+islenmis/_checkpoint/log/akis_alarm/state/1/6/7.zip	4371
+islenmis/_checkpoint/log/akis_alarm/state/1/6/8.zip	4548
+islenmis/_checkpoint/log/akis_alarm/state/1/6/9.zip	4548
+islenmis/_checkpoint/log/akis_alarm/state/1/6/SSTs/000008-46495dc7-6c03-4f58-9e89-3fa2816c2759.sst	53930
+islenmis/_checkpoint/log/akis_alarm/state/1/6/SSTs/000009-7267e24c-f914-45e0-bf06-694e671dcecb.sst	59260
+islenmis/_checkpoint/log/akis_alarm/state/1/6/SSTs/000010-ca862a37-8a6b-4436-80ba-67633e3a2c68.sst	60011
+islenmis/_checkpoint/log/akis_alarm/state/1/6/SSTs/000011-a7cecd27-1bd4-43f0-9a0c-ece054517990.sst	61906
+islenmis/_checkpoint/log/akis_alarm/state/1/6/SSTs/000012-77ec2dc7-8720-4d00-a6bc-96256574b41c.sst	222618
+islenmis/_checkpoint/log/akis_alarm/state/1/6/SSTs/000013-f21af0de-6d41-4ee2-9952-e020d8dc10d2.sst	61758
+islenmis/_checkpoint/log/akis_alarm/state/1/6/SSTs/000014-63dede08-f168-47d3-89e2-2bd0e4badd7e.sst	58512
+islenmis/_checkpoint/log/akis_alarm/state/1/6/SSTs/000015-8f511d3e-e89b-448a-b5ba-03f48bae6897.sst	10628
+islenmis/_checkpoint/log/akis_alarm/state/1/7/1.zip	3212
+islenmis/_checkpoint/log/akis_alarm/state/1/7/2.zip	3532
+islenmis/_checkpoint/log/akis_alarm/state/1/7/3.zip	3716
+islenmis/_checkpoint/log/akis_alarm/state/1/7/4.zip	3891
+islenmis/_checkpoint/log/akis_alarm/state/1/7/5.zip	4073
+islenmis/_checkpoint/log/akis_alarm/state/1/7/6.zip	4198
+islenmis/_checkpoint/log/akis_alarm/state/1/7/7.zip	4370
+islenmis/_checkpoint/log/akis_alarm/state/1/7/8.zip	4544
+islenmis/_checkpoint/log/akis_alarm/state/1/7/9.zip	4544
+islenmis/_checkpoint/log/akis_alarm/state/1/7/SSTs/000008-09492fa3-28cc-4647-880b-de5040e501da.sst	53479
+islenmis/_checkpoint/log/akis_alarm/state/1/7/SSTs/000009-406581be-9d44-4684-a5a7-7c7b60edbe9c.sst	60212
+islenmis/_checkpoint/log/akis_alarm/state/1/7/SSTs/000010-6ab0157a-326a-4ae3-8053-cbd9b0e6bde5.sst	60266
+islenmis/_checkpoint/log/akis_alarm/state/1/7/SSTs/000011-de105f59-296f-4ed6-adbc-69e9541534e1.sst	58582
+islenmis/_checkpoint/log/akis_alarm/state/1/7/SSTs/000012-32ed9895-9a10-409c-90ff-5861841a7850.sst	219842
+islenmis/_checkpoint/log/akis_alarm/state/1/7/SSTs/000013-a400689b-a103-4b53-aaa2-467b3c41e41a.sst	61126
+islenmis/_checkpoint/log/akis_alarm/state/1/7/SSTs/000014-cec2adb3-b8de-41b3-9015-5b2ee437fc8f.sst	62712
+islenmis/_checkpoint/log/akis_alarm/state/1/7/SSTs/000015-dca608c7-7d1d-4541-aeb2-310445705003.sst	11493
+islenmis/_checkpoint/log/akis_yavas_yol/commits/0	29
+islenmis/_checkpoint/log/akis_yavas_yol/commits/1	41
+islenmis/_checkpoint/log/akis_yavas_yol/commits/2	41
+islenmis/_checkpoint/log/akis_yavas_yol/commits/3	41
+islenmis/_checkpoint/log/akis_yavas_yol/commits/4	41
+islenmis/_checkpoint/log/akis_yavas_yol/commits/5	41
+islenmis/_checkpoint/log/akis_yavas_yol/commits/6	41
+islenmis/_checkpoint/log/akis_yavas_yol/commits/7	41
+islenmis/_checkpoint/log/akis_yavas_yol/commits/8	41
+islenmis/_checkpoint/log/akis_yavas_yol/metadata	45
+islenmis/_checkpoint/log/akis_yavas_yol/offsets/0	810
+islenmis/_checkpoint/log/akis_yavas_yol/offsets/1	810
+islenmis/_checkpoint/log/akis_yavas_yol/offsets/2	822
+islenmis/_checkpoint/log/akis_yavas_yol/offsets/3	822
+islenmis/_checkpoint/log/akis_yavas_yol/offsets/4	822
+islenmis/_checkpoint/log/akis_yavas_yol/offsets/5	823
+islenmis/_checkpoint/log/akis_yavas_yol/offsets/6	823
+islenmis/_checkpoint/log/akis_yavas_yol/offsets/7	824
+islenmis/_checkpoint/log/akis_yavas_yol/offsets/8	824
+islenmis/_checkpoint/log/akis_yavas_yol/sources/0/0	178
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/2.zip	3444
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/3.zip	3549
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/4.zip	3637
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/5.zip	3718
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/6.zip	3737
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/7.zip	3616
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/8.zip	3699
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/9.zip	3670
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000012-090b0c2b-304e-446a-9180-57c3ad1c3560.sst	13942
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000012-2188cb2d-b464-49c6-abd3-0f0cf912c917.sst	13942
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000019-0b6bd612-3df9-40ca-be5b-e7aac10b2e66.sst	20817
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000019-17a96bbe-69c4-4ab9-bf85-9fcd331cdb1d.sst	20817
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000026-14b8fce6-dddd-40cf-a5df-5287e4b0ae71.sst	27957
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000026-38996d62-5be4-4b1d-a5fa-84eb7c8361ed.sst	27957
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000033-52c1678b-6888-45dd-a205-55c2d1f78ab4.sst	31670
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000033-8469beaf-f03b-4e52-95ba-a1c227df90af.sst	31670
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000040-14a6768f-ceb3-4a18-91b5-e18e8e736f7e.sst	41769
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000040-f422cfee-92ad-4a74-82b5-5f03c166dbc7.sst	41769
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000041-1779c1c5-3d3a-48a4-bc5a-b9aa554d6f51.sst	37634
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000041-9129bd16-78f3-44aa-a116-1c54aa6e5a30.sst	37634
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000048-9e87585e-6ad7-4b11-ac0b-aa89b971030b.sst	43483
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000048-a0a00d7a-27af-49b4-ac91-fba105af6967.sst	43483
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000055-d0ae5330-3787-4499-a73c-f30a2f4a8d0b.sst	36009
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/SSTs/000055-ec6519eb-6f56-4c8e-8beb-19a987ceabf8.sst	36009
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/0/_metadata/schema	770
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/2.zip	3442
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/3.zip	3547
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/4.zip	3645
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/5.zip	3745
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/6.zip	3833
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/7.zip	3832
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/8.zip	3643
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/9.zip	3613
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000012-67722fc0-ba05-4ab3-a8de-30c863b56e36.sst	10605
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000012-b104841c-500f-4536-97df-5ec6126b036c.sst	10605
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000019-334edf5f-f7b1-4c67-9a44-e5bb071b9ce5.sst	14073
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000019-b29546d8-9c2b-4deb-9630-a8ba3a53960e.sst	14073
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000026-c6b20b88-4bb1-4ee3-85d8-86e7f983de76.sst	17008
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000026-e4278133-195b-4db4-bef3-0f0dff6c4f7f.sst	17008
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000033-1f1f2d5d-8ee6-4833-a804-11a02ddaedca.sst	16183
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000033-d71cf405-85d9-44e9-8533-017a4b8a74b4.sst	16183
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000040-38a31922-2d3e-441d-9814-d518a44fd377.sst	18927
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000040-ff230489-c2ec-4b8a-b8b9-512cfdc40e15.sst	18927
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000041-505de447-64e5-4d81-bd39-9ee00c2ed2fe.sst	26954
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000048-5cf17b69-7203-47f5-906a-2c11f7f1c756.sst	23598
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000048-c3439b6b-dc00-489a-81c1-0dd1e04df74c.sst	31649
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000049-e051d812-30c7-4dd9-9ce1-753b1b61fb7e.sst	31649
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000049-e77f4629-cbf9-4e70-aaf3-0c4b38f388bd.sst	23598
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000056-26600387-6043-49de-8c74-688c70d51dd9.sst	14398
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/1/SSTs/000056-d1228585-9364-4dca-b513-b5e527fe0166.sst	14398
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/2.zip	3456
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/3.zip	3558
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/4.zip	3650
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/5.zip	3749
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/6.zip	3830
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/7.zip	3918
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/8.zip	3884
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/9.zip	3524
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000012-75dedd3e-d929-474c-a91c-b45fcf8e39d0.sst	9926
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000012-f933c55c-cf40-436f-a500-5ca0e34dd23e.sst	9926
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000019-47747e13-059a-4185-9cbf-073727e2cb4a.sst	13085
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000019-f8422ed0-027a-4a07-95b7-cf9a185c1976.sst	13085
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000026-33b73466-c01f-4de5-9856-8b4e3920e53c.sst	17056
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000026-8882e2ff-7814-4327-9d48-3cf4084d5912.sst	17056
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000033-2865c5d7-6a53-438a-991f-912926aaf3a1.sst	18751
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000033-5c72dd35-c696-44e9-b94b-8b66fb59365f.sst	18751
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000040-2270f618-81c0-456e-b547-944318b17d28.sst	20223
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000040-8e2c84f5-0d43-4d31-9de6-04f5c96c0f41.sst	20223
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000048-3c68767b-9b86-49b2-92f0-86884c97b3ec.sst	32239
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000048-5125be29-5292-4127-b712-78a0ce1a78a6.sst	24112
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000049-4ff2ff99-fc6a-4c1b-8068-a94afdc40a35.sst	24112
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000056-2daa708e-676e-43bb-aed7-e8f4e6b58844.sst	37186
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000056-3c41ea0d-320c-45a2-a9c7-062880f8976c.sst	37186
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000057-088b66e8-88ca-4c65-95b3-4aa7259f0b0c.sst	17373
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/2/SSTs/000057-e7d0873d-10f4-4daf-877a-c47412ff66ea.sst	17373
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/2.zip	3452
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/3.zip	3558
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/4.zip	3647
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/5.zip	3750
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/6.zip	3779
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/7.zip	3653
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/8.zip	3746
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/9.zip	3717
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000012-c3e7d59f-2b19-4999-81e4-ac8ccdc2c292.sst	10708
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000012-d3b5e4f7-731a-4189-92f6-a10acabbb4a0.sst	10708
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000019-1fb40d8b-99ca-49f9-8931-38fb716275ef.sst	13166
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000019-9cbe8b5b-79ff-42ca-9b5a-acdc597d8715.sst	13166
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000026-40579134-1203-4c08-a83b-7e41a2452a1e.sst	17603
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000026-b7b971ce-ef36-4cd1-9aa2-eeaae4b5467d.sst	17603
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000033-577df497-9eba-4d5f-a3f6-1d17a9ba763e.sst	16694
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000033-7060e03e-24dc-4738-abc6-c79f3ea6db38.sst	16694
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000040-43ddf71c-81b6-4db7-9294-bf3ef4a2995f.sst	27137
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000040-7b3d0720-5e59-4cb9-9165-a0cf60c55faa.sst	27137
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000041-04581b82-5132-4dcd-8f75-a2452da3c8ed.sst	20660
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000041-bea7d056-7455-4c82-9cbe-a49281ec6e49.sst	20660
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000048-39a92e4e-5843-4042-9f63-c7d23b18af02.sst	24364
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000048-b30e36ae-b3c8-4d3f-af79-21f28f0972de.sst	24364
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000055-2b19b1b5-1267-49a9-ad7a-c299c62a8560.sst	13887
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/3/SSTs/000055-8349b6e1-9710-439c-9346-f9441429e36f.sst	13887
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/2.zip	3451
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/3.zip	3559
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/4.zip	3649
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/5.zip	3755
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/6.zip	3836
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/7.zip	3832
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/8.zip	3636
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/9.zip	3608
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000012-28ef350f-1eb1-4fa7-897c-bcbec11402ee.sst	8874
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000012-b4b043b6-0518-4491-99fb-cca14a0602a7.sst	8874
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000019-6b0a596f-fa3e-4d2a-87e2-b6d625a6ffc3.sst	12672
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000019-b1ba9937-cce0-4fd1-adc5-fbb9e60a7bc3.sst	12672
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000026-b7e1051f-8dc0-4318-b2ea-7942aafd2f7a.sst	16084
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000026-c0bc9f01-437f-4f72-bd34-85f7c529a108.sst	16084
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000033-e0986fea-a188-4b71-b94a-7feb01b1ebb7.sst	16107
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000033-e3170190-9917-4adf-a333-8ba3c01eaf02.sst	16107
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000040-1f813b29-7995-4283-a157-800afd3afcd5.sst	18253
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000040-69086d22-f879-48ed-8a6e-f01b044a55c2.sst	18253
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000047-1b2b5da5-3116-4c6a-b5f5-21fe956d825e.sst	30635
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000047-4a32b988-9024-496d-a2e1-13f2b2acc03a.sst	30635
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000048-3171f27e-b322-44e6-8130-73e66bd756fa.sst	22711
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000048-9b2bb87e-d309-4abb-8e85-0b174a04865c.sst	22711
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000055-30f5a9d9-5654-4a4c-964f-589521a57b9c.sst	15231
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/4/SSTs/000055-4c619460-1c10-457b-908e-6263fc4afe14.sst	15231
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/2.zip	3448
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/3.zip	3580
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/4.zip	3664
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/5.zip	3779
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/6.zip	3810
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/7.zip	3643
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/8.zip	3730
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/9.zip	3702
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000012-3df7a1ed-f73a-43fb-b8da-6e08aa91acae.sst	9236
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000012-df5cd712-1961-45aa-b5e1-96da4b64b2d6.sst	9236
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000019-04296221-40b3-44b2-a296-2c3397853645.sst	12102
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000019-b847423b-391d-4cd5-a479-613b9fd720f5.sst	12102
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000026-7ab9feb3-1549-404d-88d2-18128608c2c4.sst	13643
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000026-e2c8b5c9-896d-4416-b056-7894cf0e9e6b.sst	13643
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000033-fd53f75f-a54d-47b3-9c73-34ba3d9ce538.sst	15083
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000034-e6185926-a677-49cb-afab-4b7953b0141d.sst	26674
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000040-07f700aa-e46f-4542-a871-17e0390053d4.sst	26674
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000040-a382d314-7c34-4e2a-9826-4ec5a6539b5b.sst	26674
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000041-21d38bb4-c8cf-45b0-a664-9d661021a1cd.sst	21149
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000041-33fa2e04-071d-4080-b249-ba9f404f1c9d.sst	21149
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000048-69c07711-0d7e-42d8-b780-6bee05a81b5c.sst	28104
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000048-7e0428d0-e5b0-4e4e-81da-f4c7a19bfb31.sst	28104
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000055-096e4639-295d-4b32-9a83-07de3965b7f9.sst	20046
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/5/SSTs/000055-7c1a7647-863b-48b2-9dc1-8a3d58b24c3d.sst	20046
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/2.zip	3445
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/3.zip	3551
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/4.zip	3637
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/5.zip	3731
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/6.zip	3761
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/7.zip	3629
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/8.zip	3718
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/9.zip	3691
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000012-7c8a061f-7745-4c46-b6ea-c4825317ec26.sst	9997
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000012-89dc65f0-365a-4c52-b54a-a5802cfe3731.sst	9997
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000019-0e469892-22f2-4c5e-a23a-425826701ae0.sst	14427
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000019-a5b6c771-8b10-4bd2-9164-99146dcd8b7e.sst	14427
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000026-248c5432-81b0-44af-aecc-688fea9c7323.sst	19133
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000026-a855a72b-ca2c-4c2d-8980-6fd5fd0bb062.sst	19133
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000033-4df2511e-ab2d-4f33-86ed-b181ed11e6d0.sst	21168
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000033-82ea9f13-08d0-466d-aafb-1b399315545f.sst	21168
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000040-73df498d-e6df-4f66-abcb-aa097ff083b5.sst	29500
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000040-f357b6b1-b243-4826-b689-6ae5711d68b0.sst	29500
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000041-a637ea56-6546-46c2-9b71-046acdcab2df.sst	24343
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000041-e472f27f-6285-4aef-ac33-bc77796e440b.sst	24343
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000048-953977f6-4f71-47a1-a8fa-0a9dd5f800a1.sst	28667
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000048-e4001fd3-86ce-4fad-85c5-3b26111ee7a0.sst	28667
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000055-3dbd260a-3360-4d2c-82a9-6970743dcd9d.sst	20672
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/6/SSTs/000055-eef3c32f-83e9-4a9a-a517-7099150ca976.sst	20672
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/2.zip	3446
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/3.zip	3553
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/4.zip	3664
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/5.zip	3763
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/6.zip	3789
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/7.zip	3639
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/8.zip	3735
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/9.zip	3704
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000012-643a60cb-1c83-4c80-8934-2807eff6da9e.sst	10684
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000012-6fb93cb2-c382-41c4-9f12-32ae43408753.sst	10684
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000019-a5323243-fb67-4490-970e-6599ed93ceff.sst	15313
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000019-cec2efba-5e4e-48e4-b293-89be4fd40ff4.sst	15313
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000026-90cf5469-5e4b-4efb-b6d3-25e09a55c2d6.sst	20965
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000026-d1820cb9-3475-474e-a81b-7a2e91200119.sst	20965
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000033-148831ba-5393-477b-9d77-cad5e46606f5.sst	24518
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000033-1762613a-cdad-4ca9-ae87-43c29d46cfd1.sst	24518
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000040-47bf47f2-8d40-4821-a8be-5db4bbcc8e48.sst	32033
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000040-c3d10736-41da-45d8-821f-c7d1b6665d20.sst	32033
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000041-71bb2b21-8f07-42f2-b09a-7dcf984d022c.sst	26816
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000041-8ec7727b-a3f1-4bc7-9ae1-cf0b59066b2b.sst	26816
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000048-198019d3-a1c0-4601-93dc-ecc835be2756.sst	29994
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000048-48aedcd1-4268-4bb0-9b23-fd155175c8fe.sst	29994
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000055-8d147a05-b448-43d5-9cd2-9e1e1c304d2a.sst	23341
+islenmis/_checkpoint/log/akis_yavas_yol/state/0/7/SSTs/000055-c9a05907-a15d-4afc-8ba1-b5001f25d330.sst	23341
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/2.zip	3524
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/3.zip	3708
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/4.zip	3885
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/5.zip	4065
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/6.zip	4196
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/7.zip	4368
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/8.zip	4544
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/9.zip	4544
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/SSTs/000008-a7450c10-c36d-44fb-b291-11d571ad22c8.sst	52267
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/SSTs/000009-073a9369-1724-4778-98ef-7f3ed4055544.sst	58728
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/SSTs/000010-b1ad6fa4-2b27-4489-8f77-9d0b9fb22bed.sst	57673
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/SSTs/000011-31cae83b-2f02-4a7b-90d9-c2c89a2d1dd3.sst	61913
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/SSTs/000012-14b89569-7d35-44b1-9a8f-2f6ba33f2d04.sst	218218
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/SSTs/000013-f13e288a-f3be-4026-ad6c-77564c642b49.sst	59583
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/SSTs/000014-c6851cd5-4a1e-4cd3-b4d3-4c56311ad03b.sst	64491
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/SSTs/000015-4835d213-b62c-44f7-94eb-ba9ac7eac273.sst	11402
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/0/_metadata/schema	214
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/2.zip	3528
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/3.zip	3715
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/4.zip	3891
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/5.zip	4067
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/6.zip	4203
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/7.zip	4376
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/8.zip	4551
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/9.zip	4551
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/SSTs/000008-8d2418eb-d8ea-47a1-a47f-25cb453c530d.sst	54842
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/SSTs/000009-ed2a691e-9bb9-4715-8801-d93a2b82e89e.sst	59778
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/SSTs/000010-e8e2c3e9-bfa2-47d2-a32a-3fee62507f3f.sst	62847
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/SSTs/000011-e9e716df-0644-420d-89c0-af112b80a4f5.sst	63823
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/SSTs/000012-361e73b2-1107-46a4-bb23-43280c7fde88.sst	228833
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/SSTs/000013-02dd2e13-781d-4bfb-b9af-ac5f0f973e3c.sst	61210
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/SSTs/000014-04872b9c-3058-438a-bb2c-cad99f8b1deb.sst	63324
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/1/SSTs/000015-fc751cfc-3a0d-41bb-b56b-a7ca0e2a5ebe.sst	11480
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/2.zip	3529
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/3.zip	3713
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/4.zip	3887
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/5.zip	4059
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/6.zip	4200
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/7.zip	4376
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/8.zip	4551
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/9.zip	4551
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/SSTs/000008-308cc544-cedb-4c5d-a95b-4227c75a3861.sst	52309
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/SSTs/000009-be3131d1-bdaf-4f31-ae25-067ce8eaac04.sst	61493
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/SSTs/000010-da42f1d7-68cb-4a01-b028-cf458ed497d5.sst	61941
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/SSTs/000011-c1d5b4c6-7f77-4418-8b38-2f58b1adf1e5.sst	60008
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/SSTs/000012-69a0780c-1045-4086-9c16-e0c4f94d49e7.sst	223284
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/SSTs/000013-010382ff-89df-4efc-a07c-4169ecfe5624.sst	58848
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/SSTs/000014-5c636657-7087-4e92-a010-37f2743b2c17.sst	56127
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/2/SSTs/000015-3fec2c98-9f9c-412d-ae79-027ffb6fce04.sst	10921
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/2.zip	3529
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/3.zip	3716
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/4.zip	3892
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/5.zip	4072
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/6.zip	4202
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/7.zip	4376
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/8.zip	4550
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/9.zip	4550
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/SSTs/000008-4456198c-5b85-4caa-aad5-d665cb8a9071.sst	51514
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/SSTs/000009-5887807d-4f17-4475-8de4-96b062e4277a.sst	57910
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/SSTs/000010-14c37cc5-6f1a-47bf-b758-ecf9b21177e8.sst	60926
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/SSTs/000011-d827265f-772b-4813-acac-ec2117801e48.sst	61636
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/SSTs/000012-dcbc7b75-bc4d-4906-be59-67560a8c6894.sst	219205
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/SSTs/000013-f6cda44a-e3b7-4e1b-b9fb-ed08b56de544.sst	63247
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/SSTs/000014-6529407d-a056-4d98-b3e9-2c8bb867611c.sst	60171
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/3/SSTs/000015-bed487e1-af50-441c-81ef-54fb8ad9a900.sst	10240
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/2.zip	3530
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/3.zip	3714
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/4.zip	3894
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/5.zip	4070
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/6.zip	4203
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/7.zip	4376
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/8.zip	4553
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/9.zip	4553
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/SSTs/000008-072ae0f8-f5de-485e-9cd8-06b2f7b1a9f6.sst	51914
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/SSTs/000009-ea504110-a28d-4e9f-a93a-e1d653e8b9c4.sst	57398
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/SSTs/000010-89ed1ace-a6ef-4131-93cf-eb8bd91853ad.sst	59961
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/SSTs/000011-98f2a312-8db0-482e-b85c-721deab3384f.sst	59050
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/SSTs/000012-398b2f4c-25da-44a2-a945-641d6d34dd53.sst	216055
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/SSTs/000013-8bd054cd-aba1-4da3-b746-ebfccb64be5f.sst	58058
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/SSTs/000014-359cb8c6-9f0e-4f63-869d-c95f7210c4c3.sst	59286
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/4/SSTs/000015-a64f0c1d-4a8c-4bed-9431-7168a8fd7450.sst	10424
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/2.zip	3528
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/3.zip	3712
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/4.zip	3889
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/5.zip	4061
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/6.zip	4195
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/7.zip	4367
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/8.zip	4543
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/9.zip	4543
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/SSTs/000008-478eb16a-b83d-4222-b43a-a169aea09051.sst	52283
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/SSTs/000009-09bafbe9-591b-42d7-aaf3-e6729cc489b1.sst	56362
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/SSTs/000010-d279a97c-37d5-4274-acfb-3ef1f97d8fda.sst	62579
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/SSTs/000011-25cbaf9d-f37b-4fac-a68b-78b3a477257f.sst	59357
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/SSTs/000012-5a60ecdf-9ebf-4815-bea7-ada3ecfdb2f3.sst	218311
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/SSTs/000013-4011d666-2633-4ba7-abba-1bd24ffdd505.sst	62732
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/SSTs/000014-b5a741e4-7b10-43c2-80a9-caf18251cc59.sst	61713
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/5/SSTs/000015-9e5ca068-59c0-4657-9f50-0ff040cc9ff3.sst	11215
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/2.zip	3532
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/3.zip	3718
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/4.zip	3897
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/5.zip	4076
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/6.zip	4203
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/7.zip	4375
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/8.zip	4543
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/9.zip	4543
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/SSTs/000008-e8dc918a-02d6-45cf-a07e-575176b45fe2.sst	53930
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/SSTs/000009-a7cd2d51-b407-4950-a1d7-34bb39a39be8.sst	59260
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/SSTs/000010-eaced852-cbe9-48a3-b748-6896395a1571.sst	60011
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/SSTs/000011-bf191f52-b6d8-4447-99de-8ad8350bd35b.sst	61906
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/SSTs/000012-ac52aa7c-73d5-4b56-bf27-14d59f335782.sst	222618
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/SSTs/000013-f06182ed-3f50-4e82-ab4a-cf39f88b79ed.sst	61758
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/SSTs/000014-ef696c23-c66e-4392-80d3-b621523d85f2.sst	58512
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/6/SSTs/000015-6343667a-b1e4-4c61-a692-68764ebb9629.sst	10628
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/1.zip	3212
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/2.zip	3528
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/3.zip	3713
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/4.zip	3886
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/5.zip	4058
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/6.zip	4196
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/7.zip	4369
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/8.zip	4541
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/9.zip	4541
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/SSTs/000008-4ce60a42-fa48-4720-be5a-5067989e61fe.sst	53479
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/SSTs/000009-f2ba55fd-b01f-4ac5-aa0e-78acbfba792a.sst	60212
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/SSTs/000010-e3d04af6-0801-4dbe-8458-a1e6f304989d.sst	60266
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/SSTs/000011-9b16740e-1dc3-45f8-b3c4-bc4efe73fc83.sst	58582
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/SSTs/000012-6dce830c-6e43-4ffd-b25e-08b447682019.sst	219842
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/SSTs/000013-da48a76b-eda2-4367-bf96-26203cc91449.sst	61126
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/SSTs/000014-5fdd96b7-4618-4b7d-90f8-7263f2ad9f2f.sst	62712
+islenmis/_checkpoint/log/akis_yavas_yol/state/1/7/SSTs/000015-d131e07a-071a-4e46-b59a-639f24dade1d.sst	11493
+islenmis/_checkpoint/log/olaylar/commits/0	29
+islenmis/_checkpoint/log/olaylar/commits/1	41
+islenmis/_checkpoint/log/olaylar/commits/2	41
+islenmis/_checkpoint/log/olaylar/commits/3	41
+islenmis/_checkpoint/log/olaylar/commits/4	41
+islenmis/_checkpoint/log/olaylar/commits/5	41
+islenmis/_checkpoint/log/olaylar/commits/6	41
+islenmis/_checkpoint/log/olaylar/commits/7	41
+islenmis/_checkpoint/log/olaylar/commits/8	41
+islenmis/_checkpoint/log/olaylar/metadata	45
+islenmis/_checkpoint/log/olaylar/offsets/0	810
+islenmis/_checkpoint/log/olaylar/offsets/1	810
+islenmis/_checkpoint/log/olaylar/offsets/2	822
+islenmis/_checkpoint/log/olaylar/offsets/3	822
+islenmis/_checkpoint/log/olaylar/offsets/4	822
+islenmis/_checkpoint/log/olaylar/offsets/5	823
+islenmis/_checkpoint/log/olaylar/offsets/6	823
+islenmis/_checkpoint/log/olaylar/offsets/7	824
+islenmis/_checkpoint/log/olaylar/offsets/8	824
+islenmis/_checkpoint/log/olaylar/sources/0/0	178
+islenmis/_checkpoint/log/olaylar/state/0/0/1.zip	3212
+islenmis/_checkpoint/log/olaylar/state/0/0/2.zip	3531
+islenmis/_checkpoint/log/olaylar/state/0/0/3.zip	3717
+islenmis/_checkpoint/log/olaylar/state/0/0/4.zip	3893
+islenmis/_checkpoint/log/olaylar/state/0/0/5.zip	4070
+islenmis/_checkpoint/log/olaylar/state/0/0/6.zip	4198
+islenmis/_checkpoint/log/olaylar/state/0/0/7.zip	4374
+islenmis/_checkpoint/log/olaylar/state/0/0/8.zip	4550
+islenmis/_checkpoint/log/olaylar/state/0/0/9.zip	4550
+islenmis/_checkpoint/log/olaylar/state/0/0/SSTs/000008-1a8304e8-4da4-4f51-b9b4-d85ea3786aab.sst	52267
+islenmis/_checkpoint/log/olaylar/state/0/0/SSTs/000009-9b15d194-9307-4a1c-9333-3b6449961723.sst	58728
+islenmis/_checkpoint/log/olaylar/state/0/0/SSTs/000010-c00ac9c1-411a-4d83-a12b-6b672ffb2f9d.sst	57673
+islenmis/_checkpoint/log/olaylar/state/0/0/SSTs/000011-98ae6de4-77ac-4154-81e3-550df9f47e74.sst	61913
+islenmis/_checkpoint/log/olaylar/state/0/0/SSTs/000012-4fd78a54-de61-452b-b725-ab3f0863193b.sst	218218
+islenmis/_checkpoint/log/olaylar/state/0/0/SSTs/000013-cf8c06a6-a843-4933-b531-b265811d26ad.sst	59583
+islenmis/_checkpoint/log/olaylar/state/0/0/SSTs/000014-f1468ba4-2d71-4bcd-8815-d2512bd12196.sst	64491
+islenmis/_checkpoint/log/olaylar/state/0/0/SSTs/000015-9188f552-91e0-43f2-9f26-e6a12d4a6f95.sst	11402
+islenmis/_checkpoint/log/olaylar/state/0/0/_metadata/schema	214
+islenmis/_checkpoint/log/olaylar/state/0/1/1.zip	3212
+islenmis/_checkpoint/log/olaylar/state/0/1/2.zip	3529
+islenmis/_checkpoint/log/olaylar/state/0/1/3.zip	3715
+islenmis/_checkpoint/log/olaylar/state/0/1/4.zip	3892
+islenmis/_checkpoint/log/olaylar/state/0/1/5.zip	4066
+islenmis/_checkpoint/log/olaylar/state/0/1/6.zip	4200
+islenmis/_checkpoint/log/olaylar/state/0/1/7.zip	4371
+islenmis/_checkpoint/log/olaylar/state/0/1/8.zip	4544
+islenmis/_checkpoint/log/olaylar/state/0/1/9.zip	4544
+islenmis/_checkpoint/log/olaylar/state/0/1/SSTs/000008-cb6610c2-6243-4385-ac28-15c8a7449bd7.sst	54842
+islenmis/_checkpoint/log/olaylar/state/0/1/SSTs/000009-5007341d-3620-42fd-8011-3c7a98f9ea5a.sst	59778
+islenmis/_checkpoint/log/olaylar/state/0/1/SSTs/000010-52e11c50-f93b-4a09-a1c1-f47d8969c16a.sst	62847
+islenmis/_checkpoint/log/olaylar/state/0/1/SSTs/000011-75b1a9f4-f7c3-4c72-8bf8-6e98d1936b43.sst	63823
+islenmis/_checkpoint/log/olaylar/state/0/1/SSTs/000012-3eaa588a-b2f7-431e-aaa2-fe0e1debae2d.sst	228833
+islenmis/_checkpoint/log/olaylar/state/0/1/SSTs/000013-1de139c2-c377-47f7-bfc7-6ec7dc345df0.sst	61210
+islenmis/_checkpoint/log/olaylar/state/0/1/SSTs/000014-3058e35f-f6d8-4492-8d1c-fd74f8c606f2.sst	63324
+islenmis/_checkpoint/log/olaylar/state/0/1/SSTs/000015-8f07af41-b652-4702-803b-6cdfbf56ecd9.sst	11480
+islenmis/_checkpoint/log/olaylar/state/0/2/1.zip	3212
+islenmis/_checkpoint/log/olaylar/state/0/2/2.zip	3530
+islenmis/_checkpoint/log/olaylar/state/0/2/3.zip	3715
+islenmis/_checkpoint/log/olaylar/state/0/2/4.zip	3889
+islenmis/_checkpoint/log/olaylar/state/0/2/5.zip	4061
+islenmis/_checkpoint/log/olaylar/state/0/2/6.zip	4197
+islenmis/_checkpoint/log/olaylar/state/0/2/7.zip	4372
+islenmis/_checkpoint/log/olaylar/state/0/2/8.zip	4545
+islenmis/_checkpoint/log/olaylar/state/0/2/9.zip	4545
+islenmis/_checkpoint/log/olaylar/state/0/2/SSTs/000008-3efe51bd-38d0-41de-8e17-8e65650ec06c.sst	52309
+islenmis/_checkpoint/log/olaylar/state/0/2/SSTs/000009-4d78e485-3928-48d4-84fd-701a2662615f.sst	61493
+islenmis/_checkpoint/log/olaylar/state/0/2/SSTs/000010-9423c0fe-e533-434d-b913-9406f09e187a.sst	61941
+islenmis/_checkpoint/log/olaylar/state/0/2/SSTs/000011-0226bd0d-3270-4960-8130-31efa7cf12af.sst	60008
+islenmis/_checkpoint/log/olaylar/state/0/2/SSTs/000012-8ed0b9b3-7750-4b8d-8b50-b080291eee56.sst	223284
+islenmis/_checkpoint/log/olaylar/state/0/2/SSTs/000013-d2a76cf9-d01b-4425-804a-76d27084a194.sst	58848
+islenmis/_checkpoint/log/olaylar/state/0/2/SSTs/000014-d7d7e2a8-0cbd-42a0-860d-c7297a4b9311.sst	56127
+islenmis/_checkpoint/log/olaylar/state/0/2/SSTs/000015-61726f35-1f78-40bc-b441-fe92196de99a.sst	10921
+islenmis/_checkpoint/log/olaylar/state/0/3/1.zip	3212
+islenmis/_checkpoint/log/olaylar/state/0/3/2.zip	3527
+islenmis/_checkpoint/log/olaylar/state/0/3/3.zip	3712
+islenmis/_checkpoint/log/olaylar/state/0/3/4.zip	3892
+islenmis/_checkpoint/log/olaylar/state/0/3/5.zip	4072
+islenmis/_checkpoint/log/olaylar/state/0/3/6.zip	4199
+islenmis/_checkpoint/log/olaylar/state/0/3/7.zip	4373
+islenmis/_checkpoint/log/olaylar/state/0/3/8.zip	4547
+islenmis/_checkpoint/log/olaylar/state/0/3/9.zip	4547
+islenmis/_checkpoint/log/olaylar/state/0/3/SSTs/000008-937ac45d-9aa7-4633-9e53-b1bf2d3f34d4.sst	51514
+islenmis/_checkpoint/log/olaylar/state/0/3/SSTs/000009-82192137-1d32-4cfe-bd99-6e8d887c510e.sst	57910
+islenmis/_checkpoint/log/olaylar/state/0/3/SSTs/000010-a6beeced-7d10-479e-9f0d-d4ccdb67476b.sst	60926
+islenmis/_checkpoint/log/olaylar/state/0/3/SSTs/000011-769212a5-38c1-42f5-9757-d78fd5a8eab4.sst	61636
+islenmis/_checkpoint/log/olaylar/state/0/3/SSTs/000012-ca299f10-b24a-466c-acd6-1cc8695038f9.sst	219205
+islenmis/_checkpoint/log/olaylar/state/0/3/SSTs/000013-a1383424-fdc2-47d9-a46b-94565451a7ea.sst	63247
+islenmis/_checkpoint/log/olaylar/state/0/3/SSTs/000014-3ca654cc-b753-4946-9c9e-a9b52092ef87.sst	60171
+islenmis/_checkpoint/log/olaylar/state/0/3/SSTs/000015-d5339039-76e5-4a1a-bb75-8cb94c991892.sst	10240
+islenmis/_checkpoint/log/olaylar/state/0/4/1.zip	3212
+islenmis/_checkpoint/log/olaylar/state/0/4/2.zip	3529
+islenmis/_checkpoint/log/olaylar/state/0/4/3.zip	3712
+islenmis/_checkpoint/log/olaylar/state/0/4/4.zip	3892
+islenmis/_checkpoint/log/olaylar/state/0/4/5.zip	4069
+islenmis/_checkpoint/log/olaylar/state/0/4/6.zip	4202
+islenmis/_checkpoint/log/olaylar/state/0/4/7.zip	4371
+islenmis/_checkpoint/log/olaylar/state/0/4/8.zip	4548
+islenmis/_checkpoint/log/olaylar/state/0/4/9.zip	4548
+islenmis/_checkpoint/log/olaylar/state/0/4/SSTs/000008-63bdae35-215e-4d49-a013-bdba34d8338f.sst	51914
+islenmis/_checkpoint/log/olaylar/state/0/4/SSTs/000009-0e29db4d-e273-4f23-93c9-3ad0cfb29e50.sst	57398
+islenmis/_checkpoint/log/olaylar/state/0/4/SSTs/000010-a164d211-33b2-42c7-911b-ed108464e15d.sst	59961
+islenmis/_checkpoint/log/olaylar/state/0/4/SSTs/000011-30e2795f-d629-43cc-a022-a2e7e0ba03d3.sst	59050
+islenmis/_checkpoint/log/olaylar/state/0/4/SSTs/000012-16ad0471-2f3f-43aa-8e6b-68fa05dc259d.sst	216055
+islenmis/_checkpoint/log/olaylar/state/0/4/SSTs/000013-556bd0fa-b5ef-4a29-b155-7791b755b7c6.sst	58058
+islenmis/_checkpoint/log/olaylar/state/0/4/SSTs/000014-fdb5c7a0-2565-4bc9-9786-5380b55e2754.sst	59286
+islenmis/_checkpoint/log/olaylar/state/0/4/SSTs/000015-4e309e7b-9ed3-4106-a7a0-a4c624a1d1cb.sst	10424
+islenmis/_checkpoint/log/olaylar/state/0/5/1.zip	3212
+islenmis/_checkpoint/log/olaylar/state/0/5/2.zip	3529
+islenmis/_checkpoint/log/olaylar/state/0/5/3.zip	3717
+islenmis/_checkpoint/log/olaylar/state/0/5/4.zip	3890
+islenmis/_checkpoint/log/olaylar/state/0/5/5.zip	4063
+islenmis/_checkpoint/log/olaylar/state/0/5/6.zip	4198
+islenmis/_checkpoint/log/olaylar/state/0/5/7.zip	4371
+islenmis/_checkpoint/log/olaylar/state/0/5/8.zip	4542
+islenmis/_checkpoint/log/olaylar/state/0/5/9.zip	4542
+islenmis/_checkpoint/log/olaylar/state/0/5/SSTs/000008-2316e180-158b-4a38-a0f8-1e1e02688bd1.sst	52283
+islenmis/_checkpoint/log/olaylar/state/0/5/SSTs/000009-b2d95466-9c54-4248-9610-56e27a6c96f1.sst	56362
+islenmis/_checkpoint/log/olaylar/state/0/5/SSTs/000010-be303c05-053b-4f34-befc-da3f76c11685.sst	62579
+islenmis/_checkpoint/log/olaylar/state/0/5/SSTs/000011-9625ebe8-e6f9-4166-9a9b-ed69a8e7dc73.sst	59357
+islenmis/_checkpoint/log/olaylar/state/0/5/SSTs/000012-2b8fd192-55d9-4dc0-b74e-0075036a6d0f.sst	218311
+islenmis/_checkpoint/log/olaylar/state/0/5/SSTs/000013-e3fc889f-380c-4af6-87f4-0c9ab491f440.sst	62732
+islenmis/_checkpoint/log/olaylar/state/0/5/SSTs/000014-e03a2a1e-f582-4564-9266-fe8e8439998a.sst	61713
+islenmis/_checkpoint/log/olaylar/state/0/5/SSTs/000015-18e18e15-89fc-4d39-a233-d3d1a43c7200.sst	11215
+islenmis/_checkpoint/log/olaylar/state/0/6/1.zip	3212
+islenmis/_checkpoint/log/olaylar/state/0/6/2.zip	3530
+islenmis/_checkpoint/log/olaylar/state/0/6/3.zip	3717
+islenmis/_checkpoint/log/olaylar/state/0/6/4.zip	3894
+islenmis/_checkpoint/log/olaylar/state/0/6/5.zip	4062
+islenmis/_checkpoint/log/olaylar/state/0/6/6.zip	4199
+islenmis/_checkpoint/log/olaylar/state/0/6/7.zip	4371
+islenmis/_checkpoint/log/olaylar/state/0/6/8.zip	4544
+islenmis/_checkpoint/log/olaylar/state/0/6/9.zip	4544
+islenmis/_checkpoint/log/olaylar/state/0/6/SSTs/000008-854d0955-b5df-4d2c-8fff-51163b0d1b18.sst	53930
+islenmis/_checkpoint/log/olaylar/state/0/6/SSTs/000009-648fe4bb-d7a1-4da5-97e8-caf1d4def5e1.sst	59260
+islenmis/_checkpoint/log/olaylar/state/0/6/SSTs/000010-2e44b13e-2736-4654-91db-4e60ddaca8e8.sst	60011
+islenmis/_checkpoint/log/olaylar/state/0/6/SSTs/000011-77bed35e-7185-4bff-8a11-1f7c99c0cb53.sst	61906
+islenmis/_checkpoint/log/olaylar/state/0/6/SSTs/000012-912bdcad-5942-41da-9404-d00744203152.sst	222618
+islenmis/_checkpoint/log/olaylar/state/0/6/SSTs/000013-5795cb03-a2e8-4564-ba44-c8ac39e1a51c.sst	61758
+islenmis/_checkpoint/log/olaylar/state/0/6/SSTs/000014-50b299c8-3142-4e19-9de9-a2e7c93a1dd8.sst	58512
+islenmis/_checkpoint/log/olaylar/state/0/6/SSTs/000015-01143ba0-a4e2-4c39-a6aa-f7330f43f0da.sst	10628
+islenmis/_checkpoint/log/olaylar/state/0/7/1.zip	3212
+islenmis/_checkpoint/log/olaylar/state/0/7/2.zip	3528
+islenmis/_checkpoint/log/olaylar/state/0/7/3.zip	3714
+islenmis/_checkpoint/log/olaylar/state/0/7/4.zip	3891
+islenmis/_checkpoint/log/olaylar/state/0/7/5.zip	4066
+islenmis/_checkpoint/log/olaylar/state/0/7/6.zip	4199
+islenmis/_checkpoint/log/olaylar/state/0/7/7.zip	4371
+islenmis/_checkpoint/log/olaylar/state/0/7/8.zip	4542
+islenmis/_checkpoint/log/olaylar/state/0/7/9.zip	4542
+islenmis/_checkpoint/log/olaylar/state/0/7/SSTs/000008-bb3528e6-3000-46f5-8686-3f9b85d380b3.sst	53479
+islenmis/_checkpoint/log/olaylar/state/0/7/SSTs/000009-a91a0262-e761-447a-9eba-45459adbb0f8.sst	60212
+islenmis/_checkpoint/log/olaylar/state/0/7/SSTs/000010-514d9f12-c4b3-4006-8d76-aeaa9e1b5abc.sst	60266
+islenmis/_checkpoint/log/olaylar/state/0/7/SSTs/000011-63ad9f2f-4953-4538-b0b4-8aa521455f1c.sst	58582
+islenmis/_checkpoint/log/olaylar/state/0/7/SSTs/000012-25ed10c0-1d1d-495b-ab13-0748d92be532.sst	219842
+islenmis/_checkpoint/log/olaylar/state/0/7/SSTs/000013-79541572-d91a-4407-9f21-a533b7bb6dfe.sst	61126
+islenmis/_checkpoint/log/olaylar/state/0/7/SSTs/000014-9c07b57c-62b8-40c1-95cb-1f9c862fc73e.sst	62712
+islenmis/_checkpoint/log/olaylar/state/0/7/SSTs/000015-151670cf-19d8-4252-96f2-a4ff589a5171.sst	11493
+islenmis/_dogrulama/duckdb.parquet	185
+islenmis/_dogrulama/spark/_SUCCESS	0
+islenmis/_dogrulama/spark/part-00000-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	737
+islenmis/_dogrulama/spark/part-00001-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	743
+islenmis/_dogrulama/spark/part-00002-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	739
+islenmis/_dogrulama/spark/part-00003-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	745
+islenmis/_dogrulama/spark/part-00004-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	738
+islenmis/_dogrulama/spark/part-00005-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	741
+islenmis/_dogrulama/spark/part-00006-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	737
+islenmis/_dogrulama/spark/part-00007-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	741
+islenmis/_dogrulama/spark/part-00008-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	739
+islenmis/_dogrulama/spark/part-00009-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	743
+islenmis/_dogrulama/spark/part-00010-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	737
+islenmis/_dogrulama/spark/part-00011-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	741
+islenmis/_dogrulama/spark/part-00012-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	739
+islenmis/_dogrulama/spark/part-00013-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	741
+islenmis/_dogrulama/spark/part-00014-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	737
+islenmis/_dogrulama/spark/part-00015-3c440903-c552-4468-bca2-b21756267b6b-c000.snappy.parquet	741
+islenmis/akis/log/_spark_metadata/0	2
+islenmis/akis/log/_spark_metadata/1	1898
+islenmis/akis/log/_spark_metadata/2	1898
+islenmis/akis/log/_spark_metadata/3	1898
+islenmis/akis/log/_spark_metadata/4	1898
+islenmis/akis/log/_spark_metadata/5	1898
+islenmis/akis/log/_spark_metadata/6	1898
+islenmis/akis/log/_spark_metadata/7	1890
+islenmis/akis/log/_spark_metadata/8	2
+islenmis/akis/log/tarih=2026-12-05/part-00000-1cc878b5-8483-40fe-8ed3-fde00f2f9acb.c000.snappy.parquet	5875
+islenmis/akis/log/tarih=2026-12-05/part-00000-2e7a8cc3-5b41-404a-a448-766afee1f900.c000.snappy.parquet	17982
+islenmis/akis/log/tarih=2026-12-05/part-00000-676d5dfe-8622-435b-9da7-c7cc34669440.c000.snappy.parquet	19239
+islenmis/akis/log/tarih=2026-12-05/part-00000-b6297df5-ecb9-4e2f-a943-d42938759d0b.c000.snappy.parquet	18425
+islenmis/akis/log/tarih=2026-12-05/part-00000-d7e8c223-1e21-419c-bb5f-c76ce861a030.c000.snappy.parquet	18811
+islenmis/akis/log/tarih=2026-12-05/part-00000-db808317-09d2-4e02-b281-858532e7588d.c000.snappy.parquet	16412
+islenmis/akis/log/tarih=2026-12-05/part-00000-e5491154-2026-4d86-8621-0ea70edadffa.c000.snappy.parquet	19159
+islenmis/akis/log/tarih=2026-12-05/part-00001-17473085-5de5-4530-92cc-43297fad7041.c000.snappy.parquet	19193
+islenmis/akis/log/tarih=2026-12-05/part-00001-19e04fb3-4860-433c-b096-11ed8a644100.c000.snappy.parquet	19110
+islenmis/akis/log/tarih=2026-12-05/part-00001-5c7605c4-df00-45d0-8b49-c8fd5f22bb26.c000.snappy.parquet	19160
+islenmis/akis/log/tarih=2026-12-05/part-00001-5e2987ce-e589-41d9-b088-9fba6be0f388.c000.snappy.parquet	16748
+islenmis/akis/log/tarih=2026-12-05/part-00001-6ce399dc-6842-434a-b2ff-94522aff2c89.c000.snappy.parquet	18926
+islenmis/akis/log/tarih=2026-12-05/part-00001-6ecabd59-ce21-4a63-9299-c2d125594b65.c000.snappy.parquet	19765
+islenmis/akis/log/tarih=2026-12-05/part-00001-f0e9e204-303e-4fab-bc00-442e0476f864.c000.snappy.parquet	5993
+islenmis/akis/log/tarih=2026-12-05/part-00002-017891a9-bd53-4351-9a24-d7fb1b21cc74.c000.snappy.parquet	18646
+islenmis/akis/log/tarih=2026-12-05/part-00002-1de1a240-6f53-41b5-aeff-a6cf25410b36.c000.snappy.parquet	18574
+islenmis/akis/log/tarih=2026-12-05/part-00002-7f5ef39c-1d87-4e71-a495-0f33329d40dc.c000.snappy.parquet	19192
+islenmis/akis/log/tarih=2026-12-05/part-00002-954699a8-1571-4c98-96f8-7bccb041c509.c000.snappy.parquet	17416
+islenmis/akis/log/tarih=2026-12-05/part-00002-9cc70aad-67d1-46fe-b109-7d48ca1b383b.c000.snappy.parquet	19033
+islenmis/akis/log/tarih=2026-12-05/part-00002-ebd6b5b7-d983-4b0f-ac93-e950d0121b88.c000.snappy.parquet	16131
+islenmis/akis/log/tarih=2026-12-05/part-00002-f85a7add-86fe-4a4b-b6b1-8c982263f049.c000.snappy.parquet	5838
+islenmis/akis/log/tarih=2026-12-05/part-00003-40449ba1-12b1-4920-806d-fb0ea7b58d8f.c000.snappy.parquet	5661
+islenmis/akis/log/tarih=2026-12-05/part-00003-46329b27-3763-478f-9367-2a98ac1b9089.c000.snappy.parquet	19225
+islenmis/akis/log/tarih=2026-12-05/part-00003-7fbcd90f-6261-4b4e-ab33-21d92eb60c91.c000.snappy.parquet	19362
+islenmis/akis/log/tarih=2026-12-05/part-00003-81012fd6-66e1-4431-ae65-17c4a2bf40d3.c000.snappy.parquet	16054
+islenmis/akis/log/tarih=2026-12-05/part-00003-9bdeec97-4dc5-44ad-9617-ae4d3a903fe6.c000.snappy.parquet	18714
+islenmis/akis/log/tarih=2026-12-05/part-00003-a9a27fe8-1970-4165-825e-809b2685f310.c000.snappy.parquet	18339
+islenmis/akis/log/tarih=2026-12-05/part-00003-bc98b97d-c775-434d-bae8-060c020b6d73.c000.snappy.parquet	18243
+islenmis/akis/log/tarih=2026-12-05/part-00004-4321123b-8976-4070-bbc5-ca35a7a4c2d6.c000.snappy.parquet	17888
+islenmis/akis/log/tarih=2026-12-05/part-00004-58d35b0f-1cd0-411d-b6b0-f1a7d5a16ebd.c000.snappy.parquet	18503
+islenmis/akis/log/tarih=2026-12-05/part-00004-ac53d672-5eec-4ab3-b135-af47cc1ef893.c000.snappy.parquet	18654
+islenmis/akis/log/tarih=2026-12-05/part-00004-c5dfe8a9-1164-49c7-b020-0f91c4ab954c.c000.snappy.parquet	18361
+islenmis/akis/log/tarih=2026-12-05/part-00004-e0658f1b-1b21-4063-81ed-759f636aa264.c000.snappy.parquet	18493
+islenmis/akis/log/tarih=2026-12-05/part-00004-f338cd81-ae29-43d4-a9e5-0a9f052b9155.c000.snappy.parquet	5740
+islenmis/akis/log/tarih=2026-12-05/part-00004-f8f25a34-3da4-4893-a46c-bddaac253b4c.c000.snappy.parquet	16144
+islenmis/akis/log/tarih=2026-12-05/part-00005-149ec079-d020-4857-96e7-1fd6fdc14e8a.c000.snappy.parquet	5898
+islenmis/akis/log/tarih=2026-12-05/part-00005-27e5359b-fa56-4235-85a3-8da84e651a7d.c000.snappy.parquet	18860
+islenmis/akis/log/tarih=2026-12-05/part-00005-7797a620-27eb-43e8-a91f-d6be1e0ed831.c000.snappy.parquet	19252
+islenmis/akis/log/tarih=2026-12-05/part-00005-870253b4-85ef-4012-b2bc-4b5eb328faaf.c000.snappy.parquet	19106
+islenmis/akis/log/tarih=2026-12-05/part-00005-d33e5ded-035c-4a39-9809-9e9e4358a9ca.c000.snappy.parquet	16242
+islenmis/akis/log/tarih=2026-12-05/part-00005-f426070c-06d3-4ada-98cd-e974a48eca69.c000.snappy.parquet	18662
+islenmis/akis/log/tarih=2026-12-05/part-00005-f77538ed-fff8-431c-b63c-6f1110575e6a.c000.snappy.parquet	18063
+islenmis/akis/log/tarih=2026-12-05/part-00006-0da6de08-737d-4ba6-8716-9e119e5628eb.c000.snappy.parquet	16614
+islenmis/akis/log/tarih=2026-12-05/part-00006-44c6398e-bfdc-4971-90b4-143c4f75878e.c000.snappy.parquet	18178
+islenmis/akis/log/tarih=2026-12-05/part-00006-5baef488-5ea9-4a87-a2b5-f98cf52f0255.c000.snappy.parquet	18486
+islenmis/akis/log/tarih=2026-12-05/part-00006-60b29a8d-6f17-4aa8-ba87-6442935ca2cc.c000.snappy.parquet	18756
+islenmis/akis/log/tarih=2026-12-05/part-00006-c30ed003-d847-4b6f-8a4c-366dd8218b9c.c000.snappy.parquet	19223
+islenmis/akis/log/tarih=2026-12-05/part-00006-cfeebaed-566f-4640-bd90-df1be80c6f24.c000.snappy.parquet	18745
+islenmis/akis/log/tarih=2026-12-05/part-00006-f3bc1a89-a639-4d74-a673-5605a255ce14.c000.snappy.parquet	5738
+islenmis/akis/log/tarih=2026-12-05/part-00007-0fa29fd3-3e02-46c6-be61-2d2da50e6acc.c000.snappy.parquet	6041
+islenmis/akis/log/tarih=2026-12-05/part-00007-8551ab15-23d0-4be8-816d-83ccf55fe168.c000.snappy.parquet	18355
+islenmis/akis/log/tarih=2026-12-05/part-00007-87be6bb6-6688-4b93-a9f1-86864439129e.c000.snappy.parquet	18456
+islenmis/akis/log/tarih=2026-12-05/part-00007-d5c7b015-e8aa-4b06-893c-dbac6e7525f6.c000.snappy.parquet	19072
+islenmis/akis/log/tarih=2026-12-05/part-00007-e8a5936d-2cb8-480e-a49f-6fc625297afd.c000.snappy.parquet	16772
+islenmis/akis/log/tarih=2026-12-05/part-00007-ee369f0b-49de-467b-9272-335f05eeea9b.c000.snappy.parquet	18951
+islenmis/akis/log/tarih=2026-12-05/part-00007-f1539cc5-df31-43dc-9cf1-5ce9eecb2053.c000.snappy.parquet	18778
+== kova tablolar: 73 nesne, 783468 bayt
+tablolar/_dogrulama/_delta_log/00000000000000000000.json	5272
+tablolar/_dogrulama/_delta_log/00000000000000000001.json	1769
+tablolar/_dogrulama/_delta_log/_commits/	0
+tablolar/_dogrulama/part-00000-6dc5addc-cfc7-4443-926d-1d67ae63db54-c000.snappy.parquet	758
+tablolar/_dogrulama/part-00000-c1311e4a-bdc1-40ca-acae-f85ac97339b3-c000.snappy.parquet	300
+tablolar/_dogrulama/part-00001-81258a63-97aa-4f8d-834b-4a964f7b0ee2-c000.snappy.parquet	749
+tablolar/_dogrulama/part-00002-6ecd8e6d-c42a-454e-b46f-02169c22dc04-c000.snappy.parquet	745
+tablolar/_dogrulama/part-00003-39a496b6-22e2-4291-b117-83368da90ef5-c000.snappy.parquet	484
+tablolar/_dogrulama/part-00003-b02b5699-6953-4d4c-b187-8e12eac2d7cd-c000.snappy.parquet	751
+tablolar/_dogrulama/part-00004-0b2e02b2-2232-4c66-914d-75e1f0ee6942-c000.snappy.parquet	744
+tablolar/_dogrulama/part-00005-73f21acf-a787-4c98-a9da-2e95204fd52f-c000.snappy.parquet	747
+tablolar/_dogrulama/part-00006-5e33d81f-92fa-419a-bd10-36061b324fa2-c000.snappy.parquet	743
+tablolar/_dogrulama/part-00006-a3d7fcea-23e4-4961-b530-5de38e098c04-c000.snappy.parquet	484
+tablolar/_dogrulama/part-00007-3e0c662d-09c2-4da2-b654-fe4fe3973003-c000.snappy.parquet	747
+tablolar/_dogrulama/part-00008-70caa59b-9d33-4ba1-b194-954c3dfcfc99-c000.snappy.parquet	746
+tablolar/_dogrulama/part-00009-1f6e48ee-5798-4977-bd88-5a7453965b74-c000.snappy.parquet	750
+tablolar/_dogrulama/part-00009-e1d330fb-327a-408d-8c25-e017b9e98b24-c000.snappy.parquet	484
+tablolar/_dogrulama/part-00010-d3c28305-de0f-4ac9-b0ec-af9339ea199d-c000.snappy.parquet	744
+tablolar/_dogrulama/part-00011-b88e92f9-277a-47cb-baf6-ed51728a0f92-c000.snappy.parquet	748
+tablolar/_dogrulama/part-00012-d4393d8c-5bc3-40d8-a9fa-94b9a399f8d4-c000.snappy.parquet	747
+tablolar/_dogrulama/part-00012-ec67d513-7bab-4741-90af-ef9d3f5f86c8-c000.snappy.parquet	484
+tablolar/_dogrulama/part-00013-8b0837ba-d8b6-4d3c-9cd0-984615bfeb86-c000.snappy.parquet	747
+tablolar/_dogrulama/part-00014-92276d67-1d2b-4f3e-b86e-b69540e6cc53-c000.snappy.parquet	743
+tablolar/_dogrulama/part-00015-0bd6233a-1dc3-4905-8186-51fa894b5c34-c000.snappy.parquet	747
+tablolar/_dogrulama/part-00015-ad7bd435-29a8-4e9b-89b1-a5f575c23d5d-c000.snappy.parquet	484
+tablolar/akis_alarm/_delta_log/00000000000000000000.json	1789
+tablolar/akis_alarm/_delta_log/00000000000000000001.json	2437
+tablolar/akis_alarm/_delta_log/00000000000000000002.json	2729
+tablolar/akis_alarm/_delta_log/00000000000000000003.json	2880
+tablolar/akis_alarm/_delta_log/00000000000000000004.json	2882
+tablolar/akis_alarm/_delta_log/00000000000000000005.json	2885
+tablolar/akis_alarm/_delta_log/00000000000000000006.json	2887
+tablolar/akis_alarm/_delta_log/00000000000000000007.json	2885
+tablolar/akis_alarm/_delta_log/_commits/	0
+tablolar/akis_alarm/tarih=2026-12-05/part-00004-41910555-99c4-414b-b8c1-b7d304d4b456.c000.snappy.parquet	77481
+tablolar/akis_alarm/tarih=2026-12-05/part-00004-42d5142c-5f28-4553-bdac-443d70c66bd8.c000.snappy.parquet	31041
+tablolar/akis_alarm/tarih=2026-12-05/part-00004-8d198d1d-a7a7-4cb6-a32f-5bf53a1ad632.c000.snappy.parquet	48992
+tablolar/akis_alarm/tarih=2026-12-05/part-00004-9e077db3-a592-4218-a022-ef16614d5160.c000.snappy.parquet	75076
+tablolar/akis_alarm/tarih=2026-12-05/part-00004-a4074f8d-ea50-47fe-a9ac-543cd9cf06a1.c000.snappy.parquet	40318
+tablolar/akis_alarm/tarih=2026-12-05/part-00004-cb74f7a3-c340-4a46-b1c3-3cf8b1e3fe2a.c000.snappy.parquet	60321
+tablolar/akis_alarm/tarih=2026-12-05/part-00004-fc9cbf0f-1e40-4859-8850-c6e98f1c9887.c000.snappy.parquet	67973
+tablolar/akis_yavas_yol/_delta_log/00000000000000000000.json	1534
+tablolar/akis_yavas_yol/_delta_log/00000000000000000001.json	1692
+tablolar/akis_yavas_yol/_delta_log/00000000000000000002.json	1935
+tablolar/akis_yavas_yol/_delta_log/00000000000000000003.json	1936
+tablolar/akis_yavas_yol/_delta_log/00000000000000000004.json	1937
+tablolar/akis_yavas_yol/_delta_log/00000000000000000005.json	1937
+tablolar/akis_yavas_yol/_delta_log/00000000000000000006.json	1928
+tablolar/akis_yavas_yol/_delta_log/00000000000000000007.json	1937
+tablolar/akis_yavas_yol/_delta_log/_commits/	0
+tablolar/akis_yavas_yol/tarih=2026-12-05/part-00000-0312ccc3-389c-49ce-89c0-84d2bfdff7ae.c000.snappy.parquet	3629
+tablolar/akis_yavas_yol/tarih=2026-12-05/part-00000-6cc36ebf-b01d-40ca-a9b2-d84b0b0c160d.c000.snappy.parquet	3907
+tablolar/akis_yavas_yol/tarih=2026-12-05/part-00000-7ba74d8e-8753-4d9b-966c-6f3270929c11.c000.snappy.parquet	3949
+tablolar/akis_yavas_yol/tarih=2026-12-05/part-00000-88ab1e04-fdf9-42d3-955b-cd2deaaf2c23.c000.snappy.parquet	3906
+tablolar/akis_yavas_yol/tarih=2026-12-05/part-00000-9a28c6c1-1e8c-4e87-a92e-8859921fe8b6.c000.snappy.parquet	3911
+tablolar/akis_yavas_yol/tarih=2026-12-05/part-00000-a45ee0a8-a334-4231-b4b4-c43c8cccc8ea.c000.snappy.parquet	3372
+tablolar/akis_yavas_yol/tarih=2026-12-05/part-00000-d4fe97e7-fa78-4376-b9cf-b4213e8360f1.c000.snappy.parquet	3665
+tablolar/akis_yol_gecikme/_delta_log/00000000000000000000.json	1459
+tablolar/akis_yol_gecikme/_delta_log/00000000000000000001.json	2272
+tablolar/akis_yol_gecikme/_delta_log/00000000000000000002.json	2563
+tablolar/akis_yol_gecikme/_delta_log/00000000000000000003.json	2563
+tablolar/akis_yol_gecikme/_delta_log/00000000000000000004.json	2566
+tablolar/akis_yol_gecikme/_delta_log/00000000000000000005.json	2577
+tablolar/akis_yol_gecikme/_delta_log/00000000000000000006.json	2566
+tablolar/akis_yol_gecikme/_delta_log/00000000000000000007.json	2564
+tablolar/akis_yol_gecikme/_delta_log/_commits/	0
+tablolar/akis_yol_gecikme/tarih=2026-12-05/part-00004-41aed9c6-fc36-412e-8f69-fd5393b33d68.c000.snappy.parquet	27517
+tablolar/akis_yol_gecikme/tarih=2026-12-05/part-00004-4e839b47-952d-42f4-99b4-14a242f82cb2.c000.snappy.parquet	31897
+tablolar/akis_yol_gecikme/tarih=2026-12-05/part-00004-51d967e5-aacc-494c-8ff4-67adf5f458b0.c000.snappy.parquet	44756
+tablolar/akis_yol_gecikme/tarih=2026-12-05/part-00004-6ddd23af-b320-4900-bd3f-f56d9dac27dc.c000.snappy.parquet	51592
+tablolar/akis_yol_gecikme/tarih=2026-12-05/part-00004-7f69ba2d-3191-4d7d-a294-a4aace1797e2.c000.snappy.parquet	21583
+tablolar/akis_yol_gecikme/tarih=2026-12-05/part-00004-88047dfb-2047-4a40-8031-1c83af5efa0d.c000.snappy.parquet	49331
+tablolar/akis_yol_gecikme/tarih=2026-12-05/part-00004-ea4c20a1-f03b-4e11-8c11-561716ec4917.c000.snappy.parquet	52194
+
+-- silme öncesi (özet):
+ham: toplam 15 · silinecek önekler altında 0 · diğer 15
+islenmis: toplam 960 · silinecek önekler altında 942 · diğer 18
+tablolar: toplam 73 · silinecek önekler altında 48 · diğer 25
+-- silinen önekler (yalnızca bunlar):
+silindi islenmis/_checkpoint/log/: 877 nesne
+silindi islenmis/akis/log/: 65 nesne
+silindi tablolar/akis_alarm/: 16 nesne
+silindi tablolar/akis_yol_gecikme/: 16 nesne
+silindi tablolar/akis_yavas_yol/: 16 nesne
+-- silme sonrası (özet); 'diğer' sayıları öncekiyle aynı olmalı:
+ham: toplam 15 · silinecek önekler altında 0 · diğer 15
+islenmis: toplam 18 · silinecek önekler altında 0 · diğer 18
+tablolar: toplam 25 · silinecek önekler altında 0 · diğer 25
+
+== W11-kart-1 · W=11 dk · geç oranı=0.15 · gönderilen=68360 (ana 60000 + kuyruk 8360)
+ana üretim (UTC): 2026-12-06T08:18:30Z – 2026-12-06T08:23:31Z · ana üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 300 
+kuyruk: python araclar/uretici.py --grup G231210008 --sablon log --hiz 10 --sure 836 
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi W11-kart-1 --watermark-dk 11  --ilerleme-dosya calisma/watermark/W11-kart-1/ilerleme.jsonl
+başlangıç offset'leri: {"web-loglari":{"0":26363,"1":170112,"10":33465,"11":26812,"12":9790,"13":17334,"14":25171,"15":11645,"2":5260,"3":10394,"4":18224,"5":8345,"6":17550,"7":45029,"8":86740,"9":6391}}
+bitiş offset'leri:     {"web-loglari":{"0":29862,"1":192542,"10":37952,"11":30328,"12":11054,"13":19593,"14":28520,"15":13195,"2":5992,"3":11786,"4":20599,"5":9406,"6":19902,"7":51062,"8":98055,"9":7253}}
+toplam offset farkı: 68476
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi W11-kart-1 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 68360
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=68476
+okunan_mesaj=68476
+farkli_ham_mesaj=68360
+gonderildi_uretici=68360
+kirli=158
+temiz=68318
+tekil_temiz=68202
+akista_yazilan=68202
+kacan=0
+kacan_yuzde=0.0
+uyum: okunan_mesaj == offset_farki: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi W11-kart-1 --ana-bas 2026-12-06T08:18:30Z --ana-bit 2026-12-06T08:23:31Z
+
+══ Delta tabloları
+akis_alarm: 21071 satır · 34 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 4230 satır · 7 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 60 satır · 6 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/W11-kart-1/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 68202
+Parquet dosyası (işlem günlüğündeki): 304 adet · toplam 2388273 bayt · ortalama 7856 bayt · en küçük 3571 · en büyük 19438
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 4230 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 103 · son durumda alarm: 53 · geçici (sonradan alarm=false): 50 · alarm veren farklı yol: 49
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-06 08:19:00|2026-12-06 08:24:00|/urun/163|46   |10      |0.2174|true |kesin       |2026-12-06 08:22:35.251396|
+|2026-12-06 08:19:00|2026-12-06 08:24:00|/urun/388|46   |11      |0.2391|true |kesin       |2026-12-06 08:22:35.251396|
+|2026-12-06 08:18:00|2026-12-06 08:23:00|/urun/163|45   |8       |0.1778|true |kesin       |2026-12-06 08:22:35.251396|
+|2026-12-06 08:19:00|2026-12-06 08:24:00|/urun/18 |42   |9       |0.2143|true |kesin       |2026-12-06 08:22:35.251396|
+|2026-12-06 08:19:00|2026-12-06 08:24:00|/urun/114|42   |9       |0.2143|true |kesin       |2026-12-06 08:22:05.712249|
+|2026-12-06 08:18:00|2026-12-06 08:23:00|/urun/303|41   |7       |0.1707|true |kesin       |2026-12-06 08:21:34.146575|
+|2026-12-06 08:18:00|2026-12-06 08:23:00|/urun/18 |41   |7       |0.1707|true |kesin       |2026-12-06 08:21:34.146575|
+|2026-12-06 08:18:00|2026-12-06 08:23:00|/urun/388|41   |9       |0.2195|true |kesin       |2026-12-06 08:22:05.712249|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 103 · hâlâ on 8 · kesin 53 (önceki yığında ön alarmlı 53, aynı yığında doğrudan 0) · geri çekildi 42 (önceki yığında ön alarmlı 42, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %44.2
+[uretim_sonrasi] ön alarm verilen 101 · hâlâ on 8 · kesin 52 (önceki yığında ön alarmlı 52, aynı yığında doğrudan 0) · geri çekildi 41 (önceki yığında ön alarmlı 41, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %44.1
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 53, 'on': 8, None: 20968, 'geri_cekildi': 42}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 08:26:28 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 12326 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+08:20:00 UTC patlaması → ilk ön alarm yığını 4, Delta yazımı bitti 08:20:39.267000 → 39.3 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 93 · son durumda hâlâ alarm: 52 · geri çekilen: 41
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 729.3 s, en az 728.1 s, en çok 731.3 s
+
+══ ilerleme dosyası · koşu 20261206T081306-93c3
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=W11-kart-1
+ana üretim aralığı (UTC): 08:18:30 – 08:23:31
+
+-- akis_alarm: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68476 | kirli toplamı: 158 | tekil toplamı: 68202 | tekrar olarak düşen: 116
+mikro-yığın süresi (triggerExecution, girdili): ortalama 10.90 s, en az 9.11 s, en çok 13.72 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.82 s, en çok 42.92 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 10.81 s, en çok 13.72 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 40.49 s, en çok 42.08 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 65282, watermark ile düşen toplam 0, en çok durum belleği 54773648 bayt
+operatör stateStoreSave: en çok durum satırı 27200, watermark ile düşen toplam 0, en çok durum belleği 22803354 bayt
+son watermark: 2026-12-06T08:26:28.411Z
+foreachBatch süresi: ortalama 8.03 s, en çok 10.52 s
+kesinleştirme UPDATE: 40 yığında, ortalama 1.76 s, en çok 3.49 s, kesinleşen satır toplamı 12326
+
+-- akis_yavas_yol: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68476 | kirli toplamı: 158 | tekil toplamı: 68202 | tekrar olarak düşen: 116
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.62 s, en az 9.20 s, en çok 17.75 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.46 s, en çok 44.24 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.71 s, en çok 17.75 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 41.04 s, en çok 43.16 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 65282, watermark ile düşen toplam 0, en çok durum belleği 54794704 bayt
+operatör stateStoreSave: en çok durum satırı 5754, watermark ile düşen toplam 0, en çok durum belleği 54009868 bayt
+son watermark: 2026-12-06T08:26:28.411Z
+foreachBatch süresi: ortalama 10.55 s, en çok 16.25 s
+
+-- olaylar: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68476 | kirli toplamı: 158 | tekil toplamı: 68202 | tekrar olarak düşen: 116
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.22 s, en az 2.25 s, en çok 10.39 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 34.06 s, en çok 36.09 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 3.97 s, en çok 10.39 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 33.25 s, en çok 34.70 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 65282, watermark ile düşen toplam 0, en çok durum belleği 54794656 bayt
+son watermark: 2026-12-06T08:26:28.411Z
+
+JSON özeti: calisma/watermark/W11-kart-1/kontrol.json
+
+== W11-g30-1 · W=11 dk · geç oranı=0.30 · gönderilen=68360 (ana 60000 + kuyruk 8360)
+ana üretim (UTC): 2026-12-06T08:48:30Z – 2026-12-06T08:53:31Z · ana üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 300 --gec-orani 0.30
+kuyruk: python araclar/uretici.py --grup G231210008 --sablon log --hiz 10 --sure 836 --gec-orani 0.30
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi W11-g30-1 --watermark-dk 11  --ilerleme-dosya calisma/watermark/W11-g30-1/ilerleme.jsonl
+başlangıç offset'leri: {"web-loglari":{"0":29862,"1":192542,"10":37952,"11":30328,"12":11054,"13":19593,"14":28520,"15":13195,"2":5992,"3":11786,"4":20599,"5":9406,"6":19902,"7":51062,"8":98055,"9":7253}}
+bitiş offset'leri:     {"web-loglari":{"0":33364,"1":215027,"10":42325,"11":33862,"12":12385,"13":21859,"14":31788,"15":14745,"2":6691,"3":13183,"4":23099,"5":10471,"6":22202,"7":57098,"8":109410,"9":8076}}
+toplam offset farkı: 68484
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi W11-g30-1 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 68360
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=68484
+okunan_mesaj=68484
+farkli_ham_mesaj=68360
+gonderildi_uretici=68360
+kirli=150
+temiz=68334
+tekil_temiz=68210
+akista_yazilan=68210
+kacan=0
+kacan_yuzde=0.0
+uyum: okunan_mesaj == offset_farki: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi W11-g30-1 --ana-bas 2026-12-06T08:48:30Z --ana-bit 2026-12-06T08:53:31Z
+
+══ Delta tabloları
+akis_alarm: 21963 satır · 34 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 4393 satır · 7 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 61 satır · 7 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/W11-g30-1/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 68210
+Parquet dosyası (işlem günlüğündeki): 304 adet · toplam 2459135 bayt · ortalama 8089 bayt · en küçük 3643 · en büyük 20614
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 4393 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 101 · son durumda alarm: 60 · geçici (sonradan alarm=false): 41 · alarm veren farklı yol: 42
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol           |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-06 08:37:00|2026-12-06 08:42:00|/giris        |117  |20      |0.1709|true |kesin       |2026-12-06 08:49:34.554791|
+|2026-12-06 08:36:00|2026-12-06 08:41:00|/urunler      |79   |15      |0.1899|true |kesin       |2026-12-06 08:50:04.455099|
+|2026-12-06 08:36:00|2026-12-06 08:41:00|/static/app.js|69   |15      |0.2174|true |kesin       |2026-12-06 08:50:04.455099|
+|2026-12-06 08:36:00|2026-12-06 08:41:00|/giris        |64   |15      |0.2344|true |kesin       |2026-12-06 08:49:34.554791|
+|2026-12-06 08:36:00|2026-12-06 08:41:00|/             |60   |15      |0.25  |true |kesin       |2026-12-06 08:49:34.554791|
+|2026-12-06 08:36:00|2026-12-06 08:41:00|/sepet        |58   |10      |0.1724|true |kesin       |2026-12-06 08:50:04.455099|
+|2026-12-06 08:36:00|2026-12-06 08:41:00|/kampanya     |47   |12      |0.2553|true |kesin       |2026-12-06 08:50:04.455099|
+|2026-12-06 08:48:00|2026-12-06 08:53:00|/urun/435     |45   |8       |0.1778|true |kesin       |2026-12-06 08:53:04.303077|
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 101 · hâlâ on 11 · kesin 60 (önceki yığında ön alarmlı 60, aynı yığında doğrudan 0) · geri çekildi 30 (önceki yığında ön alarmlı 30, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %33.3
+[uretim_sonrasi] ön alarm verilen 88 · hâlâ on 11 · kesin 53 (önceki yığında ön alarmlı 53, aynı yığında doğrudan 0) · geri çekildi 24 (önceki yığında ön alarmlı 24, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %31.2
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 60, 'on': 11, None: 21862, 'geri_cekildi': 30}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 08:56:28 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 13539 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+08:50:00 UTC patlaması → ilk ön alarm yığını 4, Delta yazımı bitti 08:50:38.830000 → 38.8 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 77 · son durumda hâlâ alarm: 53 · geri çekilen: 24
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 728.8 s, en az 727.9 s, en çok 730.2 s
+
+══ ilerleme dosyası · koşu 20261206T084001-2a3a
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=W11-g30-1
+ana üretim aralığı (UTC): 08:48:30 – 08:53:31
+
+-- akis_alarm: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68484 | kirli toplamı: 150 | tekil toplamı: 68210 | tekrar olarak düşen: 124
+mikro-yığın süresi (triggerExecution, girdili): ortalama 10.98 s, en az 8.42 s, en çok 14.96 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.90 s, en çok 44.96 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.09 s, en çok 14.96 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 40.73 s, en çok 44.96 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 64793, watermark ile düşen toplam 0, en çok durum belleği 54629614 bayt
+operatör stateStoreSave: en çok durum satırı 28840, watermark ile düşen toplam 0, en çok durum belleği 24614044 bayt
+son watermark: 2026-12-06T08:56:28.348Z
+foreachBatch süresi: ortalama 8.08 s, en çok 12.59 s
+kesinleştirme UPDATE: 40 yığında, ortalama 1.85 s, en çok 4.02 s, kesinleşen satır toplamı 13539
+
+-- akis_yavas_yol: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68484 | kirli toplamı: 150 | tekil toplamı: 68210 | tekrar olarak düşen: 124
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.08 s, en az 8.59 s, en çok 18.25 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.92 s, en çok 44.44 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 12.56 s, en çok 18.25 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 41.93 s, en çok 43.09 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 64793, watermark ile düşen toplam 0, en çok durum belleği 54654366 bayt
+operatör stateStoreSave: en çok durum satırı 5908, watermark ile düşen toplam 0, en çok durum belleği 53340394 bayt
+son watermark: 2026-12-06T08:56:28.348Z
+foreachBatch süresi: ortalama 10.85 s, en çok 17.84 s
+
+-- olaylar: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68484 | kirli toplamı: 150 | tekil toplamı: 68210 | tekrar olarak düşen: 124
+mikro-yığın süresi (triggerExecution, girdili): ortalama 3.74 s, en az 2.05 s, en çok 9.31 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 33.58 s, en çok 36.11 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 3.71 s, en çok 9.31 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 33.09 s, en çok 34.10 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 64793, watermark ile düşen toplam 0, en çok durum belleği 54643574 bayt
+son watermark: 2026-12-06T08:56:28.348Z
+
+JSON özeti: calisma/watermark/W11-g30-1/kontrol.json
+
+== W11-kart-2 · W=11 dk · geç oranı=0.15 · gönderilen=68350 (ana 60000 + kuyruk 8350)
+ana üretim (UTC): 2026-12-06T09:18:30Z – 2026-12-06T09:23:32Z · ana üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 300 
+kuyruk: python araclar/uretici.py --grup G231210008 --sablon log --hiz 10 --sure 835 
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi W11-kart-2 --watermark-dk 11  --ilerleme-dosya calisma/watermark/W11-kart-2/ilerleme.jsonl
+başlangıç offset'leri: {"web-loglari":{"0":33364,"1":215027,"10":42325,"11":33862,"12":12385,"13":21859,"14":31788,"15":14745,"2":6691,"3":13183,"4":23099,"5":10471,"6":22202,"7":57098,"8":109410,"9":8076}}
+bitiş offset'leri:     {"web-loglari":{"0":36857,"1":237437,"10":46812,"11":37389,"12":13645,"13":24117,"14":35143,"15":16292,"2":7421,"3":14576,"4":25472,"5":11533,"6":24552,"7":63134,"8":120728,"9":8942}}
+toplam offset farkı: 68465
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi W11-kart-2 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 68350
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=68465
+okunan_mesaj=68465
+farkli_ham_mesaj=68350
+gonderildi_uretici=68350
+kirli=158
+temiz=68307
+tekil_temiz=68192
+akista_yazilan=68192
+kacan=0
+kacan_yuzde=0.0
+uyum: okunan_mesaj == offset_farki: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi W11-kart-2 --ana-bas 2026-12-06T09:18:30Z --ana-bit 2026-12-06T09:23:32Z
+
+══ Delta tabloları
+akis_alarm: 21076 satır · 34 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 4229 satır · 7 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 60 satır · 6 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/W11-kart-2/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 68192
+Parquet dosyası (işlem günlüğündeki): 304 adet · toplam 2407656 bayt · ortalama 7920 bayt · en küçük 3660 · en büyük 20410
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 4229 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 106 · son durumda alarm: 54 · geçici (sonradan alarm=false): 52 · alarm veren farklı yol: 49
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-06 09:19:00|2026-12-06 09:24:00|/urun/388|46   |11      |0.2391|true |kesin       |2026-12-06 09:22:37.554534|
+|2026-12-06 09:19:00|2026-12-06 09:24:00|/urun/163|46   |10      |0.2174|true |kesin       |2026-12-06 09:22:37.554534|
+|2026-12-06 09:18:00|2026-12-06 09:23:00|/urun/163|45   |8       |0.1778|true |kesin       |2026-12-06 09:22:37.554534|
+|2026-12-06 09:19:00|2026-12-06 09:24:00|/urun/114|42   |9       |0.2143|true |kesin       |2026-12-06 09:22:08.612884|
+|2026-12-06 09:19:00|2026-12-06 09:24:00|/urun/18 |42   |9       |0.2143|true |kesin       |2026-12-06 09:22:37.554534|
+|2026-12-06 09:18:00|2026-12-06 09:23:00|/urun/303|41   |7       |0.1707|true |kesin       |2026-12-06 09:21:34.556737|
+|2026-12-06 09:19:00|2026-12-06 09:24:00|/urun/303|41   |7       |0.1707|true |kesin       |2026-12-06 09:21:34.556737|
+|2026-12-06 09:18:00|2026-12-06 09:23:00|/urun/388|41   |9       |0.2195|true |kesin       |2026-12-06 09:22:08.612884|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 106 · hâlâ on 8 · kesin 54 (önceki yığında ön alarmlı 54, aynı yığında doğrudan 0) · geri çekildi 44 (önceki yığında ön alarmlı 44, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %44.9
+[uretim_sonrasi] ön alarm verilen 104 · hâlâ on 8 · kesin 53 (önceki yığında ön alarmlı 53, aynı yığında doğrudan 0) · geri çekildi 43 (önceki yığında ön alarmlı 43, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %44.8
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 54, 'on': 8, None: 20970, 'geri_cekildi': 44}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 09:26:28 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 12320 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+09:20:00 UTC patlaması → ilk ön alarm yığını 4, Delta yazımı bitti 09:20:36.651000 → 36.7 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 96 · son durumda hâlâ alarm: 53 · geri çekilen: 43
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 728.5 s, en az 726.7 s, en çok 730.4 s
+
+══ ilerleme dosyası · koşu 20261206T091001-674e
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=W11-kart-2
+ana üretim aralığı (UTC): 09:18:30 – 09:23:32
+
+-- akis_alarm: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68465 | kirli toplamı: 158 | tekil toplamı: 68192 | tekrar olarak düşen: 115
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.63 s, en az 6.69 s, en çok 23.08 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.58 s, en çok 53.08 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 13.18 s, en çok 23.08 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 43.12 s, en çok 53.08 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 65273, watermark ile düşen toplam 0, en çok durum belleği 54780088 bayt
+operatör stateStoreSave: en çok durum satırı 27162, watermark ile düşen toplam 0, en çok durum belleği 23022218 bayt
+son watermark: 2026-12-06T09:26:28.231Z
+foreachBatch süresi: ortalama 8.58 s, en çok 17.10 s
+kesinleştirme UPDATE: 40 yığında, ortalama 1.89 s, en çok 6.91 s, kesinleşen satır toplamı 12320
+
+-- akis_yavas_yol: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68465 | kirli toplamı: 158 | tekil toplamı: 68192 | tekrar olarak düşen: 115
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.70 s, en az 8.92 s, en çok 25.70 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 42.56 s, en çok 55.70 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 14.71 s, en çok 25.70 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 44.37 s, en çok 55.70 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 65273, watermark ile düşen toplam 0, en çok durum belleği 54763264 bayt
+operatör stateStoreSave: en çok durum satırı 5746, watermark ile düşen toplam 0, en çok durum belleği 54298162 bayt
+son watermark: 2026-12-06T09:26:28.231Z
+foreachBatch süresi: ortalama 11.40 s, en çok 23.38 s
+
+-- olaylar: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68465 | kirli toplamı: 158 | tekil toplamı: 68192 | tekrar olarak düşen: 115
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.21 s, en az 1.70 s, en çok 11.28 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 34.01 s, en çok 36.38 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 4.58 s, en çok 11.28 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 33.84 s, en çok 35.98 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 65273, watermark ile düşen toplam 0, en çok durum belleği 54768928 bayt
+son watermark: 2026-12-06T09:26:28.231Z
+
+JSON özeti: calisma/watermark/W11-kart-2/kontrol.json
+
+== W11-g30-2 · W=11 dk · geç oranı=0.30 · gönderilen=68350 (ana 60000 + kuyruk 8350)
+ana üretim (UTC): 2026-12-06T09:48:30Z – 2026-12-06T09:53:31Z · ana üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 300 --gec-orani 0.30
+kuyruk: python araclar/uretici.py --grup G231210008 --sablon log --hiz 10 --sure 835 --gec-orani 0.30
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi W11-g30-2 --watermark-dk 11  --ilerleme-dosya calisma/watermark/W11-g30-2/ilerleme.jsonl
+başlangıç offset'leri: {"web-loglari":{"0":36857,"1":237437,"10":46812,"11":37389,"12":13645,"13":24117,"14":35143,"15":16292,"2":7421,"3":14576,"4":25472,"5":11533,"6":24552,"7":63134,"8":120728,"9":8942}}
+bitiş offset'leri:     {"web-loglari":{"0":40356,"1":259928,"10":51194,"11":40927,"12":14972,"13":26388,"14":38405,"15":17837,"2":8123,"3":15979,"4":27963,"5":12590,"6":26845,"7":69166,"8":132089,"9":9765}}
+toplam offset farkı: 68477
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi W11-g30-2 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 68350
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=68477
+okunan_mesaj=68477
+farkli_ham_mesaj=68350
+gonderildi_uretici=68350
+kirli=148
+temiz=68329
+tekil_temiz=68202
+akista_yazilan=68202
+kacan=0
+kacan_yuzde=0.0
+uyum: okunan_mesaj == offset_farki: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi W11-g30-2 --ana-bas 2026-12-06T09:48:30Z --ana-bit 2026-12-06T09:53:31Z
+
+══ Delta tabloları
+akis_alarm: 21936 satır · 34 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 4388 satır · 7 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 61 satır · 7 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/W11-g30-2/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 68202
+Parquet dosyası (işlem günlüğündeki): 304 adet · toplam 2461244 bayt · ortalama 8096 bayt · en küçük 3670 · en büyük 20495
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 4388 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 102 · son durumda alarm: 59 · geçici (sonradan alarm=false): 43 · alarm veren farklı yol: 41
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol           |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-06 09:37:00|2026-12-06 09:42:00|/giris        |115  |20      |0.1739|true |kesin       |2026-12-06 09:49:33.328249|
+|2026-12-06 09:36:00|2026-12-06 09:41:00|/urunler      |77   |15      |0.1948|true |kesin       |2026-12-06 09:50:05.345082|
+|2026-12-06 09:36:00|2026-12-06 09:41:00|/api/arama    |76   |13      |0.1711|true |kesin       |2026-12-06 09:50:35.603731|
+|2026-12-06 09:36:00|2026-12-06 09:41:00|/static/app.js|67   |15      |0.2239|true |kesin       |2026-12-06 09:49:33.328249|
+|2026-12-06 09:36:00|2026-12-06 09:41:00|/giris        |62   |15      |0.2419|true |kesin       |2026-12-06 09:49:33.328249|
+|2026-12-06 09:36:00|2026-12-06 09:41:00|/             |60   |15      |0.25  |true |kesin       |2026-12-06 09:49:33.328249|
+|2026-12-06 09:36:00|2026-12-06 09:41:00|/sepet        |58   |10      |0.1724|true |kesin       |2026-12-06 09:50:05.345082|
+|2026-12-06 09:36:00|2026-12-06 09:41:00|/kampanya     |47   |12      |0.2553|true |kesin       |2026-12-06 09:50:05.345082|
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 102 · hâlâ on 12 · kesin 59 (önceki yığında ön alarmlı 59, aynı yığında doğrudan 0) · geri çekildi 31 (önceki yığında ön alarmlı 31, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %34.4
+[uretim_sonrasi] ön alarm verilen 87 · hâlâ on 12 · kesin 51 (önceki yığında ön alarmlı 51, aynı yığında doğrudan 0) · geri çekildi 24 (önceki yığında ön alarmlı 24, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %32.0
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 59, 'on': 12, None: 21834, 'geri_cekildi': 31}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 09:56:27 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 13526 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+09:50:00 UTC patlaması → ilk ön alarm yığını 4, Delta yazımı bitti 09:50:40.414000 → 40.4 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 75 · son durumda hâlâ alarm: 51 · geri çekilen: 24
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 728.5 s, en az 727.4 s, en çok 730.4 s
+
+══ ilerleme dosyası · koşu 20261206T094004-f920
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=W11-g30-2
+ana üretim aralığı (UTC): 09:48:30 – 09:53:31
+
+-- akis_alarm: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68477 | kirli toplamı: 148 | tekil toplamı: 68202 | tekrar olarak düşen: 127
+mikro-yığın süresi (triggerExecution, girdili): ortalama 10.93 s, en az 8.59 s, en çok 16.37 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.79 s, en çok 43.14 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.05 s, en çok 16.37 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 40.46 s, en çok 42.31 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 64795, watermark ile düşen toplam 0, en çok durum belleği 54610916 bayt
+operatör stateStoreSave: en çok durum satırı 28822, watermark ile düşen toplam 0, en çok durum belleği 24647562 bayt
+son watermark: 2026-12-06T09:56:27.882Z
+foreachBatch süresi: ortalama 8.24 s, en çok 15.78 s
+kesinleştirme UPDATE: 40 yığında, ortalama 1.77 s, en çok 2.76 s, kesinleşen satır toplamı 13526
+
+-- akis_yavas_yol: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68477 | kirli toplamı: 148 | tekil toplamı: 68202 | tekrar olarak düşen: 127
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.60 s, en az 8.15 s, en çok 18.51 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.41 s, en çok 44.22 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.95 s, en çok 18.51 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 41.22 s, en çok 43.15 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 64795, watermark ile düşen toplam 0, en çok durum belleği 54581332 bayt
+operatör stateStoreSave: en çok durum satırı 5914, watermark ile düşen toplam 0, en çok durum belleği 53984482 bayt
+son watermark: 2026-12-06T09:56:27.882Z
+foreachBatch süresi: ortalama 10.63 s, en çok 16.85 s
+
+-- olaylar: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68477 | kirli toplamı: 148 | tekil toplamı: 68202 | tekrar olarak düşen: 127
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.30 s, en az 2.45 s, en çok 8.94 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 34.17 s, en çok 36.25 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 4.32 s, en çok 8.94 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 33.81 s, en çok 34.70 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 64795, watermark ile düşen toplam 0, en çok durum belleği 54598724 bayt
+son watermark: 2026-12-06T09:56:27.882Z
+
+JSON özeti: calisma/watermark/W11-g30-2/kontrol.json
+
+== W11-kart-3 · W=11 dk · geç oranı=0.15 · gönderilen=68350 (ana 60000 + kuyruk 8350)
+ana üretim (UTC): 2026-12-06T10:18:30Z – 2026-12-06T10:23:32Z · ana üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 300 
+kuyruk: python araclar/uretici.py --grup G231210008 --sablon log --hiz 10 --sure 835 
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi W11-kart-3 --watermark-dk 11  --ilerleme-dosya calisma/watermark/W11-kart-3/ilerleme.jsonl
+başlangıç offset'leri: {"web-loglari":{"0":40356,"1":259928,"10":51194,"11":40927,"12":14972,"13":26388,"14":38405,"15":17837,"2":8123,"3":15979,"4":27963,"5":12590,"6":26845,"7":69166,"8":132089,"9":9765}}
+bitiş offset'leri:     {"web-loglari":{"0":43852,"1":282354,"10":55681,"11":44458,"12":16230,"13":28647,"14":41748,"15":19386,"2":8852,"3":17375,"4":30335,"5":13653,"6":29189,"7":75193,"8":143410,"9":10630}}
+toplam offset farkı: 68466
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi W11-kart-3 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 68350
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=68466
+okunan_mesaj=68466
+farkli_ham_mesaj=68350
+gonderildi_uretici=68350
+kirli=158
+temiz=68308
+tekil_temiz=68192
+akista_yazilan=68192
+kacan=0
+kacan_yuzde=0.0
+uyum: okunan_mesaj == offset_farki: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi W11-kart-3 --ana-bas 2026-12-06T10:18:30Z --ana-bit 2026-12-06T10:23:32Z
+
+══ Delta tabloları
+akis_alarm: 21072 satır · 34 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 4228 satır · 7 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 60 satır · 6 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/W11-kart-3/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 68192
+Parquet dosyası (işlem günlüğündeki): 304 adet · toplam 2388544 bayt · ortalama 7857 bayt · en küçük 3605 · en büyük 19888
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 4228 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 100 · son durumda alarm: 54 · geçici (sonradan alarm=false): 46 · alarm veren farklı yol: 47
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-06 10:07:00|2026-12-06 10:12:00|/        |47   |8       |0.1702|true |kesin       |2026-12-06 10:20:33.692466|
+|2026-12-06 10:19:00|2026-12-06 10:24:00|/urun/163|47   |10      |0.2128|true |kesin       |2026-12-06 10:22:35.925769|
+|2026-12-06 10:18:00|2026-12-06 10:23:00|/urun/163|46   |8       |0.1739|true |kesin       |2026-12-06 10:22:35.925769|
+|2026-12-06 10:19:00|2026-12-06 10:24:00|/urun/388|46   |11      |0.2391|true |kesin       |2026-12-06 10:22:35.925769|
+|2026-12-06 10:19:00|2026-12-06 10:24:00|/urun/114|42   |9       |0.2143|true |kesin       |2026-12-06 10:22:05.775212|
+|2026-12-06 10:19:00|2026-12-06 10:24:00|/urun/18 |42   |9       |0.2143|true |kesin       |2026-12-06 10:22:35.925769|
+|2026-12-06 10:18:00|2026-12-06 10:23:00|/urun/18 |41   |7       |0.1707|true |kesin       |2026-12-06 10:22:05.775212|
+|2026-12-06 10:18:00|2026-12-06 10:23:00|/urun/388|41   |9       |0.2195|true |kesin       |2026-12-06 10:22:05.775212|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 100 · hâlâ on 8 · kesin 54 (önceki yığında ön alarmlı 54, aynı yığında doğrudan 0) · geri çekildi 38 (önceki yığında ön alarmlı 38, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %41.3
+[uretim_sonrasi] ön alarm verilen 98 · hâlâ on 8 · kesin 52 (önceki yığında ön alarmlı 52, aynı yığında doğrudan 0) · geri çekildi 38 (önceki yığında ön alarmlı 38, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %42.2
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 54, 'on': 8, None: 20972, 'geri_cekildi': 38}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 10:26:27 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 12323 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+10:20:00 UTC patlaması → ilk ön alarm yığını 4, Delta yazımı bitti 10:20:38.199000 → 38.2 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 90 · son durumda hâlâ alarm: 52 · geri çekilen: 38
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 728.7 s, en az 727.0 s, en çok 730.6 s
+
+══ ilerleme dosyası · koşu 20261206T100959-fbce
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=W11-kart-3
+ana üretim aralığı (UTC): 10:18:30 – 10:23:32
+
+-- akis_alarm: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68466 | kirli toplamı: 158 | tekil toplamı: 68192 | tekrar olarak düşen: 116
+mikro-yığın süresi (triggerExecution, girdili): ortalama 10.97 s, en az 7.96 s, en çok 16.11 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.83 s, en çok 43.81 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.48 s, en çok 16.11 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 40.96 s, en çok 42.50 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 65284, watermark ile düşen toplam 0, en çok durum belleği 54802080 bayt
+operatör stateStoreSave: en çok durum satırı 27198, watermark ile düşen toplam 0, en çok durum belleği 22213650 bayt
+son watermark: 2026-12-06T10:26:27.731Z
+foreachBatch süresi: ortalama 8.27 s, en çok 14.02 s
+kesinleştirme UPDATE: 40 yığında, ortalama 1.70 s, en çok 3.81 s, kesinleşen satır toplamı 12323
+
+-- akis_yavas_yol: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68466 | kirli toplamı: 158 | tekil toplamı: 68192 | tekrar olarak düşen: 116
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.64 s, en az 8.22 s, en çok 19.92 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.42 s, en çok 43.34 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 12.23 s, en çok 19.92 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 41.38 s, en çok 43.34 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 65284, watermark ile düşen toplam 0, en çok durum belleği 54803920 bayt
+operatör stateStoreSave: en çok durum satırı 5746, watermark ile düşen toplam 0, en çok durum belleği 53079970 bayt
+son watermark: 2026-12-06T10:26:27.731Z
+foreachBatch süresi: ortalama 10.47 s, en çok 19.44 s
+
+-- olaylar: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68466 | kirli toplamı: 158 | tekil toplamı: 68192 | tekrar olarak düşen: 116
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.18 s, en az 2.23 s, en çok 6.93 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 34.10 s, en çok 36.93 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 4.11 s, en çok 6.84 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 33.81 s, en çok 36.13 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 65284, watermark ile düşen toplam 0, en çok durum belleği 54769944 bayt
+son watermark: 2026-12-06T10:26:27.731Z
+
+JSON özeti: calisma/watermark/W11-kart-3/kontrol.json
+
+== W11-g30-3 · W=11 dk · geç oranı=0.30 · gönderilen=68350 (ana 60000 + kuyruk 8350)
+ana üretim (UTC): 2026-12-06T10:48:30Z – 2026-12-06T10:53:31Z · ana üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 300 --gec-orani 0.30
+kuyruk: python araclar/uretici.py --grup G231210008 --sablon log --hiz 10 --sure 835 --gec-orani 0.30
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi W11-g30-3 --watermark-dk 11  --ilerleme-dosya calisma/watermark/W11-g30-3/ilerleme.jsonl
+başlangıç offset'leri: {"web-loglari":{"0":43852,"1":282354,"10":55681,"11":44458,"12":16230,"13":28647,"14":41748,"15":19386,"2":8852,"3":17375,"4":30335,"5":13653,"6":29189,"7":75193,"8":143410,"9":10630}}
+bitiş offset'leri:     {"web-loglari":{"0":47352,"1":304853,"10":60063,"11":47995,"12":17556,"13":30918,"14":45011,"15":20931,"2":9553,"3":18776,"4":32826,"5":14712,"6":31482,"7":81218,"8":154769,"9":11454}}
+toplam offset farkı: 68476
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi W11-g30-3 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 68350
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=68476
+okunan_mesaj=68476
+farkli_ham_mesaj=68350
+gonderildi_uretici=68350
+kirli=148
+temiz=68328
+tekil_temiz=68202
+akista_yazilan=68202
+kacan=0
+kacan_yuzde=0.0
+uyum: okunan_mesaj == offset_farki: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi W11-g30-3 --ana-bas 2026-12-06T10:48:30Z --ana-bit 2026-12-06T10:53:31Z
+
+══ Delta tabloları
+akis_alarm: 21936 satır · 34 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 4387 satır · 7 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 61 satır · 7 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/W11-g30-3/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 68202
+Parquet dosyası (işlem günlüğündeki): 304 adet · toplam 2456768 bayt · ortalama 8081 bayt · en küçük 3643 · en büyük 20678
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 4387 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 101 · son durumda alarm: 59 · geçici (sonradan alarm=false): 42 · alarm veren farklı yol: 41
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol           |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-06 10:37:00|2026-12-06 10:42:00|/giris        |115  |20      |0.1739|true |kesin       |2026-12-06 10:49:35.153811|
+|2026-12-06 10:36:00|2026-12-06 10:41:00|/urunler      |77   |15      |0.1948|true |kesin       |2026-12-06 10:50:05.499295|
+|2026-12-06 10:36:00|2026-12-06 10:41:00|/api/arama    |76   |13      |0.1711|true |kesin       |2026-12-06 10:50:35.389785|
+|2026-12-06 10:36:00|2026-12-06 10:41:00|/static/app.js|67   |15      |0.2239|true |kesin       |2026-12-06 10:49:35.153811|
+|2026-12-06 10:36:00|2026-12-06 10:41:00|/giris        |62   |15      |0.2419|true |kesin       |2026-12-06 10:49:35.153811|
+|2026-12-06 10:36:00|2026-12-06 10:41:00|/             |60   |15      |0.25  |true |kesin       |2026-12-06 10:49:35.153811|
+|2026-12-06 10:36:00|2026-12-06 10:41:00|/sepet        |58   |10      |0.1724|true |kesin       |2026-12-06 10:50:05.499295|
+|2026-12-06 10:36:00|2026-12-06 10:41:00|/kampanya     |47   |12      |0.2553|true |kesin       |2026-12-06 10:50:05.499295|
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 101 · hâlâ on 11 · kesin 59 (önceki yığında ön alarmlı 59, aynı yığında doğrudan 0) · geri çekildi 31 (önceki yığında ön alarmlı 31, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %34.4
+[uretim_sonrasi] ön alarm verilen 86 · hâlâ on 11 · kesin 51 (önceki yığında ön alarmlı 51, aynı yığında doğrudan 0) · geri çekildi 24 (önceki yığında ön alarmlı 24, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %32.0
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 59, 'on': 11, None: 21835, 'geri_cekildi': 31}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 10:56:27 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 13523 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+10:50:00 UTC patlaması → ilk ön alarm yığını 4, Delta yazımı bitti 10:50:39.508000 → 39.5 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 75 · son durumda hâlâ alarm: 51 · geri çekilen: 24
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 728.0 s, en az 726.5 s, en çok 729.8 s
+
+══ ilerleme dosyası · koşu 20261206T104003-f97e
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=W11-g30-3
+ana üretim aralığı (UTC): 10:48:30 – 10:53:31
+
+-- akis_alarm: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68476 | kirli toplamı: 148 | tekil toplamı: 68202 | tekrar olarak düşen: 126
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.10 s, en az 8.89 s, en çok 14.96 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.03 s, en çok 44.96 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.07 s, en çok 13.93 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 40.76 s, en çok 43.53 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 64807, watermark ile düşen toplam 0, en çok durum belleği 54620414 bayt
+operatör stateStoreSave: en çok durum satırı 28820, watermark ile düşen toplam 0, en çok durum belleği 23655884 bayt
+son watermark: 2026-12-06T10:56:27.558Z
+foreachBatch süresi: ortalama 8.09 s, en çok 13.33 s
+kesinleştirme UPDATE: 40 yığında, ortalama 1.74 s, en çok 2.96 s, kesinleşen satır toplamı 13523
+
+-- akis_yavas_yol: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68476 | kirli toplamı: 148 | tekil toplamı: 68202 | tekrar olarak düşen: 126
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.69 s, en az 9.30 s, en çok 17.86 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.52 s, en çok 44.42 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 12.25 s, en çok 17.86 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 41.62 s, en çok 43.20 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 64807, watermark ile düşen toplam 0, en çok durum belleği 54638286 bayt
+operatör stateStoreSave: en çok durum satırı 5910, watermark ile düşen toplam 0, en çok durum belleği 53241334 bayt
+son watermark: 2026-12-06T10:56:27.558Z
+foreachBatch süresi: ortalama 10.75 s, en çok 16.18 s
+
+-- olaylar: 40 yığın (38 tanesi girdili)
+girdi satırı toplamı: 68476 | kirli toplamı: 148 | tekil toplamı: 68202 | tekrar olarak düşen: 126
+mikro-yığın süresi (triggerExecution, girdili): ortalama 3.87 s, en az 2.28 s, en çok 10.00 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 33.71 s, en çok 35.63 s (37 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 3.82 s, en çok 10.00 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 33.13 s, en çok 35.55 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 64807, watermark ile düşen toplam 0, en çok durum belleği 54640094 bayt
+son watermark: 2026-12-06T10:56:27.558Z
+
+JSON özeti: calisma/watermark/W11-g30-3/kontrol.json
+
+== W2-kart-1 · W=2 dk · geç oranı=0.15 · gönderilen=62960 (ana 60000 + kuyruk 2960)
+ana üretim (UTC): 2026-12-06T11:18:30Z – 2026-12-06T11:23:31Z · ana üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 300 
+kuyruk: python araclar/uretici.py --grup G231210008 --sablon log --hiz 10 --sure 296 
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi W2-kart-1 --watermark-dk 2  --ilerleme-dosya calisma/watermark/W2-kart-1/ilerleme.jsonl
+başlangıç offset'leri: {"web-loglari":{"0":47352,"1":304853,"10":60063,"11":47995,"12":17556,"13":30918,"14":45011,"15":20931,"2":9553,"3":18776,"4":32826,"5":14712,"6":31482,"7":81218,"8":154769,"9":11454}}
+bitiş offset'leri:     {"web-loglari":{"0":50561,"1":325555,"10":64212,"11":51253,"12":18724,"13":32988,"14":48083,"15":22351,"2":10229,"3":20055,"4":34973,"5":15705,"6":33637,"7":86793,"8":165169,"9":12248}}
+toplam offset farkı: 63067
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi W2-kart-1 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 62960
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=63067
+okunan_mesaj=63067
+farkli_ham_mesaj=62960
+gonderildi_uretici=62960
+kirli=144
+temiz=62923
+tekil_temiz=62816
+akista_yazilan=56908
+kacan=5908
+kacan_yuzde=9.405247070809985
+uyum: okunan_mesaj == offset_farki: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi W2-kart-1 --ana-bas 2026-12-06T11:18:30Z --ana-bit 2026-12-06T11:23:31Z
+
+══ Delta tabloları
+akis_alarm: 13393 satır · 25 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 2792 satır · 5 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/W2-kart-1/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 56908
+Parquet dosyası (işlem günlüğündeki): 160 adet · toplam 1660792 bayt · ortalama 10380 bayt · en küçük 3600 · en büyük 19260
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 2792 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 92 · son durumda alarm: 54 · geçici (sonradan alarm=false): 38 · alarm veren farklı yol: 49
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-06 11:19:00|2026-12-06 11:24:00|/urun/388|46   |11      |0.2391|true |kesin       |2026-12-06 11:22:35.502495|
+|2026-12-06 11:19:00|2026-12-06 11:24:00|/urun/163|45   |10      |0.2222|true |kesin       |2026-12-06 11:22:35.502495|
+|2026-12-06 11:18:00|2026-12-06 11:23:00|/urun/163|43   |8       |0.186 |true |kesin       |2026-12-06 11:22:35.502495|
+|2026-12-06 11:19:00|2026-12-06 11:24:00|/urun/303|41   |7       |0.1707|true |kesin       |2026-12-06 11:21:35.315083|
+|2026-12-06 11:18:00|2026-12-06 11:23:00|/urun/388|41   |9       |0.2195|true |kesin       |2026-12-06 11:22:04.800334|
+|2026-12-06 11:19:00|2026-12-06 11:24:00|/urun/114|41   |8       |0.1951|true |kesin       |2026-12-06 11:22:35.502495|
+|2026-12-06 11:18:00|2026-12-06 11:23:00|/urun/303|41   |7       |0.1707|true |kesin       |2026-12-06 11:21:35.315083|
+|2026-12-06 11:19:00|2026-12-06 11:24:00|/urun/18 |40   |9       |0.225 |true |kesin       |2026-12-06 11:22:35.502495|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 92 · hâlâ on 0 · kesin 54 (önceki yığında ön alarmlı 54, aynı yığında doğrudan 0) · geri çekildi 38 (önceki yığında ön alarmlı 38, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %41.3
+[uretim_sonrasi] ön alarm verilen 92 · hâlâ on 0 · kesin 54 (önceki yığında ön alarmlı 54, aynı yığında doğrudan 0) · geri çekildi 38 (önceki yığında ön alarmlı 38, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %41.3
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 54, None: 13301, 'geri_cekildi': 38}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 11:26:27 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 9888 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+11:20:00 UTC patlaması → ilk ön alarm yığını 4, Delta yazımı bitti 11:20:38.550000 → 38.5 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 92 · son durumda hâlâ alarm: 54 · geri çekilen: 38
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 189.1 s, en az 188.4 s, en çok 189.8 s
+
+══ ilerleme dosyası · koşu 20261206T110957-bdf3
+parametreler: cikti=s3 watermark_dk=2 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=W2-kart-1
+ana üretim aralığı (UTC): 11:18:30 – 11:23:31
+
+-- akis_alarm: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63067 | kirli toplamı: 144 | tekil toplamı: 56908 | tekrar olarak düşen: 94
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.44 s, en az 8.61 s, en çok 13.77 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.31 s, en çok 43.60 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.66 s, en çok 13.77 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 41.42 s, en çok 42.90 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 46797, watermark ile düşen toplam 5921, en çok durum belleği 19206496 bayt
+operatör stateStoreSave: en çok durum satırı 15184, watermark ile düşen toplam 0, en çok durum belleği 9525548 bayt
+son watermark: 2026-12-06T11:26:27.946Z
+foreachBatch süresi: ortalama 8.29 s, en çok 11.96 s
+kesinleştirme UPDATE: 22 yığında, ortalama 1.73 s, en çok 3.83 s, kesinleşen satır toplamı 9888
+
+-- akis_yavas_yol: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63067 | kirli toplamı: 144 | tekil toplamı: 56908 | tekrar olarak düşen: 94
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.92 s, en az 9.52 s, en çok 17.79 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.61 s, en çok 43.73 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.73 s, en çok 17.79 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 41.06 s, en çok 43.09 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 46797, watermark ile düşen toplam 5921, en çok durum belleği 19207456 bayt
+operatör stateStoreSave: en çok durum satırı 3806, watermark ile düşen toplam 0, en çok durum belleği 22591724 bayt
+son watermark: 2026-12-06T11:26:27.946Z
+foreachBatch süresi: ortalama 10.97 s, en çok 17.36 s
+
+-- olaylar: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63067 | kirli toplamı: 144 | tekil toplamı: 56908 | tekrar olarak düşen: 94
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.12 s, en az 1.76 s, en çok 7.03 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 33.98 s, en çok 37.03 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 3.95 s, en çok 6.79 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 33.63 s, en çok 34.77 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 46797, watermark ile düşen toplam 5921, en çok durum belleği 19209952 bayt
+son watermark: 2026-12-06T11:26:27.946Z
+
+JSON özeti: calisma/watermark/W2-kart-1/kontrol.json
+
+== W2-g30-1 · W=2 dk · geç oranı=0.30 · gönderilen=62950 (ana 60000 + kuyruk 2950)
+ana üretim (UTC): 2026-12-06T11:38:30Z – 2026-12-06T11:43:32Z · ana üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 300 --gec-orani 0.30
+kuyruk: python araclar/uretici.py --grup G231210008 --sablon log --hiz 10 --sure 295 --gec-orani 0.30
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi W2-g30-1 --watermark-dk 2  --ilerleme-dosya calisma/watermark/W2-g30-1/ilerleme.jsonl
+başlangıç offset'leri: {"web-loglari":{"0":50561,"1":325555,"10":64212,"11":51253,"12":18724,"13":32988,"14":48083,"15":22351,"2":10229,"3":20055,"4":34973,"5":15705,"6":33637,"7":86793,"8":165169,"9":12248}}
+bitiş offset'leri:     {"web-loglari":{"0":53794,"1":346296,"10":68259,"11":54525,"12":19943,"13":35077,"14":51077,"15":23768,"2":10874,"3":21352,"4":37251,"5":16698,"6":35736,"7":92359,"8":175593,"9":13002}}
+toplam offset farkı: 63068
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi W2-g30-1 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 62950
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=63068
+okunan_mesaj=63068
+farkli_ham_mesaj=62950
+gonderildi_uretici=62950
+kirli=137
+temiz=62931
+tekil_temiz=62813
+akista_yazilan=51137
+kacan=11676
+kacan_yuzde=18.58850874818907
+uyum: okunan_mesaj == offset_farki: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi W2-g30-1 --ana-bas 2026-12-06T11:38:30Z --ana-bit 2026-12-06T11:43:32Z
+
+══ Delta tabloları
+akis_alarm: 14548 satır · 25 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 2976 satır · 5 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/W2-g30-1/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 51137
+Parquet dosyası (işlem günlüğündeki): 160 adet · toplam 1591151 bayt · ortalama 9945 bayt · en küçük 3441 · en büyük 19902
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 2976 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 63 · son durumda alarm: 46 · geçici (sonradan alarm=false): 17 · alarm veren farklı yol: 35
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol           |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-06 11:27:00|2026-12-06 11:32:00|/giris        |50   |9       |0.18  |true |kesin       |2026-12-06 11:39:35.001424|
+|2026-12-06 11:26:00|2026-12-06 11:31:00|/static/app.js|47   |8       |0.1702|true |kesin       |2026-12-06 11:39:35.001424|
+|2026-12-06 11:38:00|2026-12-06 11:43:00|/urun/435     |43   |8       |0.186 |true |kesin       |2026-12-06 11:43:05.510752|
+|2026-12-06 11:38:00|2026-12-06 11:43:00|/urun/87      |39   |7       |0.1795|true |kesin       |2026-12-06 11:42:34.825682|
+|2026-12-06 11:38:00|2026-12-06 11:43:00|/urun/274     |39   |7       |0.1795|true |kesin       |2026-12-06 11:42:05.205952|
+|2026-12-06 11:26:00|2026-12-06 11:31:00|/giris        |38   |9       |0.2368|true |kesin       |2026-12-06 11:39:35.001424|
+|2026-12-06 11:38:00|2026-12-06 11:43:00|/urun/407     |38   |7       |0.1842|true |kesin       |2026-12-06 11:42:34.825682|
+|2026-12-06 11:39:00|2026-12-06 11:44:00|/urun/424     |38   |7       |0.1842|true |kesin       |2026-12-06 11:43:05.510752|
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 63 · hâlâ on 0 · kesin 46 (önceki yığında ön alarmlı 42, aynı yığında doğrudan 4) · geri çekildi 17 (önceki yığında ön alarmlı 17, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %27.0
+[uretim_sonrasi] ön alarm verilen 58 · hâlâ on 0 · kesin 42 (önceki yığında ön alarmlı 42, aynı yığında doğrudan 0) · geri çekildi 16 (önceki yığında ön alarmlı 16, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %27.6
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 46, None: 14485, 'geri_cekildi': 17}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 11:46:27 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 11294 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+11:40:00 UTC patlaması → ilk ön alarm yığını 4, Delta yazımı bitti 11:40:41.510000 → 41.5 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 58 · son durumda hâlâ alarm: 42 · geri çekilen: 16
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 188.8 s, en az 187.1 s, en çok 192.1 s
+
+══ ilerleme dosyası · koşu 20261206T113101-613a
+parametreler: cikti=s3 watermark_dk=2 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=W2-g30-1
+ana üretim aralığı (UTC): 11:38:30 – 11:43:32
+
+-- akis_alarm: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63068 | kirli toplamı: 137 | tekil toplamı: 51137 | tekrar olarak düşen: 97
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.53 s, en az 9.51 s, en çok 15.31 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.33 s, en çok 44.47 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.64 s, en çok 15.31 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 41.23 s, en çok 42.54 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 40047, watermark ile düşen toplam 11697, en çok durum belleği 16765592 bayt
+operatör stateStoreSave: en çok durum satırı 14864, watermark ile düşen toplam 0, en çok durum belleği 9623002 bayt
+son watermark: 2026-12-06T11:46:27.334Z
+foreachBatch süresi: ortalama 8.37 s, en çok 11.81 s
+kesinleştirme UPDATE: 22 yığında, ortalama 1.79 s, en çok 4.12 s, kesinleşen satır toplamı 11294
+
+-- akis_yavas_yol: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63068 | kirli toplamı: 137 | tekil toplamı: 51137 | tekrar olarak düşen: 97
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.58 s, en az 8.42 s, en çok 17.12 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.29 s, en çok 45.60 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.86 s, en çok 17.12 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 41.28 s, en çok 42.55 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 40047, watermark ile düşen toplam 11697, en çok durum belleği 16765336 bayt
+operatör stateStoreSave: en çok durum satırı 3744, watermark ile düşen toplam 0, en çok durum belleği 20212764 bayt
+son watermark: 2026-12-06T11:46:27.334Z
+foreachBatch süresi: ortalama 10.89 s, en çok 16.79 s
+
+-- olaylar: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63068 | kirli toplamı: 137 | tekil toplamı: 51137 | tekrar olarak düşen: 97
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.21 s, en az 2.33 s, en çok 8.08 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 34.01 s, en çok 35.84 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 4.04 s, en çok 8.08 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 33.60 s, en çok 34.35 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 40047, watermark ile düşen toplam 11697, en çok durum belleği 16765608 bayt
+son watermark: 2026-12-06T11:46:27.334Z
+
+JSON özeti: calisma/watermark/W2-g30-1/kontrol.json

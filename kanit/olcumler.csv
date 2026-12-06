@@ -78,3 +78,17 @@ Z8,tekrar_mesaj,hiz=2000,112,116,112,113.333,mesaj,2026-12-05,Kisi2; offset topl
 Z8,gerceklesen_hiz_duvar,hiz=48000,25369.979,,,25369.979,olay/s,2026-12-05,Kisi2; tek deneme; sure=10; kaynak kanit/kafka-olcum.log
 Z8,saklama_disk,ortalama 6000/s,92.794,,,92.794,GB/gun,2026-12-05,Kisi2; hesap: 6000 x 179 x 86400; kopya 1; kaynak kanit/kafka-olcum.log
 Z8,saklama_disk,tepe 48000/s,742.349,,,742.349,GB/gun,2026-12-05,Kisi2; hesap: 48000 x 179 x 86400; kopya 1; kaynak kanit/kafka-olcum.log
+Z8,watermark_deneyi,W11-kart kacan_olay,0,0,0,0,olay,2026-12-06,Kisi2; W=11 dk; gec orani 0.15; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-kart kacan_yuzde,0.0000,0.0000,0.0000,0.0000,%,2026-12-06,Kisi2; W=11 dk; gec orani 0.15; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-kart dropped_by_watermark_olaylar_dedupe,0,0,0,0,satir,2026-12-06,Kisi2; W=11 dk; gec orani 0.15; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-kart ilk_on_alarm,39.3,36.7,38.2,38.1,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.15; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-kart kesinlesme_gecikmesi,729.3,728.5,728.7,728.8,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.15; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-kart ort_yigin_s1,10.81,13.18,11.48,11.82,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.15; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-kart gecikme_ust_sinir_s1_en_cok,42.08,53.08,42.50,45.89,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.15; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-g30 kacan_olay,0,0,0,0,olay,2026-12-06,Kisi2; W=11 dk; gec orani 0.30; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-g30 kacan_yuzde,0.0000,0.0000,0.0000,0.0000,%,2026-12-06,Kisi2; W=11 dk; gec orani 0.30; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-g30 dropped_by_watermark_olaylar_dedupe,0,0,0,0,satir,2026-12-06,Kisi2; W=11 dk; gec orani 0.30; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-g30 ilk_on_alarm,38.8,40.4,39.5,39.6,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.30; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-g30 kesinlesme_gecikmesi,728.8,728.5,728.0,728.4,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.30; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-g30 ort_yigin_s1,11.09,11.05,11.07,11.07,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.30; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-g30 gecikme_ust_sinir_s1_en_cok,44.96,42.31,43.53,43.60,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.30; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv

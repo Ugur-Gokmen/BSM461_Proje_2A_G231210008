@@ -1,11 +1,11 @@
 # Z8 — Akış işi: iki soru, pencere, watermark, sink (rapor Bölüm 8 taslağı, 2. kısım)
 
-Grup G231210008, Şablon 1. Tarih: 2026-12-05 (saatler UTC).
-Kod: `is/akis_iskelet.py`, `is/akis_esik_hesapla.py`, `is/akis_kontrol.py`.
-Kaynaklar: `kanit/akis-esik-hesabi.log`, `kanit/akis-islevsel-test.log`, `kanit/senaryo.txt`.
+Grup G231210008, Şablon 1. Tarih: 2026-12-05 (P4) ve 2026-12-06 (P5); saatler UTC.
+Kod: `is/akis_iskelet.py`, `is/akis_esik_hesapla.py`, `is/akis_kontrol.py`, `is/akis_referans.py`.
+Kaynaklar: `kanit/akis-esik-hesabi.log`, `kanit/akis-islevsel-test.log`, `kanit/akis-on-kesin-alarm.log`, `kanit/watermark-deneyi.csv`, `kanit/watermark-deneyi.log`, `kanit/olcumler.csv`, `kanit/senaryo.txt`.
 Senaryo: 6.000 olay/s (tepe 48.000), uyarı en geç 120 s, olayların %15'i en fazla 10 dk geç, kayıp sınırı 0.
 
-Buradaki süreler tek makinede, **200 olay/s** ile, 3 dakikalık tek koşulardan alınmıştır. İşlevsel testtir; ölçüm deneyi değildir ve senaryo yükünü temsil etmez.
+Tüm süreler tek makinede, **200 olay/s** ile alınmıştır; senaryo yükünü (6.000 / 48.000 olay/s) temsil etmez. "Ölçülen süreler" bölümü 3 dakikalık tek bir işlevsel testtir (P4); "Ön / kesin alarm" ve "Watermark deneyi" bölümleri P5'tir (5 dakikalık ana üretim + düşük hızlı kuyruk, 3 tekrar).
 
 ## İki akış sorusu
 
@@ -23,7 +23,7 @@ Buradaki süreler tek makinede, **200 olay/s** ile, 3 dakikalık tek koşulardan
 
 ## Ana çelişki: kayıp 0 + 10 dk geç veri ↔ 120 s uyarı
 
-- **Watermark 11 dk.** Kart en fazla 10 dk gecikme diyor; 1 dk pay (2 tetik) eklendi. Watermark bir önceki yığının en büyük olay zamanından hesaplanır; sıcak bölümün okuma kayması bazı olayları daha geride bırakabilir. Tekilleştirme de olay düzeyinde eler, bu yüzden pay gereklidir. Payın yeterliliği henüz sınanmadı (**P5**).
+- **Watermark 11 dk.** Kart en fazla 10 dk gecikme diyor; 1 dk pay (2 tetik) eklendi. Watermark bir önceki yığının en büyük olay zamanından hesaplanır; sıcak bölümün okuma kayması bazı olayları daha geride bırakabilir. Tekilleştirme de olay düzeyinde eler, bu yüzden pay gereklidir. Payın yeterliliği P5'te sınandı (aşağıda "Watermark deneyi"): W=11 dk ile 200 olay/s'de kayıp 0, W=2 dk ile kayıp var.
 - **outputMode update + processingTime 30 s.** Sonuç pencere kapanmadan her mikro-yığında yazılır; geç olay geldikçe aynı (pencere, yol) satırı güncellenir; watermark pencere sonunu geçince sabitlenir.
 - **Verilen ödün: erken sonuç geçicidir.** Alarm sonradan geri çekilebilir ve bir pencerenin kesin sonucu pencere sonundan ancak watermark süresi kadar sonra oluşur.
 - Reddedilen alternatif: `append` + kısa watermark, ya geç olayları atar (kayıp 0 çiğnenir) ya da 11 dk watermark ile sonucu pencere bittikten 11 dk sonra verir (120 s çiğnenir).
@@ -76,7 +76,7 @@ Buradaki süreler tek makinede, **200 olay/s** ile, 3 dakikalık tek koşulardan
 
 - Checkpoint'ler `s3a://islenmis/_checkpoint/log/<sorgu>/`.
 - Dosya sink'i update modunu desteklemediği için S1/S2 `foreachBatch` + Delta kullanır.
-- Tasarım iddiası: offset ve durum checkpoint'te, sink idempotent (aynı batchId yeniden işlense de anahtar başına tek satır, aynı sayımlar) ya da kendi işlem günlüğü olan dosya sink'i → uçtan uca **tam-bir-kez etkisi**. **P6'da kanıtlanacak** (yeniden başlatma deneyi henüz yok).
+- Tasarım iddiası: offset ve durum checkpoint'te, sink idempotent (aynı batchId yeniden işlense de anahtar başına tek satır, aynı sayımlar) ya da kendi işlem günlüğü olan dosya sink'i → uçtan uca **tam-bir-kez etkisi**. **P6'da kanıtlanacak** (yeniden başlatma deneyi henüz yok; P5'te yalnızca boş bir yığındaki kesinleştirmenin yeniden çalıştırılması sınandı, bkz. "Ön / kesin alarm").
 - Sınırlar: `guncelleme_zamani` yeniden işlemede değişir; p95 yaklaşık değerdir; S2'nin iki tablosu tek işlemde güncellenmez (arada okuyan biri eski ilk 10'u görebilir).
 - Yapılan denetim: üç Delta tablosunda anahtar tekrarı 0; olay Parquet'inden yeniden sayım ile S1 ve S2 tablolarındaki `istek` 2.494 (5 dk pencere, yol) anahtarının tümünde aynı; `akis_yavas_yol`, `akis_yol_gecikme`'den yeniden hesaplanan ilk 10 ile aynı.
 - S2'nin en yavaş iki yolu `/api/arama` ve `/sepet` çıktı; bunlar üreticinin bu grup için yavaşlattığı yollardır.
@@ -115,9 +115,101 @@ Kapanmış pencerede küçük patlamalar eşiği büyük ölçüde **aşmaz**. B
 
 **Ancak akışın erken sonuçlarında bu tercih tutmuyor.** Pencerenin yalnızca patlama dakikası gelmişken oran yüksektir: 1 dakikalık yol oranlarında (`istek ≥ 10`) `:X0` dakikalarının %66,729'u eşiği aşıyor (diğer dakikalarda %3,385). İşlevsel testte 14:50 dakikasını içeren pencerelerde 29 (pencere, yol) satırı alarm verdi, 11'i sonradan geri çekildi. Üretici 14:51:35'te durdu ve watermark 14:40:34'te kaldı; kalan 18 satırın hiçbiri kesinleşmiş sonuç değildir.
 
-Açık karar (henüz uygulanmadı): (a) erken alarmı "ön alarm", watermark sonrası sonucu "kesin alarm" diye ayırmak; (b) pencerede belirli bir olay zamanı süresi dolmadan alarm vermemek (120 s sınırıyla birlikte sınanmalı); (c) geçici alarmı kabul edip panoda göstermek.
+Karar durumu: (a) erken alarmı "ön alarm", watermark sonrası sonucu "kesin alarm" diye ayırmak **uygulandı ve sınandı** (aşağıda "Ön / kesin alarm"). (b) Pencerede belirli bir olay zamanı süresi dolmadan alarm vermemek **uygulanmadı**; denenirse 120 s sınırıyla birlikte sınanmalıdır. (c) Geçici alarmı panoda göstermek: `alarm_durumu` sütunu ön ve kesin alarmı ayırdığı için pano ikisini ayrı etiketleyebilir; ön alarmların ölçülen geri çekilme oranı (aşağıda) bunun gerekçesidir. Panoda hangisinin gösterileceği ekip kararıdır.
 
 Ayrıca: iş yeni başladığında, başlangıçtan eski pencerelerde yalnızca geç gelen olaylar vardır; testte 14:36–14:43 arasındaki pencerelerin alarmları bu tür kısmi veriden çıktı.
+
+## Ön / kesin alarm (P5)
+
+`akis_alarm.alarm_durumu` update modunun geçici sonucunu kesin sonuçtan ayırır:
+
+| durum | anlamı |
+|---|---|
+| `on` | alarm koşulu bir yığında doğdu; pencere henüz kesinleşmedi (geçici) |
+| `kesin` | pencere kesinleşti (bitişi ≤ watermark) ve koşul hâlâ sağlanıyor |
+| `geri_cekildi` | pencere kesinleşti, daha önce ön alarm verilmişti, koşul artık sağlanmıyor |
+| boş | hiç alarm verilmedi |
+
+- **Watermark kaynağı:** S1 checkpoint'indeki `offsets/<batchId>` dosyasının `batchWatermarkMs` alanı. Spark bunu yığın çalışmadan önce yazar; yığın yeniden çalışırsa aynı değeri verir. Bu değer ilerleme kaydındaki watermark ile aynı çıktı (A koşusunda 07:56:06.000).
+- **Kesinleştirme:** her yığında, MERGE'den sonra, tek `UPDATE`: `kesinlesme_zamani IS NULL AND pencere_bitis <= watermark`. Veri içermeyen yığında da çalışır, çünkü watermark yeni veri gelmeyen yığında da ilerler: A koşusunun son yığını (k=38) hiç satır içermediği hâlde 1.011 satırı kesinleştirdi. Dayanak: k yığınında geç veri eşiği önceki watermark, durum atma eşiği wm_k'dır; k'dan sonra bitişi ≤ wm_k olan pencereye güncelleme gelemez. Bu, her koşuda `batch_id > kesinlesme_batch_id` olan satır sayısı 0 çıkarak denetlendi.
+- Bir kez verilen durum MERGE ile ezilmez (`coalesce(hedef, yeni)`).
+
+**Doğrulama koşusu** (`kanit/akis-on-kesin-alarm.log`). **Alarm eşiği bu koşuda TEST değeri 0,06'dır**, gerçek eşik 0,166667 değildir; amaç mekanizmayı çok sayıda alarm satırıyla sınamaktır. W=11 dk, 200 olay/s × 1.080 s (216.000 olay gönderildi).
+
+| ölçüt (pencere bitişi > üretim başlangıcı) | değer |
+|---|---|
+| ön alarm verilen (pencere, yol) | 4.926 |
+| hâlâ `on` (pencere henüz kesinleşmedi) | 3.255 |
+| `kesin` | 1.424 |
+| `geri_cekildi` | 247 |
+| geri çekilme oranı = geri ÷ (kesin + geri), **hesap** | %14,8 |
+
+- Denetimler (hepsi 0): kesinleşmiş ama bitişi > watermark; kesinleşmemiş ama bitişi ≤ watermark; kesinleştikten sonra güncellenen satır. Olay Parquet'inden S1'in yeniden hesaplanması 11.981 kesinleşmiş satırda tabloyla birebir aynı (sayım farkı 0, `alarm_durumu` farkı 0). Referans: kaçan olay 0.
+- İlk ön alarm: 07:50:00 patlaması 12,0 s, 08:00:00 patlaması 12,1 s sonra Delta'ya yazıldı. Eşik düşük (0,06) olduğu için gerçek eşikten (aşağıda ~38 s) daha erken çıkar; bu değer gerçek eşik için sonuç sayılmaz.
+- Kesinleşme gecikmesi (07:50 patlamasını içeren 5 pencere, `kesinlesme_zamani − pencere_bitis`): ortalama 728,6 s (727,2–730,2). 08:00 patlamasının pencereleri koşu bittiğinde henüz kesinleşmemişti (watermark 07:56'da).
+- **Yeniden çalıştırma (idempotentlik) kanıtı, sınırlı:** iş durdu, tablonun anlık görüntüsü alındı, S1 checkpoint'indeki son `commits/38` silindi, iş yeniden başlatıldı; yığın 38 aynı watermark değeriyle (`1796543766000`) yeniden çalıştı ve 0 satır kesinleştirdi (ilk çalışmada 1.011). `guncelleme_zamani` hariç 16 sütunda tablo anlık görüntüyle birebir aynı (önce−sonra 0, sonra−önce 0), anahtar tekrarı 0. **Sınır:** yığın 38 veri içermiyordu, yani bu test kesinleştirme `UPDATE`'inin yeniden çalışmasını sınadı; MERGE'in veri içeren bir yığında yeniden çalışması bu testte sınanmadı (P6).
+
+**Gerçek eşikle (0,166667) üç tekrarlı koşular** (aşağıdaki deneyin W=11 koşuları; üretim başlangıcından sonraki pencereler, `kanit/watermark-deneyi.log`):
+
+| geç oranı | tur | ön alarm verilen | hâlâ `on` | kesin | geri çekildi | geri çekilme oranı (hesap) |
+|---|---|---|---|---|---|---|
+| 0,15 (kart) | 1 | 101 | 8 | 52 | 41 | %44,1 |
+| | 2 | 104 | 8 | 53 | 43 | %44,8 |
+| | 3 | 98 | 8 | 52 | 38 | %42,2 |
+| 0,30 | 1 | 88 | 11 | 53 | 24 | %31,2 |
+| | 2 | 87 | 12 | 51 | 24 | %32,0 |
+| | 3 | 86 | 11 | 51 | 24 | %32,0 |
+
+- Kart oranında üç turun ortalama geri çekilme oranı %43,7, 0,30'da %31,7 (hesap). Kesinleşmiş ön alarmların %31–45'i sonradan geri çekildi (6 koşu); ön alarm bu yüzden panoda "ön" etiketiyle gösterilmeli, kesin sonuçtan ayrılmalıdır. 0,30'da oranın düşük çıkma nedeni **araştırılmadı**.
+- Bu sayılar küçük patlamaların (her 10 dk'nın ilk dakikası) sonucudur. **Büyük patlama** (günde bir, 15 dk, 5xx %80) bu koşularda yoktu; akışta ön/kesin davranışı sınanmadı.
+
+## Watermark deneyi (P5)
+
+Soru: W büyüdükçe kayıp azalır, kesin sonuç gecikir (tavizi) — ölçülen büyüklükler nedir? Kaynak: `kanit/watermark-deneyi.csv` (koşu başına satır), `kanit/watermark-deneyi.log` (komutlar, offset'ler, referans ve kontrol çıktıları), 3 tekrarlı gruplar `kanit/olcumler.csv`'de (`Z8,watermark_deneyi`).
+
+**Yöntem.** Her koşuda akış işi yeni bir deney etiketiyle (kendi tabloları, olay klasörü ve checkpoint'i) başlar. 5 dk boyunca `--hiz 200` ana üretim, ardından `--hiz 10` düşük hızlı kuyruk: watermark yalnızca yeni veriyle ilerlediğinden, kuyruk olmasa W=11 iken ana üretimin pencereleri kesinleşmezdi. Ana üretim her koşuda `:X8:30`'da başlar (`:X0` patlaması aynı fazda). Kuyruk, `:X0 + 5 dk + W + 90 s`'ye kadar sürer. Sonunda üç sorgunun da Kafka bitiş offset'ine ulaşması beklenir, 75 s (≥ 2 tetik) sonra iş durdurulur. **Yer gerçeği** `is/akis_referans.py`: aynı offset aralığı akıştan bağımsız toplu okunur, aynı kirli/temiz kuralı ve aynı `olay_kimligi` ile sayılır. Her koşuda offset farkı = okunan mesaj ve farklı ham mesaj = üreticinin gönderdiği sayısı doğrulandı (8 koşunun ve A koşusunun hepsinde iki uyum da `True`). Koşu sırası: W11-kart-1, W11-g30-1, W11-kart-2, W11-g30-2, W11-kart-3, W11-g30-3, W2-kart-1, W2-g30-1 (iki grup iç içe, zaman kayması dağılsın diye).
+
+Grup adları: `kart` = geç oranı 0,15 (senaryo kartı); `g30` = 0,30 (kart dışı duyarlılık). Geç gecikme 30 s ile 10 dk arası düzgün dağılır (`araclar/uretici.py:288`).
+
+| koşu | W (dk) | geç oranı | gönderildi | offset farkı | tekil temiz | akışta yazılan | kaçan | kaçan % | `dropped_by_watermark` | ilk ön alarm (s) | kesinleşme (s) | S1 yığın ort. (s) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| W11-kart-1 | 11 | 0,15 | 68.360 | 68.476 | 68.202 | 68.202 | 0 | 0 | 0 | 39,3 | 729,3 | 10,81 |
+| W11-kart-2 | 11 | 0,15 | 68.350 | 68.465 | 68.192 | 68.192 | 0 | 0 | 0 | 36,7 | 728,5 | 13,18 |
+| W11-kart-3 | 11 | 0,15 | 68.350 | 68.466 | 68.192 | 68.192 | 0 | 0 | 0 | 38,2 | 728,7 | 11,48 |
+| W11-g30-1 | 11 | 0,30 | 68.360 | 68.484 | 68.210 | 68.210 | 0 | 0 | 0 | 38,8 | 728,8 | 11,09 |
+| W11-g30-2 | 11 | 0,30 | 68.350 | 68.477 | 68.202 | 68.202 | 0 | 0 | 0 | 40,4 | 728,5 | 11,05 |
+| W11-g30-3 | 11 | 0,30 | 68.350 | 68.476 | 68.202 | 68.202 | 0 | 0 | 0 | 39,5 | 728,0 | 11,07 |
+| W2-kart-1 (tek koşu) | 2 | 0,15 | 62.960 | 63.067 | 62.816 | 56.908 | 5.908 | 9,405 | 5.921 | 38,5 | 189,1 | 11,66 |
+| W2-g30-1 (tek koşu) | 2 | 0,30 | 62.950 | 63.068 | 62.813 | 51.137 | 11.676 | 18,589 | 11.697 | 41,5 | 188,8 | 11,64 |
+
+Üç tekrarın ortalaması (W=11): kart oranında kaçan 0 olay, ilk ön alarm 38,1 s, kesinleşme 728,8 s, S1 yığını 11,82 s, gecikme üst sınırı (en çok) ortalaması 45,89 s; 0,30'da kaçan 0 olay, ilk ön alarm 39,6 s, kesinleşme 728,4 s, S1 yığını 11,07 s, gecikme üst sınırı 43,60 s. W=2 koşuları **tek koşudur**, ortalaması alınmadı.
+
+**Sayılar neden birbirinden farklı** (tablodaki dört sayı):
+
+- *gönderildi*: üreticinin bildirdiği olay sayısı; tekrar gönderimler dahil değil.
+- *offset farkı*: Kafka'ya gerçekten yazılan mesaj; gönderildi + tekrar gönderimler (W11-kart-1'de 68.476 − 68.360 = 116).
+- *tekil temiz*: farklı ham mesaj − kirli kayıt (W11-kart-1'de 68.360 − 158 = 68.202). Akışın en çok yazabileceği satır sayısı.
+- *akışta yazılan*: olay Parquet'indeki satır. Kirli kayıtlar ve tekrarlar yüzünden gönderilenden küçüktür. Çıktının tekil temiz sayıyı aşması ancak bir olayın tekrarı, ilk kopyasının tekilleştirme durumundan silinmesinden sonra gelirse mümkündür; bu koşularda **gözlenmedi** (akışta yazılan ≤ tekil temiz).
+- Kaçan = tekil temiz − akışta yazılan. W=11'de 6 koşuda da 0.
+
+**Bulgular.**
+
+- **W=11 dk, 200 olay/s'de kayıp 0** (kart ve 0,30 geç oranında, 3'er tekrar). Senaryonun "hiçbir olay kaybolmamalı" koşulu bu yükte sağlandı. En küçük yeterli W aranmadı (yalnızca 2 ve 11 denendi).
+- **W=2 dk'da kayıp var:** kart oranında %9,405 (5.908 olay), 0,30'da %18,589 (11.676 olay). Kayıp geç oranıyla orantılı çıktı (18,589 ÷ 9,405 = 1,98; geç oranı oranı 2,0, hesap).
+- **Hesap (kayıp beklentisi):** geç olayların gecikmesi 30–600 s düzgün dağılırsa ve watermark tam W kadar geride olsaydı, W=2 dk için kayıp = oran × (600 − 120) ÷ 570 = %12,6 (kart) ve %25,3 (0,30) olurdu. Ölçülen kayıp bunun yaklaşık 0,74 katıdır. Ölçülen kayıp, etkin tolerans ≈ 243 s (kart) ve ≈ 247 s (0,30) varsayımıyla tutar, yani W'nin (120 s) yaklaşık 125 s üstünde. Bu fark **açıklanmadı**; olası etkenler (denenmedi): watermark'ın bir önceki yığının en büyük olay zamanından hesaplanması ve tetik aralığı.
+- **Kesin sonuç gecikmesi W + ≈69 s** (hesap: 728,8 − 660 ≈ 69 ve 189,1 − 120 ≈ 69). Yani kesin sonuç 120 s'lik uyarı süresini W=11'de (728,8 s) de, W=2'de (189,1 s) de aşar. Hesap: kesin sonucun 120 s'de gelmesi için W en çok ≈ 120 − 69 = 51 s olmalı. Bu W=2 dk'dan da küçüktür; kaybın en az W=2'deki kadar (%9,4–18,6) olması beklenir (W < 2 dk **ölçülmedi**). **Ön alarm** ise W'ye bağlı değil: ilk ön alarm 36,7–41,5 s (8 koşuda), 120 s sınırının içinde.
+- **Operatör düzeyinde `numRowsDroppedByWatermark`:** tekilleştirme operatöründe W=2'de 5.921 / 11.697; S1'in toplulaştırma operatöründe (`stateStoreSave`) **8 koşuda da 0**. Geç olaylar toplulaştırmadan önce, tekilleştirmede elenir. S1 ve olaylar sorgusunun tekilleştirme sayıları aynı (5.921 / 11.697). Düşen sayı ham satırı sayar: kaçan olaydan 13 ve 21 fazla (5.921 − 5.908; 11.697 − 11.676). **Hesap:** tekrar oranı 0,002 × kaçan = 11,8 ve 23,4; fark, geç olayların tekrar gönderimlerinin de elenmesiyle uyumlu (doğrulanmadı). Yani `numRowsDroppedByWatermark` ham satır sayısıdır, benzersiz olay sayısı değildir.
+- **W büyüdükçe durum büyür** (tek W=2 koşusu ile W11-kart-1 karşılaştırması): tekilleştirme durumu en çok 46.797 satır / 19,2 MB (W=2) ve 65.282 satır / 54,8 MB (W=11). W=2'de kaybolan olaylar durumu da küçültür (0,30'da 40.047 satır, 16,8 MB).
+- **Yığın süresi** W'den bağımsız göründü: S1 ortalaması 10,8–13,2 s (W=11), 11,6–11,7 s (W=2). Tek makine, 200 olay/s.
+
+**Sınırlar.**
+
+- Yük 200 olay/s'dir; kartın 6.000 ortalama / 48.000 tepe olay/s'si sınanmadı. Yüksek hızda kayıp ve yığın süresi değişebilir (P8).
+- W için yalnızca 2 ve 11 dk denendi; W=2 gruplarında tek koşu var. Bu yüzden W=2 sonuçlarına dağılım payı verilmedi.
+- Düşük hızlı kuyruk (10 olay/s) deneysel bir araçtır: watermark'ı ilerletmek için var; gerçek trafikte süreklilik bunu sağlar.
+- Tohum grup kodundan geldiği için her koşuda aynıdır; yine de kirli ve tekrar sayıları koşular arasında birebir aynı değil (tekrar 107–127 arasında, tabloda tek tek). Nedeni araştırılmadı; geç oranı ve kuyruk süresi rastgele sayı dizisini kaydırıyor olabilir.
+- Gerçek ana üretim hızı 198,7–199,3 olay/s ölçüldü (gönderilen ÷ duvar saati süresi; başlatma süresi dahil, yani alt sınır).
+- Küçük patlamalar (her 10 dk'nın ilk dakikası) ölçüldü; büyük patlama koşularda yoktu.
 
 ## Küçük dosya sorunu (Z4)
 
@@ -129,7 +221,7 @@ Docker'da OOM yok (`OOMKilled=false`). `bsm461-spark` için örneklenen en yüks
 
 ## Açık noktalar
 
-- P5: watermark payı ve `numRowsDroppedByWatermark` (bu testte 0; 3 dk'lık koşu bunu sınamaya yetmez).
-- P6: yeniden başlatma ve teslim garantisi.
-- P8: 6.000 / 48.000 olay/s'de yığın süresi, tekilleştirme durumu, `minPartitions` ve `maxOffsetsPerTrigger` etkisi.
-- Erken alarmların nasıl sunulacağı; büyük patlamanın akışta doğrulanması.
+- P5 tamamlandı: W=11 ile 200 olay/s'de kayıp 0, W=2 ile %9,4 (kart) ve %18,6 (0,30); `numRowsDroppedByWatermark` operatör düzeyinde ölçüldü. Kalanlar: W için ara değerler (2 ile 11 arası, 51 s altı) ve W=2 için tekrarlı koşular ölçülmedi.
+- P6: yeniden başlatma ve teslim garantisi; MERGE'in veri içeren yığında yeniden çalışması hâlâ kanıtlanmadı (P5'te yalnızca boş yığındaki kesinleştirme yeniden çalıştırıldı).
+- P8: 6.000 / 48.000 olay/s'de kayıp, yığın süresi, tekilleştirme durumu, `minPartitions` ve `maxOffsetsPerTrigger` etkisi.
+- Ön alarmın panoda nasıl sunulacağı (ekip kararı); büyük patlamanın akışta ön/kesin davranışı (günde bir kez, 15 dk; bu P5 koşularında yoktu).
