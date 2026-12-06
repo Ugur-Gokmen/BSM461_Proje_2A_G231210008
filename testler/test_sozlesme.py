@@ -158,6 +158,8 @@ class TestElasticsearchCanli(unittest.TestCase):
         self.assertEqual(belirtec("yol_hiyerarsi", "/api/stok/42"), ["/api", "/api/stok", "/api/stok/42"])
         self.assertEqual(belirtec("yol_parca", "/api/stok/42"), ["api", "stok", "42"])
         self.assertEqual(belirtec("ajan_analiz", "Googlebot/2.1"), ["googlebot", "2.1"])
+        # çok kelimeli arama metni boşluktan da bölünmeli ("odeme sepet" → iki belirteç)
+        self.assertEqual(belirtec("yol_parca", "odeme sepet"), ["odeme", "sepet"])
 
     def test_cidr_sorgusu(self):
         self._yaz(S.es_log_belgesi({**ORNEK, "olay_zamani": "1999-01-01T10:00:03Z"})["_source"], "b")

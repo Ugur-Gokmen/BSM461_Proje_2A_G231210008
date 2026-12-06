@@ -1,0 +1,7 @@
+Z10 — TOPLU ANALİZ GRAFİKLERİ VE BULGULAR (her sayı aşağıdaki tablolardan hesaplanmıştır)
+
+Grafik 1 — kanit/grafik-1.png  (kaynak s3a://tablolar/log_ozet_saatlik, Delta v0, 2.990.414 istek; tablo: kanit/grafik-1-tablo.csv)
+Bulgu: Trafik TR saatiyle 20:00'da zirveye çıkıyor (238.756 istek) ve en sakin saat olan 03:00'ın 13,1 katına ulaşıyor; otomatik görünümlü veri-merkezi IP'lerinin toplam trafikteki payı %68,6 ve bu pay her saatte %68,0–%69,1 aralığında kalıyor (bot trafiği de gün içi döngüyü izliyor); 4xx/5xx oranının en yüksek olduğu nokta veri-merkezi türü, 17:00 (%15,43).
+
+Grafik 2 — kanit/grafik-2.png  (kaynak s3a://tablolar/log_ozet_hata_yol, Delta v0, 371.175 hata; tablo: kanit/grafik-2-tablo.csv)
+Bulgu: 'GET /urun/{id}' kombinasyonunun 4xx/5xx hataları içindeki payı %34,6, ilk 3 kombinasyonun payı %43,9; bu kombinasyonda veri-merkezi IP'lerinin payı %68,6 (tüm hatalarda %68,6), en çok hata üreten ülke TR (pay %40,0) ve en çok toplam yanıt süresi harcanan kombinasyon 'GET /urun/{id}'.

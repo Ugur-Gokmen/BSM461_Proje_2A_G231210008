@@ -17,3 +17,42 @@ Z4,kucuk_dosya_sorgu,birlesik_gunluk,1.876,1.1223,1.2427,1.4137,s,2026-12-02,LIS
 Z5,join_stratejisi_sure,SortMergeJoin_once,12.5882,4.8426,3.8534,7.0947,s,2026-12-02,REST API zaman asimi (3s) - 4 Exchange plani
 Z5,join_stratejisi_sure,BroadcastHashJoin_sonra,4.3423,3.8932,2.6603,3.6319,s,2026-12-02,3 tur toplam shuffle 6.891 MB
 Z1,ornek_olay_boyutu,ham_json_1000_ornek,178.56,,,178.56,bayt,2026-12-02,grup G231210008 log/tarih=2026-11-18
+Z1,hesap,ort_hiz,,,,6000,olay/s,2026-12-06,hesaplandi; senaryo.txt
+Z1,hesap,tepe_hiz,,,,48000,olay/s,2026-12-06,hesaplandi; senaryo.txt: ortalama x 8
+Z1,hesap,olay_boyutu,,,,178.56,bayt,2026-12-06,hesaplandi; kanit/olcumler.csv
+Z1,hesap,gunluk_olay,,,,518400000,olay/gun,2026-12-06,hesaplandi; ort_hiz x 86400
+Z1,hesap,giris_bant_ort,,,,1.0714,MB/s,2026-12-06,hesaplandi; ort_hiz x olay_boyutu
+Z1,hesap,giris_bant_tepe,,,,8.5709,MB/s,2026-12-06,hesaplandi; tepe_hiz x olay_boyutu
+Z1,hesap,ham_json_gunluk,,,,92.5655,GB/gun,2026-12-06,hesaplandi; ort_hiz x bayt x 86400
+Z1,hesap,ham_json_saklama,,,,33.7864,TB,2026-12-06,hesaplandi; x 365 gun
+Z1,hesap,parquet_snappy_orani,,,,0.0979486,oran,2026-12-06,hesaplandi; Z2 olcumu: snappy MB / ham JSON MB
+Z1,hesap,parquet_snappy_saklama,,,,3.3093,TB,2026-12-06,hesaplandi; ham_json_saklama x snappy orani
+Z1,hesap,parquet_zstd_orani,,,,0.071147,oran,2026-12-06,hesaplandi; Z2 olcumu: zstd MB / ham JSON MB
+Z1,hesap,parquet_zstd_saklama,,,,2.4038,TB,2026-12-06,hesaplandi; ham_json_saklama x zstd orani
+Z1,hesap,parquet_gzip_orani,,,,0.0705122,oran,2026-12-06,hesaplandi; Z2 olcumu: gzip MB / ham JSON MB
+Z1,hesap,parquet_gzip_saklama,,,,2.3824,TB,2026-12-06,hesaplandi; ham_json_saklama x gzip orani
+Z1,hesap,ham_json_saklama_uretim_rf3,,,,101.3592,TB,2026-12-06,hesaplandi; uretimde 3 kopya (S3/HDFS RF=3)
+Z1,hesap,x10_tepe_hiz,,,,480000,olay/s,2026-12-06,hesaplandi; 10 kat
+Z1,hesap,x10_ham_json_saklama,,,,337.8641,TB,2026-12-06,hesaplandi; 10 kat
+Z1,hesap,x10_parquet_zstd_saklama,,,,24.038,TB,2026-12-06,hesaplandi; 10 kat
+Z1,hesap,x100_tepe_hiz,,,,4800000,olay/s,2026-12-06,hesaplandi; 100 kat
+Z1,hesap,x100_ham_json_saklama,,,,3378.6409,TB,2026-12-06,hesaplandi; 100 kat
+Z1,hesap,x100_parquet_zstd_saklama,,,,240.3803,TB,2026-12-06,hesaplandi; 100 kat
+Z6,mongo_gecikme_S1,p50,0.098,0.098,0.098,0.098,ms,2026-12-06,"S1 kurum türünün 24 saatlik profili; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S1,p95,0.112,0.109,0.108,0.11,ms,2026-12-06,"S1 kurum türünün 24 saatlik profili; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S1,p99,0.122,0.117,0.116,0.118,ms,2026-12-06,"S1 kurum türünün 24 saatlik profili; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S2,p50,0.076,0.076,0.076,0.076,ms,2026-12-06,"S2 bir saatteki tüm kurum türleri; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S2,p95,0.086,0.085,0.087,0.086,ms,2026-12-06,"S2 bir saatteki tüm kurum türleri; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S2,p99,0.095,0.094,0.097,0.095,ms,2026-12-06,"S2 bir saatteki tüm kurum türleri; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S3,p50,0.093,0.093,0.09,0.092,ms,2026-12-06,"S3 en sorunlu 15 kombinasyon (Pareto); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S3,p95,0.194,0.187,0.111,0.164,ms,2026-12-06,"S3 en sorunlu 15 kombinasyon (Pareto); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S3,p99,0.291,0.282,0.232,0.268,ms,2026-12-06,"S3 en sorunlu 15 kombinasyon (Pareto); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S4,p50,0.087,0.086,0.087,0.087,ms,2026-12-06,"S4 bir yolun ülke/kurum kırılımı; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S4,p95,0.098,0.097,0.099,0.098,ms,2026-12-06,"S4 bir yolun ülke/kurum kırılımı; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S4,p99,0.105,0.109,0.108,0.107,ms,2026-12-06,"S4 bir yolun ülke/kurum kırılımı; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S5,p50,0.069,0.069,0.069,0.069,ms,2026-12-06,"S5 tek belge (_id); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S5,p95,0.078,0.076,0.08,0.078,ms,2026-12-06,"S5 tek belge (_id); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S5,p99,0.086,0.087,0.089,0.087,ms,2026-12-06,"S5 tek belge (_id); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S4',p50,1.604,1.605,1.718,1.642,ms,2026-12-06,"S4' aynı sorgu İNDEKSSİZ (koleksiyon taraması); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S4',p95,1.655,1.659,1.981,1.765,ms,2026-12-06,"S4' aynı sorgu İNDEKSSİZ (koleksiyon taraması); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S4',p99,1.701,1.739,2.329,1.923,ms,2026-12-06,"S4' aynı sorgu İNDEKSSİZ (koleksiyon taraması); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"

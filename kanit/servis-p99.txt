@@ -1,0 +1,14 @@
+Z6 — SERVİS DEPOSU GECİKME ÖLÇÜMÜ · MongoDB 7.0.48 · mongodb://mongo:27017
+3 tur × 1000 sorgu (+50 ısınma) · süre = istemcide find() + imleci sonuna kadar okuma
+Senaryo kartı sınırı: p99 ≤ 200 ms · tarih 2026-12-06 11:05 UTC
+Belge sayıları: saatlik_analiz 96 · yol_saglik_ozeti 13654 · canli_alarmlar 0 · yavas_yollar 0
+
+Sorgu                                              p50     p95     p99    maks  p99≤200  plan
+S1 kurum türünün 24 saatlik profili               0.10    0.11    0.12    0.17  EVET     FETCH ← IXSCAN(kurum_turu_1_tr_saat_1)
+S2 bir saatteki tüm kurum türleri                 0.08    0.09    0.10    0.13  EVET     FETCH ← IXSCAN(tr_saat_1)
+S3 en sorunlu 15 kombinasyon (Pareto)             0.09    0.18    0.28    0.71  EVET     LIMIT ← FETCH ← IXSCAN(hata_sayisi_-1)
+S4 bir yolun ülke/kurum kırılımı                  0.09    0.10    0.11    0.41  EVET     FETCH ← IXSCAN(yol_1_yontem_1)
+S5 tek belge (_id)                                0.07    0.08    0.09    0.10  EVET     IDHACK
+S4' aynı sorgu İNDEKSSİZ (koleksiyon taraması)    1.62    1.79    2.10    3.01  EVET     COLLSCAN
+
+Tüm süreler milisaniye (ms). Tur değerleri: kanit/olcumler.csv (Z6, mongo_gecikme_*).

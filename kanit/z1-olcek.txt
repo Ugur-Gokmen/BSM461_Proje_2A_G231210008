@@ -1,0 +1,29 @@
+Z1 — ÖLÇEK VE EŞİK KARARI · zarf arkası hesap · grup G231210008 · şablon log
+==============================================================================
+Girdiler (hepsi kaynaklı):
+  Ortalama hız          6.000 olay/s           (kanit/senaryo.txt)
+  Tepe çarpanı          8 x  → 48.000 olay/s     (kanit/senaryo.txt)
+  Saklama               365 gün                   (kanit/senaryo.txt)
+  Olay başına boyut     178,56 bayt (JSON, UTF-8)   (kanit/olcumler.csv (Z1, ham_json_1000_ornek: S3'teki gerçek veriden 1.000 olay))
+  JSON → Parquet oranı  snappy 0,0979 · zstd 0,0711 · gzip 0,0705
+                        (kanit/olcumler.csv Z2: 513,5 MB ham JSON → 50,3 / 36,5 / 36,2 MB)
+
+Hesap (1 GB = 10^9 bayt):
+  Günde olay            6.000 × 86.400 = 518.400.000 olay/gün
+  Giriş bant genişliği  ort 1,07 MB/s · tepe 8,57 MB/s
+  Günlük ham JSON       6.000 × 178,56 × 86.400 = 92,57 GB/gün
+  365 günlük ham JSON   33,79 TB   (üretimde 3 kopya: 101,36 TB)
+  Parquet olarak        snappy 3,31 TB · zstd 2,40 TB · gzip 2,38 TB
+
+Ölçek senaryoları (saklama 365 gün, Parquet = zstd oranı):
+   kat   ort olay/s   tepe olay/s   tepe giriş     ham/gün    ham JSON     Parquet
+    1x        6.000        48.000    8,57 MB/s    92,57 GB    33,79 TB     2,40 TB
+   10x       60.000       480.000   85,71 MB/s   925,66 GB   337,86 TB    24,04 TB
+  100x      600.000     4.800.000  857,09 MB/s     9,26 TB     3,38 PB   240,38 TB
+
+Kapasite planı: TEPEYE göre. Uyarı süresi 120 sn; ortalamaya göre boyutlanan bir akış işi
+  tepe saatte 48.000 olay/s karşısında geride kalır ve alarm tam en çok hata olan anda gecikir.
+  Depolama ise ORTALAMAYA göre planlanır (tepe saatler günlük toplamın içinde zaten var).
+
+NOT: H1 eşik tablosuyla karşılaştırma (tek makine mi, dağıtık mı) ve '10x/100x mimari nasıl değişir'
+yorumu rapor Bölüm 4'te bu sayılar üzerinden yazılır; bu dosya yalnızca sayıları üretir.

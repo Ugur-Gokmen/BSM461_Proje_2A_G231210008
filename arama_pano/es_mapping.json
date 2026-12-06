@@ -62,7 +62,7 @@
           "analysis": {
             "tokenizer": {
               "yol_hiyerarsi_tok": {"type": "path_hierarchy", "delimiter": "/"},
-              "yol_parca_tok": {"type": "pattern", "pattern": "[/?&=#._\\-]+"},
+              "yol_parca_tok": {"type": "pattern", "pattern": "[\\s/?&=#._\\-]+"},
               "ajan_tok": {"type": "pattern", "pattern": "[^\\p{L}\\p{N}.]+"}
             },
             "analyzer": {

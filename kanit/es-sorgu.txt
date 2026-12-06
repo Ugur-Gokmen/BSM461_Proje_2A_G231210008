@@ -1,0 +1,260 @@
+Z9 — ELASTICSEARCH SORGULARI · ES 8.15.3 · web-loglari-*: 2.988.079 belge · 2026-11-22 … 2026-12-05
+====================================================================================================
+A. ANALİZÖR KARŞILAŞTIRMASI (aynı arama metni, farklı alan/analizör → kaç belge?)
+----------------------------------------------------------------------------------------------------
+Belirteçler (indices.analyze):
+  standard       /api/stok/42                     → ['api', 'stok', '42']
+  yol_hiyerarsi  /api/stok/42                     → ['/api', '/api/stok', '/api/stok/42']
+  yol_parca      /api/stok/42                     → ['api', 'stok', '42']
+  standard       /static/app.js                   → ['static', 'app.js']
+  yol_parca      /static/app.js                   → ['static', 'app', 'js']
+  standard       Mozilla/5.0 (Windows NT 10.0)    → ['mozilla', '5.0', 'windows', 'nt', '10.0']
+  ajan_analiz    Mozilla/5.0 (Windows NT 10.0)    → ['mozilla', '5.0', 'windows', 'nt', '10.0']
+
+Arama: '/api/stok' alt ağacı
+  keyword (yol, term)                             0 belge  (3 ms)  sorgu={"term": {"yol": "/api/stok"}}
+  standard (yol.std, match)                 306.751 belge  (22 ms)  sorgu={"match": {"yol.std": "/api/stok"}}
+  standard (yol.std, match_phrase)          153.622 belge  (25 ms)  sorgu={"match_phrase": {"yol.std": "/api/stok"}}
+  özel yol_hiyerarsi (yol.hiyerarsi)        153.622 belge  (2 ms)  sorgu={"match": {"yol.hiyerarsi": "/api/stok"}}
+
+Arama: 'js' (dosya uzantısı)
+  standard (yol.std)                              0 belge  (1 ms)  sorgu={"match": {"yol.std": "js"}}
+  özel yol_parca (yol.parca)                153.486 belge  (2 ms)  sorgu={"match": {"yol.parca": "js"}}
+
+Arama: 'odeme' kelimesi
+  keyword (yol, term)                             0 belge  (1 ms)  sorgu={"term": {"yol": "odeme"}}
+  keyword (yol, term '/odeme')              153.799 belge  (1 ms)  sorgu={"term": {"yol": "/odeme"}}
+  standard (yol.std)                        153.799 belge  (1 ms)  sorgu={"match": {"yol.std": "odeme"}}
+  özel yol_parca (yol.parca)                153.799 belge  (1 ms)  sorgu={"match": {"yol.parca": "odeme"}}
+
+  → standard 'match /api/stok' sonucundaki yanlış pozitif (yolu /api/stok ile BAŞLAMAYAN): 153.129 belge
+
+B. ARAMA SENARYOSU 1 — Kritik hata ve yavaşlık teşhisi
+----------------------------------------------------------------------------------------------------
+Sorgu: son 3 gün · durum 500–599 · sure_ms ≥ 1000 · yol 'odeme' ya da 'sepet' içeriyor
+{
+  "size": 5,
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "range": {
+            "olay_zamani": {
+              "gte": "2026-12-02T23:59:51.426Z",
+              "lte": "2026-12-05T23:59:51.426Z"
+            }
+          }
+        },
+        {
+          "range": {
+            "durum": {
+              "gte": 500,
+              "lte": 599
+            }
+          }
+        },
+        {
+          "range": {
+            "sure_ms": {
+              "gte": 1000
+            }
+          }
+        },
+        {
+          "match": {
+            "yol.parca": "odeme sepet"
+          }
+        }
+      ]
+    }
+  },
+  "sort": [
+    {
+      "sure_ms": "desc"
+    }
+  ],
+  "_source": [
+    "olay_zamani",
+    "yol",
+    "durum",
+    "sure_ms",
+    "ip_maskeli",
+    "kurum_turu"
+  ],
+  "aggs": {
+    "en_cok_yol": {
+      "terms": {
+        "field": "yol_sablon",
+        "size": 5
+      }
+    },
+    "saatlik": {
+      "date_histogram": {
+        "field": "olay_zamani",
+        "fixed_interval": "6h"
+      }
+    }
+  }
+}
+
+Sonuç: 46 belge (18 ms). En yavaş 5:
+  2026-12-03T15:00:44.960Z  /sepet     500    3267.9 ms  10.247.212.0/24  ev
+  2026-12-05T04:40:03.268Z  /sepet     500    2739.2 ms  10.145.118.0/24  veri-merkezi
+  2026-12-05T12:30:23.853Z  /sepet     500    2489.0 ms  10.5.250.0/24    veri-merkezi
+  2026-12-05T10:20:06.196Z  /sepet     503    2006.3 ms  10.145.118.0/24  veri-merkezi
+  2026-12-05T17:30:09.714Z  /sepet     500    1882.9 ms  10.7.83.0/24     ev
+Toplama — yol şablonuna göre: {'/sepet': 45, '/odeme': 1}
+Toplama — 6 saatlik dilimler (ilk 6): [('2026-12-03T00:00', 3), ('2026-12-03T06:00', 0), ('2026-12-03T12:00', 5), ('2026-12-03T18:00', 5), ('2026-12-04T00:00', 3), ('2026-12-04T06:00', 3)]
+
+C. ARAMA SENARYOSU 2 — Bot / şüpheli istemci analizi
+----------------------------------------------------------------------------------------------------
+{
+  "size": 0,
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "term": {
+            "bot_mu": true
+          }
+        },
+        {
+          "match": {
+            "ajan": "googlebot curl"
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  },
+  "aggs": {
+    "ajan": {
+      "terms": {
+        "field": "ajan.keyword",
+        "size": 5
+      }
+    },
+    "ip_bloklari": {
+      "terms": {
+        "field": "ip_maskeli",
+        "size": 5
+      },
+      "aggs": {
+        "kurum": {
+          "terms": {
+            "field": "kurum_turu",
+            "size": 1
+          }
+        },
+        "durum": {
+          "terms": {
+            "field": "durum_sinifi",
+            "size": 4
+          }
+        }
+      }
+    },
+    "yol_turu": {
+      "terms": {
+        "field": "yol_sablon",
+        "size": 3
+      }
+    }
+  }
+}
+
+Sonuç: 994.373 bot isteği / 2.988.079 toplam = %33.28 (106 ms)
+Ajan: {'Googlebot/2.1': 497558, 'curl/8.4': 496815}
+Botların taradığı yollar: {'/urun/{id}': 994373}
+En çok bot isteği atan /24 blokları:
+  10.5.250.0/24     276.631  kurum=veri-merkezi  durum={'2xx': 220884, '3xx': 21357, '5xx': 18443, '4xx': 15947}
+  10.112.25.0/24    112.670  kurum=veri-merkezi  durum={'2xx': 90100, '3xx': 8740, '5xx': 7347, '4xx': 6483}
+  10.65.8.0/24       66.801  kurum=veri-merkezi  durum={'2xx': 53346, '3xx': 5158, '5xx': 4337, '4xx': 3960}
+  10.97.15.0/24      45.545  kurum=veri-merkezi  durum={'2xx': 36359, '3xx': 3478, '5xx': 3115, '4xx': 2593}
+  10.234.186.0/24    33.772  kurum=veri-merkezi  durum={'2xx': 26995, '3xx': 2505, '5xx': 2271, '4xx': 2001}
+
+D. TOPLAMA SORGUSU — saatlik 5xx oranı ve en yavaş yol şablonları
+----------------------------------------------------------------------------------------------------
+{
+  "size": 0,
+  "aggs": {
+    "saat": {
+      "date_histogram": {
+        "field": "olay_zamani",
+        "calendar_interval": "1d"
+      },
+      "aggs": {
+        "hata_5xx": {
+          "filter": {
+            "term": {
+              "durum_sinifi": "5xx"
+            }
+          }
+        },
+        "oran": {
+          "bucket_script": {
+            "buckets_path": {
+              "h": "hata_5xx._count",
+              "t": "_count"
+            },
+            "script": "100.0 * params.h / params.t"
+          }
+        }
+      }
+    },
+    "yavas_yollar": {
+      "terms": {
+        "field": "yol_sablon",
+        "size": 10,
+        "order": {
+          "p95.95": "desc"
+        }
+      },
+      "aggs": {
+        "p95": {
+          "percentiles": {
+            "field": "sure_ms",
+            "percents": [
+              95
+            ]
+          }
+        },
+        "ort": {
+          "avg": {
+            "field": "sure_ms"
+          }
+        }
+      }
+    }
+  }
+}
+
+Sonuç (167 ms). Günlük istek ve 5xx oranı:
+  2026-11-22    213.447 istek  5xx %5.90
+  2026-11-23    213.463 istek  5xx %6.95
+  2026-11-24    213.444 istek  5xx %6.98
+  2026-11-25    213.413 istek  5xx %6.93
+  2026-11-26    213.442 istek  5xx %6.53
+  2026-11-27    213.377 istek  5xx %6.85
+  2026-11-28    213.388 istek  5xx %6.81
+  2026-11-29    213.451 istek  5xx %6.91
+  2026-11-30    213.496 istek  5xx %6.12
+  2026-12-01    213.409 istek  5xx %6.96
+  2026-12-02    213.409 istek  5xx %6.10
+  2026-12-03    213.429 istek  5xx %6.52
+  2026-12-04    213.463 istek  5xx %6.47
+  2026-12-05    213.448 istek  5xx %6.90
+En yavaş 10 yol şablonu (p95'e göre):
+  /api/arama       p95    668.5 ms · ort   238.7 ms ·   153.129 istek
+  /sepet           p95    354.7 ms · ort   126.9 ms ·   152.945 istek
+  /urun/{id}       p95    211.8 ms · ort    66.6 ms · 1.147.206 istek
+  /static/logo.png p95    137.5 ms · ort    48.9 ms ·   153.641 istek
+  /giris           p95    137.4 ms · ort    48.7 ms ·   153.411 istek
+  /yardim          p95    137.3 ms · ort    48.9 ms ·   152.582 istek
+  /                p95    136.9 ms · ort    48.7 ms ·   153.094 istek
+  /hesabim         p95    136.9 ms · ort    49.0 ms ·   153.063 istek
+  /api/stok/{id}   p95    136.7 ms · ort    48.8 ms ·   153.622 istek
+  /odeme           p95    136.2 ms · ort    48.7 ms ·   153.799 istek
+

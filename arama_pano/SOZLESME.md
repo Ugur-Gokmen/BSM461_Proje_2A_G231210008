@@ -11,6 +11,7 @@ oradan içe aktarın (`import sozlesme as S`).
 | `arama_pano/mongo_sema.json` | 4 koleksiyon: `$jsonSchema` doğrulayıcı, indeksler, erişim desenleri |
 | `arama_pano/kur_es_mongo.py` | Yukarıdakileri ES/MongoDB'ye kurar (tekrar çalıştırılabilir) |
 | `testler/test_sozlesme.py` | Sözleşme testleri (birim + canlı ES/Mongo) |
+| `arama_pano/CALISTIRMA.md` | Kişi 3'ün bütün adımlarının (Z1, Z6, Z9, Z10) çalıştırma sırası |
 
 ## 0. Kurulum
 
