@@ -12,14 +12,14 @@ Belirteçler (indices.analyze):
   ajan_analiz    Mozilla/5.0 (Windows NT 10.0)    → ['mozilla', '5.0', 'windows', 'nt', '10.0']
 
 Arama: '/api/stok' alt ağacı
-  keyword (yol, term)                             0 belge  (3 ms)  sorgu={"term": {"yol": "/api/stok"}}
-  standard (yol.std, match)                 306.751 belge  (22 ms)  sorgu={"match": {"yol.std": "/api/stok"}}
-  standard (yol.std, match_phrase)          153.622 belge  (25 ms)  sorgu={"match_phrase": {"yol.std": "/api/stok"}}
+  keyword (yol, term)                             0 belge  (4 ms)  sorgu={"term": {"yol": "/api/stok"}}
+  standard (yol.std, match)                 306.751 belge  (34 ms)  sorgu={"match": {"yol.std": "/api/stok"}}
+  standard (yol.std, match_phrase)          153.622 belge  (40 ms)  sorgu={"match_phrase": {"yol.std": "/api/stok"}}
   özel yol_hiyerarsi (yol.hiyerarsi)        153.622 belge  (2 ms)  sorgu={"match": {"yol.hiyerarsi": "/api/stok"}}
 
 Arama: 'js' (dosya uzantısı)
   standard (yol.std)                              0 belge  (1 ms)  sorgu={"match": {"yol.std": "js"}}
-  özel yol_parca (yol.parca)                153.486 belge  (2 ms)  sorgu={"match": {"yol.parca": "js"}}
+  özel yol_parca (yol.parca)                153.486 belge  (1 ms)  sorgu={"match": {"yol.parca": "js"}}
 
 Arama: 'odeme' kelimesi
   keyword (yol, term)                             0 belge  (1 ms)  sorgu={"term": {"yol": "odeme"}}
@@ -98,7 +98,7 @@ Sorgu: son 3 gün · durum 500–599 · sure_ms ≥ 1000 · yol 'odeme' ya da 's
   }
 }
 
-Sonuç: 46 belge (18 ms). En yavaş 5:
+Sonuç: 46 belge (23 ms). En yavaş 5:
   2026-12-03T15:00:44.960Z  /sepet     500    3267.9 ms  10.247.212.0/24  ev
   2026-12-05T04:40:03.268Z  /sepet     500    2739.2 ms  10.145.118.0/24  veri-merkezi
   2026-12-05T12:30:23.853Z  /sepet     500    2489.0 ms  10.5.250.0/24    veri-merkezi
@@ -165,7 +165,7 @@ C. ARAMA SENARYOSU 2 — Bot / şüpheli istemci analizi
   }
 }
 
-Sonuç: 994.373 bot isteği / 2.988.079 toplam = %33.28 (106 ms)
+Sonuç: 994.373 bot isteği / 2.988.079 toplam = %33.28 (125 ms)
 Ajan: {'Googlebot/2.1': 497558, 'curl/8.4': 496815}
 Botların taradığı yollar: {'/urun/{id}': 994373}
 En çok bot isteği atan /24 blokları:
@@ -231,7 +231,7 @@ D. TOPLAMA SORGUSU — saatlik 5xx oranı ve en yavaş yol şablonları
   }
 }
 
-Sonuç (167 ms). Günlük istek ve 5xx oranı:
+Sonuç (166 ms). Günlük istek ve 5xx oranı:
   2026-11-22    213.447 istek  5xx %5.90
   2026-11-23    213.463 istek  5xx %6.95
   2026-11-24    213.444 istek  5xx %6.98
@@ -247,14 +247,14 @@ Sonuç (167 ms). Günlük istek ve 5xx oranı:
   2026-12-04    213.463 istek  5xx %6.47
   2026-12-05    213.448 istek  5xx %6.90
 En yavaş 10 yol şablonu (p95'e göre):
-  /api/arama       p95    668.5 ms · ort   238.7 ms ·   153.129 istek
-  /sepet           p95    354.7 ms · ort   126.9 ms ·   152.945 istek
-  /urun/{id}       p95    211.8 ms · ort    66.6 ms · 1.147.206 istek
-  /static/logo.png p95    137.5 ms · ort    48.9 ms ·   153.641 istek
-  /giris           p95    137.4 ms · ort    48.7 ms ·   153.411 istek
-  /yardim          p95    137.3 ms · ort    48.9 ms ·   152.582 istek
-  /                p95    136.9 ms · ort    48.7 ms ·   153.094 istek
-  /hesabim         p95    136.9 ms · ort    49.0 ms ·   153.063 istek
-  /api/stok/{id}   p95    136.7 ms · ort    48.8 ms ·   153.622 istek
-  /odeme           p95    136.2 ms · ort    48.7 ms ·   153.799 istek
+  /api/arama       p95    663.5 ms · ort   238.7 ms ·   153.129 istek
+  /sepet           p95    355.2 ms · ort   126.9 ms ·   152.945 istek
+  /urun/{id}       p95    214.3 ms · ort    66.6 ms · 1.147.206 istek
+  /static/logo.png p95    137.6 ms · ort    48.9 ms ·   153.641 istek
+  /giris           p95    137.1 ms · ort    48.7 ms ·   153.411 istek
+  /hesabim         p95    136.6 ms · ort    49.0 ms ·   153.063 istek
+  /                p95    136.3 ms · ort    48.7 ms ·   153.094 istek
+  /yardim          p95    136.3 ms · ort    48.9 ms ·   152.582 istek
+  /odeme           p95    135.7 ms · ort    48.7 ms ·   153.799 istek
+  /kampanya        p95    135.7 ms · ort    48.6 ms ·   153.999 istek
 

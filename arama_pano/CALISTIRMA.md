@@ -74,10 +74,10 @@ docker compose exec araclar python analiz/toplu_grafikler.py
 docker compose exec araclar python -m unittest testler/test_sozlesme.py testler/test_kvkk_kalite.py -v
 ```
 
-## Bilinen not (Kişi 1'e iletildi)
+## Not: boyut tablosundaki tekrar eden IP (düzeltildi)
 
-`ip_bilgisi.csv` boyut tablosunda bir IP iki kez geçiyor (G231210008 verisinde `10.110.164.66`).
-`toplu_is.py` içindeki sol join bu IP'nin olaylarını iki kez sayıyor. Örnek çalıştırmada
-2.988.062 temiz satır, Delta tablosunda 2.990.399 satır oldu. Çözüm: `toplu_is.py` dosyasında
-boyut tablosu okunduktan sonra `boyut_df = boyut_df.dropDuplicates(["ip"])`. ES tarafı bundan
-etkilenmez: deterministik `olay_id` sayesinde 2.990.399 yazım 2.988.062 belgeye iner.
+`ip_bilgisi.csv` boyut tablosunda bir IP iki kez geçiyordu (G231210008 verisinde `10.110.164.66`) ve
+`toplu_is.py` içindeki sol join bu IP'nin olaylarını iki kez sayıyordu (2.988.079 temiz satır yerine
+2.990.414). Kişi 1 `main` dalında (`44f4fe7`) boyut tablosuna `dropDuplicates(["ip"])` ekledi; bu daldaki
+kanıtlar düzeltilmiş tablolardan üretildi. ES tarafı zaten etkilenmiyordu: deterministik `olay_id`
+tekrarlanan yazımları aynı belgeye indiriyordu.
