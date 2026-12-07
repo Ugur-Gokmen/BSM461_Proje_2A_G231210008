@@ -8,6 +8,9 @@
 
 --ana-bas / --ana-bit: ana üretimin (200 olay/s) UTC başlangıç ve bitişi. Verilirse yığın süresi, gecikme üst
 sınırı ve ilk alarm süresi yalnızca bu aralıktaki yığınlardan ve :X0 dakikalarından hesaplanır.
+
+--surum-karsilastir V1 V2 --yigin k: yalnızca akis_alarm Delta tablosunun iki sürümünde k yığınının satırlarını
+karşılaştırır (yeniden çalışan MERGE aynı sonucu verdi mi).
 """
 import argparse
 import json
@@ -267,13 +270,19 @@ def tablo_kontrol(spark, kayitlar, y, ana):
     print(f"kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): {sonra}  (0 olmalı)")
     denetim["kesinlestikten_sonra_guncellenen"] = sonra
 
-    # Olay Parquet'inden S1'i yeniden hesapla; kesinleşmiş satırlar tablodakiyle aynı mı?
+    # Olay Parquet'inden S1'i yeniden hesapla. Önce BÜTÜN satırlar (kısa koşuda kesinleşen satır olmayabilir),
+    # sonra kesinleşmiş satırlar ve alarm durumu.
     yeniden = (olaylar.groupBy(F.window("olay_zamani", "5 minutes", "1 minute").alias("w"), "yol")
                .agg(F.count("*").alias("istek_p"), F.sum((F.col("durum") >= 500).cast("int")).alias("hata_p"))
                .select(F.col("w.start").alias("pencere_baslangic"), F.col("w.end").alias("pencere_bitis"), "yol",
                        "istek_p", "hata_p")
                .withColumn("alarm_p", (F.col("istek_p") >= p["min_istek"])
                            & (F.col("hata_p") / F.col("istek_p") > F.lit(p["esik"]))))
+    s1_uyumsuz = (alarm.select(*ANAHTAR, "istek", "hata_5xx").join(yeniden, ANAHTAR, "full_outer")
+                  .filter(~F.col("istek").eqNullSafe(F.col("istek_p"))
+                          | ~F.col("hata_5xx").eqNullSafe(F.col("hata_p"))).count())
+    print(f"olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) {s1_uyumsuz}")
+    denetim["s1_uyumsuz"] = s1_uyumsuz
     kesin_tablo = alarm.filter(F.col("kesinlesme_zamani").isNotNull())
     if wm_kayit:
         yeniden = yeniden.filter(F.col("pencere_bitis") <= wm_ts)
@@ -307,8 +316,8 @@ def tablo_kontrol(spark, kayitlar, y, ana):
         icerir = ilk.filter((F.col("pencere_baslangic") <= an) & (F.col("pencere_bitis") > an)
                             & (F.col("ilk_alarm_zamani") >= an)).cache()
         n = icerir.count()
-        if n:
-            b = icerir.agg(F.min("ilk_alarm_batch_id")).first()[0]
+        b = icerir.agg(F.min("ilk_alarm_batch_id")).first()[0] if n else None
+        if b in ciktilar:      # yeniden başlatmada yığın önceki koşunun kaydında kalmış olabilir
             bitis = zaman(ciktilar[b]["bitis"])
             kayit.update(ilk_on_alarm_yigin=b, ilk_on_alarm_s=(bitis - x0).total_seconds(), alarm_veren=n,
                          hala_alarm=icerir.filter("alarm").count(), geri_cekilen=icerir.filter(~F.col("alarm")).count())
@@ -336,6 +345,22 @@ def tablo_kontrol(spark, kayitlar, y, ana):
     return sonuc
 
 
+def surum_karsilastir(spark, y, v1, v2, yigin):
+    """Aynı batchId'nin ilk ve yeniden çalışan MERGE'inden sonraki tablo sürümleri."""
+    # guncelleme_zamani her yazımda değişir; kesinleşme sütunlarını MERGE değil ayrı UPDATE yazar.
+    disarida = ["guncelleme_zamani", "alarm_durumu", "kesinlesme_zamani", "kesinlesme_batch_id"]
+    oku = lambda v: spark.read.format("delta").option("versionAsOf", v).load(y["alarm"])
+    a, b = oku(v1), oku(v2)
+    sa, sb = (d.filter(F.col("batch_id") == yigin).drop(*disarida).cache() for d in (a, b))
+    r = {"v1": v1, "v2": v2, "yigin": yigin, "yigin_satir_v1": sa.count(), "yigin_satir_v2": sb.count(),
+         "yalniz_v1": sa.exceptAll(sb).count(), "yalniz_v2": sb.exceptAll(sa).count(),
+         "tablo_satir_v1": a.count(), "tablo_satir_v2": b.count()}
+    print(f"══ akis_alarm sürüm karşılaştırması (karşılaştırma dışı sütunlar: {', '.join(disarida)})")
+    for k, v in r.items():
+        print(f"{k}={v}")
+    return r
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ilerleme-dosya", default="/kit/calisma/akis_ilerleme.jsonl")
@@ -345,7 +370,19 @@ def main():
     ap.add_argument("--json", default=None, help="makine okunur özetin yazılacağı dosya")
     ap.add_argument("--ana-bas", default=None, help="ana üretim başlangıcı (UTC, ISO)")
     ap.add_argument("--ana-bit", default=None, help="ana üretim bitişi (UTC, ISO)")
+    ap.add_argument("--surum-karsilastir", nargs=2, type=int, default=None, metavar=("V1", "V2"))
+    ap.add_argument("--yigin", type=int, default=None, help="--surum-karsilastir için batchId")
     a = ap.parse_args()
+    if a.surum_karsilastir:
+        spark = (SparkSession.builder.appName("akis-kontrol")
+                 .config("spark.sql.session.timeZone", "UTC").getOrCreate())
+        spark.sparkContext.setLogLevel("ERROR")
+        r = surum_karsilastir(spark, yollar(a.deney_etiketi), *a.surum_karsilastir, a.yigin)
+        if a.json:
+            with open(a.json, "w", encoding="utf-8", newline="\n") as f:
+                json.dump(r, f, ensure_ascii=False, indent=1)
+                f.write("\n")
+        return
     ana = (zaman(a.ana_bas), zaman(a.ana_bit)) if a.ana_bas and a.ana_bit else None
     kosu, kayitlar = ilerleme_oku(a.ilerleme_dosya, a.kosu)
     y = yollar(a.deney_etiketi)

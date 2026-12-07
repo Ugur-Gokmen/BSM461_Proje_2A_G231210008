@@ -15,7 +15,7 @@ Diğer şablonlar (satis, iot, haber) kitteki iskelet davranışıyla çalışı
   s3a://tablolar/akis_alarm/        Delta · S1 · anahtar (pencere_baslangic, pencere_bitis, yol)
   s3a://tablolar/akis_yol_gecikme/  Delta · S2'nin bütün yolları (ilk 10 bundan hesaplanır)
   s3a://tablolar/akis_yavas_yol/    Delta · S2 · pencere başına en yavaş ilk 10 yol
-  s3a://islenmis/akis/log/          Parquet · maskeli, temiz, tekil olay akışı
+  s3a://islenmis/akis/log/          Parquet · maskeli, temiz, tekil olay akışı (kafka_bolum, kafka_offset ile)
   s3a://islenmis/_checkpoint/log/<sorgu>/   her sorgunun kendi checkpoint'i
   --deney-etiketi X ile hepsi deneye özel yollara gider (bkz. yollar()).
 
@@ -97,9 +97,19 @@ def argumanlar():
                     help="mikro-yığın ölçümlerinin yazıldığı JSONL (git dışı)")
     # Deney koşuları üretim tablolarına ve checkpoint'ine dokunmasın diye ayrı yollar (yollar()).
     ap.add_argument("--deney-etiketi", default=None, help="tablo, olay ve checkpoint yollarına deney öneki")
+    # Aşağıdaki dördü yalnızca yeniden başlatma deneyi içindir; --deney-etiketi olmadan reddedilir.
+    ap.add_argument("--olay-yazimi", default="dosya", choices=["dosya", "duz-ekleme"],
+                    help="deney: duz-ekleme = foreachBatch + idempotent olmayan append (en-az-bir-kez karşıtlığı)")
+    ap.add_argument("--yazma-sonrasi-bekle-sn", type=int, default=0,
+                    help="deney: duz-ekleme'de yazımdan sonra, yığın commit edilmeden önce bekleme")
+    ap.add_argument("--olay-bekle-isareti", default=None,
+                    help="deney: bu dosya varsa olay yazımının 0 numaralı görevi bir kez bekler")
+    ap.add_argument("--olay-bekle-sn", type=int, default=30, help="deney: yukarıdaki beklemenin süresi")
     a = ap.parse_args()
     if a.deney_etiketi and not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", a.deney_etiketi):
         ap.error("--deney-etiketi yalnızca harf, rakam, _ ve - içerebilir")
+    if not a.deney_etiketi and (a.olay_yazimi != "dosya" or a.yazma_sonrasi_bekle_sn or a.olay_bekle_isareti):
+        ap.error("deney bayrakları yalnızca --deney-etiketi ile kullanılabilir")
     return a
 
 
@@ -191,7 +201,8 @@ def dinleyici(ilerleme):
                     "bellek_bayt": s.get("memoryUsedBytes"),
                 } for s in p.get("stateOperators", [])],
                 gozlem=p.get("observedMetrics", {}),         # kalite: toplam, kirli · tekil: n
-                kaynak=[{"son_offset": s.get("endOffset"), "en_yeni": s.get("latestOffset")}
+                kaynak=[{"bas_offset": s.get("startOffset"), "son_offset": s.get("endOffset"),
+                         "en_yeni": s.get("latestOffset")}
                         for s in p.get("sources", [])],
             )
 
@@ -230,8 +241,10 @@ def temiz_tekil_olaylar(spark, a):
     kimlik = olay_kimligi_ifadesi()
     return (okuyucu.load()
             .select(F.from_json(F.col("value").cast("string"), spark_log_semasi()).alias("o"),
-                    F.col("timestamp").alias("kafka_zamani"))
-            .select("o.*", "kafka_zamani")
+                    F.col("timestamp").alias("kafka_zamani"),
+                    # Mesajın Kafka'daki adresi: çıktıda tekrar ve kayıp tespiti için. IP içermez.
+                    F.col("partition").alias("kafka_bolum"), F.col("offset").alias("kafka_offset"))
+            .select("o.*", "kafka_zamani", "kafka_bolum", "kafka_offset")
             .withColumn("olay_zamani", F.to_timestamp("olay_zamani"))
             .observe("kalite",                                   # her yığında kirli kayıt sayısı
                      F.count(F.lit(1)).alias("toplam"),
@@ -292,7 +305,7 @@ def olay_ciktisi(olaylar):
 
     return spark_kvkk_maskele(olaylar, ip_sutun="ip").select(
         "olay_zamani", "ip_maskeli", "yontem", "yol", "durum", "bayt", "sure_ms", "ajan",
-        "kafka_zamani", F.to_date("olay_zamani").alias("tarih"))
+        "kafka_zamani", "kafka_bolum", "kafka_offset", F.to_date("olay_zamani").alias("tarih"))
 
 
 # ═══════════════════════════════════════════ S3 / Delta yazıcıları
@@ -381,6 +394,8 @@ def s1_delta(a, ilerleme, y):
         alarm = df.filter("alarm").count() if satir else 0
         if satir:
             upsert(df, y["alarm"], "s1_yeni", ilk_deger_korunan=ILK_DEGER_KORUNAN)
+            # MERGE commit edildi, yığın henüz commit edilmedi (yeniden başlatma deneyi bu anı izler).
+            ilerleme.yaz("asama", sorgu="akis_alarm", asama="merge_bitti", batch=batch_id, satir=satir)
         df.unpersist()
         # Kesinleştirme veri içermeyen yığında da çalışır: watermark yalnızca yeni veriyle değil,
         # veri gelmeyen yığında da ilerleyebilir.
@@ -422,6 +437,39 @@ def s2_delta(a, ilerleme, y):
         ilerleme.yaz("cikti", sorgu="akis_yavas_yol", batch=batch_id, satir=satir, ilk10_satir=yazilan_ilk10,
                      yazma_ms=int((time.time() - t0) * 1000), bitis=simdi())
     return yaz
+
+
+# ═══════════════════════════════════════════ yalnızca yeniden başlatma deneyi
+def olay_duz_ekleme(a, ilerleme, y):
+    """Karşıtlık: dosya sink'i yerine foreachBatch + düz append. batchId kullanılmaz, yazım idempotent
+    DEĞİLDİR: yazımdan sonra, commit'ten önce çökülürse yığın yeniden çalışır ve satırlar ikilenir."""
+    def yaz(df, batch_id):
+        df = df.persist()
+        satir = df.count()
+        if satir:
+            df.write.mode("append").partitionBy("tarih").parquet(y["olay"])
+            ilerleme.yaz("asama", sorgu="olaylar", asama="olay_yazildi", batch=batch_id, satir=satir)
+            time.sleep(a.yazma_sonrasi_bekle_sn)
+        df.unpersist()
+    return yaz
+
+
+def bekletme_filtresi(df, isaret, sn):
+    """Dosya sink'inin yarım yazım anını açar: işaret dosyası varsa 0 numaralı yazma görevi BİR KEZ uyur.
+    Öteki görevler Parquet dosyalarını yazar; _spark_metadata kaydı ise bütün görevleri bekler.
+    Satır elemez, şemayı değiştirmez; işaret dosyası yokken etkisizdir."""
+    def gecir(_):
+        from pyspark import TaskContext
+        if TaskContext.get().partitionId() == 0 and os.path.exists(isaret):
+            try:
+                with open(isaret + ".bekliyor", "x") as f:
+                    f.write(str(time.time()))
+            except FileExistsError:
+                return True
+            time.sleep(sn)
+        return True
+    # asNondeterministic: Catalyst süzgeci tekilleştirmenin (shuffle'ın) altına itemesin.
+    return df.filter(F.udf(gecir, "boolean").asNondeterministic()(F.col("yol")))
 
 
 # ═══════════════════════════════════════════ konsol yazıcıları (yalnızca geliştirme)
@@ -521,7 +569,8 @@ def log_akisi(a):
     ilerleme = Ilerleme(a.ilerleme_dosya, kosu_id)
     ilerleme.yaz("parametre", cikti=a.cikti, watermark_dk=a.watermark_dk, tetik_sn=a.tetik_sn, esik=a.esik,
                  min_istek=a.min_istek, min_bolum=a.min_bolum, max_offset=a.max_offset,
-                 deney_etiketi=a.deney_etiketi)
+                 deney_etiketi=a.deney_etiketi, olay_yazimi=a.olay_yazimi,
+                 yazma_sonrasi_bekle_sn=a.yazma_sonrasi_bekle_sn, olay_bekle_isareti=a.olay_bekle_isareti)
     spark.streams.addListener(dinleyici(ilerleme))
     print(f"koşu {kosu_id} · çıktı={a.cikti} · watermark={a.watermark_dk} dk · tetik={a.tetik_sn} s · "
           f"eşik={a.esik} · min_istek={a.min_istek} · minPartitions={a.min_bolum} · "
@@ -547,11 +596,15 @@ def log_akisi(a):
         tablolari_hazirla(spark, y)
         toplulastirma_sorgusu(s1_toplulastir(temiz_tekil_olaylar(spark, a)), "akis_alarm", s1_delta(a, ilerleme, y), kok)
         toplulastirma_sorgusu(s2_toplulastir(temiz_tekil_olaylar(spark, a)), "akis_yavas_yol", s2_delta(a, ilerleme, y), kok)
-        (olay_ciktisi(temiz_tekil_olaylar(spark, a)).writeStream.queryName("olaylar")
-         .outputMode("append").format("parquet").partitionBy("tarih")
-         .option("path", y["olay"])
-         .option("checkpointLocation", f"{kok}olaylar/")
-         .trigger(processingTime=tetik).start())
+        olaylar = temiz_tekil_olaylar(spark, a)
+        if a.olay_bekle_isareti:
+            olaylar = bekletme_filtresi(olaylar, a.olay_bekle_isareti, a.olay_bekle_sn)
+        yazim = olay_ciktisi(olaylar).writeStream.queryName("olaylar").outputMode("append")
+        if a.olay_yazimi == "dosya":
+            yazim = yazim.format("parquet").partitionBy("tarih").option("path", y["olay"])
+        else:
+            yazim = yazim.foreachBatch(olay_duz_ekleme(a, ilerleme, y))
+        yazim.option("checkpointLocation", f"{kok}olaylar/").trigger(processingTime=tetik).start()
     else:
         # Konsol yalnızca denemeler içindir: checkpoint her koşuda yeni bir /tmp klasörü,
         # yani kalınan yer SAKLANMAZ.
