@@ -1,0 +1,1537 @@
+Yeniden başlatma deneyi — P6 (yönerge Adım 11.5–11.6) · G231210008 · log şablonu
+Kod: commit 09e4d0d. Tek makine (Docker Desktop), Kafka tek broker, web-loglari 16 bölüm, RF=1.
+Akış ayarları (kod varsayılanları): watermark 11 dk, tetik 30 s, eşik 0.166667, min_istek 30, minPartitions 32,
+maxOffsetsPerTrigger 1440000. Üretici: uretici.py --hiz 200.
+Her koşu: kendi deney etiketi, temiz checkpoint. Akış başlar → başlangıç offset'i → üretici → ~150 s sonra
+durdur/öldür → checkpoint kanıtı → durdurmadan 120 s sonra yeniden başlat → üretici biter → sorgular bitiş
+offset'ine ulaşır + 45 s → durdur → akis_referans.py (Kafka'dan yer gerçeği) ve akis_kontrol.py.
+IPv4 adreslerinin son okteti maskelidir. Saatler UTC.
+
+Not: 2026-12-07 19:55 UTC'deki ilk R1-1 denemesi ölçüme girmedi. Etiket aynı gün yarıda kesilen bir koşuda kullanılmıştı;
+akış işi ilk veri yığınında DELTA_TABLE_NOT_FOUND ile durdu (tablolar oluşmamıştı; nedeni doğrulanmadı).
+Koşu R1-1b etiketiyle yinelendi; betik artık kullanılmış etiketi yeniden kullanmıyor.
+
+════════ R1-1b · R1 tekrar 1 · SIGTERM (tetikler arasinda)
+ilk başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R1-1b --ilerleme-dosya calisma/restart/R1-1b/ilerleme.jsonl 
+yeniden başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R1-1b --ilerleme-dosya calisma/restart/R1-1b/ilerleme.jsonl 
+üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 480 · 2026-12-07T20:02:46Z – 2026-12-07T20:10:49Z · gönderilen 96000
+durdurma (UTC): 2026-12-07T20:05:17.013Z · yeniden başlatma: 2026-12-07T20:07:19.551Z · kesinti 122 s
+tetikler arası: tetik sınırından 16.6 s sonra
+başlangıç offset'leri: {"web-loglari":{"0":69709,"1":448678,"10":88446,"11":70780,"12":25873,"13":45622,"14":66206,"15":30937,"2":14052,"3":27575,"4":48294,"5":21602,"6":46286,"7":119778,"8":227534,"9":16822}}
+bitiş offset'leri:     {"web-loglari":{"0":74600,"1":480292,"10":94588,"11":75772,"12":27714,"13":48832,"14":70904,"15":33112,"2":15047,"3":29546,"4":51637,"5":23119,"6":49469,"7":128145,"8":243624,"9":17987}}
+-- checkpoint, durdurmadan sonra
+akis_alarm: son offsets/5 · son commits/5 · commit'siz yığın: None · offsets/5 bitiş toplamı 1394635 (watermark_ms 1796673209009)
+akis_yavas_yol: son offsets/5 · son commits/5 · commit'siz yığın: None · offsets/5 bitiş toplamı 1394635 (watermark_ms 1796673209009)
+olaylar: son offsets/5 · son commits/5 · commit'siz yığın: None · offsets/5 bitiş toplamı 1394635 (watermark_ms 1796673209009)
+-- akis_alarm sürümleri, durdurmadan sonra (son 6)
+sürüm 1 MERGE 20:03:11.558000 kaynak=3335 eklenen=3335 güncellenen=0
+sürüm 2 MERGE 20:03:38.437000 kaynak=4920 eklenen=2690 güncellenen=2230
+sürüm 3 MERGE 20:04:09.256000 kaynak=4869 eklenen=1339 güncellenen=3530
+sürüm 4 MERGE 20:04:36.170000 kaynak=5045 eklenen=1547 güncellenen=3498
+sürüm 5 MERGE 20:05:09.348000 kaynak=4990 eklenen=670 güncellenen=4320
+sürüm 6 UPDATE 20:05:12.411000 kaynak=None eklenen=None güncellenen=None
+-- olay klasörü ve _spark_metadata, durdurmadan sonra
+_spark_metadata kayıtları: ['0', '1', '2', '3', '4', '5']
+diskteki Parquet 40 · günlükte kayıtlı 40 · yetim 0
+durdurma anında commit'siz yığın: akis_alarm=None, akis_yavas_yol=None, olaylar=None
+-- checkpoint, koşu sonunda
+akis_alarm: son offsets/15 · son commits/15 · commit'siz yığın: None · offsets/15 bitiş toplamı 1464388 (watermark_ms 1796673589005)
+akis_yavas_yol: son offsets/15 · son commits/15 · commit'siz yığın: None · offsets/15 bitiş toplamı 1464388 (watermark_ms 1796673589005)
+olaylar: son offsets/15 · son commits/15 · commit'siz yığın: None · offsets/15 bitiş toplamı 1464388 (watermark_ms 1796673589005)
+-- yeniden başlatma
+yeniden başlatma komutu (UTC, konteyner saati): 2026-12-07T20:07:19.551Z · o andaki Kafka başı toplamı 1422298 · S1 son commit'li offset toplamı 1394635 (commits/5) · birikme 27663 mesaj
+akis_alarm: yeniden başlayan ilk yığın 6 · startOffset toplamı 1394635 · son commit'li bitiş 1394635 · bölüm bölüm eşit: True · Kafka başı 1422298 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 29668, 22.5, 7: 4405, 8.1, 8: 1804, 10.2, 9: 6017, 8.2, 10: 6014, 10.4, 11: 6013, 9.0, 12: 6013, 10.7, 13: 6015, 10.2
+akis_yavas_yol: yeniden başlayan ilk yığın 6 · startOffset toplamı 1394635 · son commit'li bitiş 1394635 · bölüm bölüm eşit: True · Kafka başı 1422298 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 29668, 25.6, 7: 5007, 12.8, 8: 2608, 7.7, 9: 4611, 11.8, 10: 6014, 13.7, 11: 6013, 10.5, 12: 6013, 11.2, 13: 6015, 9.9
+olaylar: yeniden başlayan ilk yığın 6 · startOffset toplamı 1394635 · son commit'li bitiş 1394635 · bölüm bölüm eşit: True · Kafka başı 1422298 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 29868, 12.9, 7: 2403, 3.4, 8: 3606, 3.8, 9: 6017, 3.4, 10: 6014, 3.4, 11: 6013, 4.5, 12: 6013, 4.2, 13: 6015, 4.4
+toparlanma: S1 yığın 6 (yeni koşunun 1. yığını) bitince yeniden başlatma anındaki Kafka başına ulaşıldı → komuttan 31.2 s, ilk yığın başlangıcından 22.5 s
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi R1-1b --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 96000
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=96194
+okunan_mesaj=96194
+farkli_ham_mesaj=96000
+gonderildi_uretici=96000
+kirli=199
+temiz=95995
+tekil_temiz=95801
+akista_yazilan=95801
+kacan=0
+kacan_yuzde=0.0
+kayip=0
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=95801
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=0
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi R1-1b --kosu 20261207T200725-5dac
+
+══ Delta tabloları
+akis_alarm: 16862 satır · 23 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 3643 satır · 5 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/R1-1b/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 95801
+Parquet dosyası (işlem günlüğündeki): 112 adet · toplam 2715004 bayt · ortalama 24241 bayt · en küçük 11144 · en büyük 87278
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 3643 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 40 · son durumda alarm: 35 · geçici (sonradan alarm=false): 5 · alarm veren farklı yol: 32
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol             |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-07 20:10:00|2026-12-07 20:15:00|/sepet          |443  |74      |0.167 |true |on          |2026-12-07 20:11:05.691943|
+|2026-12-07 20:10:00|2026-12-07 20:15:00|/odeme          |442  |88      |0.1991|true |on          |2026-12-07 20:10:34.775372|
+|2026-12-07 20:10:00|2026-12-07 20:15:00|/static/app.js  |440  |109     |0.2477|true |on          |2026-12-07 20:10:34.775372|
+|2026-12-07 20:10:00|2026-12-07 20:15:00|/static/logo.png|437  |115     |0.2632|true |on          |2026-12-07 20:10:34.775372|
+|2026-12-07 20:10:00|2026-12-07 20:15:00|/giris          |434  |102     |0.235 |true |on          |2026-12-07 20:10:34.775372|
+|2026-12-07 20:10:00|2026-12-07 20:15:00|/kampanya       |434  |98      |0.2258|true |on          |2026-12-07 20:10:34.775372|
+|2026-12-07 20:10:00|2026-12-07 20:15:00|/api/arama      |426  |94      |0.2207|true |on          |2026-12-07 20:10:34.775372|
+|2026-12-07 20:10:00|2026-12-07 20:15:00|/               |422  |99      |0.2346|true |on          |2026-12-07 20:10:34.775372|
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 40 · hâlâ on 40 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+[uretim_sonrasi] ön alarm verilen 36 · hâlâ on 36 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'on': 40, None: 16822}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 19:59:49 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 2183 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları)
+20:10:00 UTC patlaması → ilk ön alarm yığını 13, Delta yazımı bitti 20:10:40.182000 → 40.2 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 34 · son durumda hâlâ alarm: 30 · geri çekilen: 4
+  bu dakikayı içeren pencerelerden kesinleşen yok
+
+══ ilerleme dosyası · koşu 20261207T200725-5dac
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=R1-1b
+
+-- akis_alarm: 10 yığın (9 tanesi girdili)
+girdi satırı toplamı: 69753 | kirli toplamı: 139 | tekil toplamı: 69461 | tekrar olarak düşen: 153
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.20 s, en az 8.13 s, en çok 22.51 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 36.25 s, en çok 41.45 s (8 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95801, watermark ile düşen toplam 0, en çok durum belleği 22797936 bayt
+operatör stateStoreSave: en çok durum satırı 30326, watermark ile düşen toplam 0, en çok durum belleği 11450608 bayt
+son watermark: 2026-12-07T19:59:49.005Z
+foreachBatch süresi: ortalama 8.24 s, en çok 17.85 s
+kesinleştirme UPDATE: 10 yığında, ortalama 1.88 s, en çok 3.10 s, kesinleşen satır toplamı 2178
+
+-- akis_yavas_yol: 10 yığın (9 tanesi girdili)
+girdi satırı toplamı: 69753 | kirli toplamı: 139 | tekil toplamı: 69461 | tekrar olarak düşen: 153
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.54 s, en az 7.67 s, en çok 25.60 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 37.34 s, en çok 43.74 s (8 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95801, watermark ile düşen toplam 0, en çok durum belleği 22851584 bayt
+operatör stateStoreSave: en çok durum satırı 6942, watermark ile düşen toplam 0, en çok durum belleği 26785424 bayt
+son watermark: 2026-12-07T19:59:49.005Z
+foreachBatch süresi: ortalama 10.96 s, en çok 23.38 s
+
+-- olaylar: 10 yığın (9 tanesi girdili)
+girdi satırı toplamı: 69753 | kirli toplamı: 139 | tekil toplamı: 69461 | tekrar olarak düşen: 153
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.84 s, en az 3.38 s, en çok 12.88 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 30.22 s, en çok 34.49 s (8 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95801, watermark ile düşen toplam 0, en çok durum belleği 22623840 bayt
+son watermark: 2026-12-07T19:59:49.005Z
+
+JSON özeti: calisma/restart/R1-1b/kontrol1.json
+
+════════ R2-1 · R2 tekrar 1 · kill -9 (merge_bitti sonrasi)
+ilk başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R2-1 --ilerleme-dosya calisma/restart/R2-1/ilerleme.jsonl 
+yeniden başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R2-1 --ilerleme-dosya calisma/restart/R2-1/ilerleme.jsonl 
+üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 480 · 2026-12-07T20:13:30Z – 2026-12-07T20:21:33Z · gönderilen 96000
+durdurma (UTC): 2026-12-07T20:16:10.282Z · yeniden başlatma: 2026-12-07T20:18:12.337Z · kesinti 122 s
+2026-12-07T20:16:10.282Z
+başlangıç offset'leri: {"web-loglari":{"0":74600,"1":480292,"10":94588,"11":75772,"12":27714,"13":48832,"14":70904,"15":33112,"2":15047,"3":29546,"4":51637,"5":23119,"6":49469,"7":128145,"8":243624,"9":17987}}
+bitiş offset'leri:     {"web-loglari":{"0":79515,"1":511826,"10":100761,"11":80772,"12":29529,"13":52065,"14":75524,"15":35259,"2":16019,"3":31527,"4":55022,"5":24698,"6":52723,"7":136530,"8":259691,"9":19114}}
+-- checkpoint, durdurmadan sonra
+akis_alarm: son offsets/5 · son commits/4 · commit'siz yığın: 5 · offsets/4 bitiş toplamı 1488024 (watermark_ms 1796673839196) · offsets/5 bitiş toplamı 1494034 (watermark_ms 1796673869368)
+akis_yavas_yol: son offsets/5 · son commits/5 · commit'siz yığın: None · offsets/5 bitiş toplamı 1494034 (watermark_ms 1796673869368)
+olaylar: son offsets/5 · son commits/5 · commit'siz yığın: None · offsets/5 bitiş toplamı 1494034 (watermark_ms 1796673869368)
+-- akis_alarm sürümleri, durdurmadan sonra (son 6)
+sürüm 0 CREATE TABLE 20:13:13.119000 kaynak=None eklenen=None güncellenen=None
+sürüm 1 MERGE 20:14:16.594000 kaynak=4889 eklenen=4889 güncellenen=0
+sürüm 2 MERGE 20:14:41.006000 kaynak=4845 eklenen=2019 güncellenen=2826
+sürüm 3 MERGE 20:15:07.951000 kaynak=4915 eklenen=1133 güncellenen=3782
+sürüm 4 MERGE 20:15:37.227000 kaynak=5242 eklenen=1510 güncellenen=3732
+sürüm 5 MERGE 20:16:10.162000 kaynak=4965 eklenen=585 güncellenen=4380
+-- olay klasörü ve _spark_metadata, durdurmadan sonra
+_spark_metadata kayıtları: ['0', '1', '2', '3', '4', '5']
+diskteki Parquet 40 · günlükte kayıtlı 40 · yetim 0
+R2 geçerlilik: commit'siz S1 yığını 5 · merge_bitti yığını 5 satır 4965 · son MERGE kaynak satır 4965 → GEÇERLİ
+-- checkpoint, koşu sonunda
+akis_alarm: son offsets/14 · son commits/14 · commit'siz yığın: None · offsets/14 bitiş toplamı 1560575 (watermark_ms 1796674233328)
+akis_yavas_yol: son offsets/15 · son commits/15 · commit'siz yığın: None · offsets/15 bitiş toplamı 1560575 (watermark_ms 1796674233328)
+olaylar: son offsets/15 · son commits/15 · commit'siz yığın: None · offsets/15 bitiş toplamı 1560575 (watermark_ms 1796674233328)
+-- yeniden başlatma
+yeniden başlatma komutu (UTC, konteyner saati): 2026-12-07T20:18:12.337Z · o andaki Kafka başı toplamı 1520293 · S1 son commit'li offset toplamı 1488024 (commits/4) · birikme 32269 mesaj
+akis_alarm: yeniden başlayan ilk yığın 5 · startOffset toplamı 1488024 · son commit'li bitiş 1488024 · bölüm bölüm eşit: True · Kafka başı 1520293 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 5: 6010, 25.4, 6: 33474, 9.0, 7: 2405, 8.6, 8: 6011, 10.0, 9: 6014, 11.3, 10: 5815, 8.8, 11: 6010, 10.4, 12: 6011, 12.0
+akis_yavas_yol: yeniden başlayan ilk yığın 6 · startOffset toplamı 1494034 · son commit'li bitiş 1494034 · bölüm bölüm eşit: True · Kafka başı 1520293 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 28463, 25.5, 7: 5011, 9.9, 8: 2405, 11.1, 9: 6011, 11.4, 10: 6014, 12.4, 11: 5815, 10.2, 12: 6010, 8.1, 13: 6011, 9.8
+olaylar: yeniden başlayan ilk yığın 6 · startOffset toplamı 1494034 · son commit'li bitiş 1494034 · bölüm bölüm eşit: True · Kafka başı 1520293 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 28463, 11.8, 7: 2402, 3.0, 8: 5014, 3.1, 9: 6011, 2.8, 10: 6014, 4.4, 11: 5815, 3.5, 12: 6010, 4.7, 13: 6011, 4.4
+toparlanma: S1 yığın 6 (yeni koşunun 2. yığını) bitince yeniden başlatma anındaki Kafka başına ulaşıldı → komuttan 44.4 s, ilk yığın başlangıcından 34.4 s
+akis_alarm yığını 5: ilk deneme satır 4965 · yeniden deneme satır 4965
+MERGE ilk deneme: sürüm 5 · kaynak satır 4965 · eklenen 585 · güncellenen 4380
+MERGE yeniden deneme: sürüm 6 · kaynak satır 4965 · eklenen 0 · güncellenen 4965
+akis_alarm: offsets/5 yeniden başlatmadan sonra aynı: True · commits/5 şimdi var: True
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi R2-1 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 96000
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=96187
+okunan_mesaj=96187
+farkli_ham_mesaj=96000
+gonderildi_uretici=96000
+kirli=187
+temiz=96000
+tekil_temiz=95813
+akista_yazilan=95813
+kacan=0
+kacan_yuzde=0.0
+kayip=0
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=95813
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=0
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi R2-1 --kosu 20261207T201818-1327
+
+══ Delta tabloları
+akis_alarm: 17045 satır · 23 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 3603 satır · 5 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/R2-1/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 95813
+Parquet dosyası (işlem günlüğündeki): 112 adet · toplam 2729668 bayt · ortalama 24372 bayt · en küçük 6029 · en büyük 82651
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 3603 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 69 · son durumda alarm: 52 · geçici (sonradan alarm=false): 17 · alarm veren farklı yol: 47
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-07 20:20:00|2026-12-07 20:25:00|/        |842  |150     |0.1781|true |on          |2026-12-07 20:20:34.06342 |
+|2026-12-07 20:20:00|2026-12-07 20:25:00|/odeme   |820  |142     |0.1732|true |on          |2026-12-07 20:20:34.06342 |
+|2026-12-07 20:20:00|2026-12-07 20:25:00|/urunler |818  |141     |0.1724|true |on          |2026-12-07 20:20:34.06342 |
+|2026-12-07 20:20:00|2026-12-07 20:25:00|/yardim  |799  |140     |0.1752|true |on          |2026-12-07 20:20:34.06342 |
+|2026-12-07 20:20:00|2026-12-07 20:25:00|/hesabim |795  |137     |0.1723|true |on          |2026-12-07 20:20:34.06342 |
+|2026-12-07 20:16:00|2026-12-07 20:21:00|/urun/92 |50   |12      |0.24  |true |on          |2026-12-07 20:21:06.410964|
+|2026-12-07 20:16:00|2026-12-07 20:21:00|/urun/273|49   |10      |0.2041|true |on          |2026-12-07 20:20:34.06342 |
+|2026-12-07 20:16:00|2026-12-07 20:21:00|/urun/255|46   |8       |0.1739|true |on          |2026-12-07 20:20:34.06342 |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 69 · hâlâ on 69 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+[uretim_sonrasi] ön alarm verilen 67 · hâlâ on 67 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'on': 69, None: 16976}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 20:10:33 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 2415 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları)
+20:20:00 UTC patlaması → ilk ön alarm yığını 9, Delta yazımı bitti 20:20:11.215000 → 11.2 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 66 · son durumda hâlâ alarm: 51 · geri çekilen: 15
+  bu dakikayı içeren pencerelerden kesinleşen yok
+
+══ ilerleme dosyası · koşu 20261207T201818-1327
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=R2-1
+
+-- akis_alarm: 10 yığın (9 tanesi girdili)
+girdi satırı toplamı: 72551 | kirli toplamı: 135 | tekil toplamı: 72265 | tekrar olarak düşen: 151
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.83 s, en az 8.57 s, en çok 25.40 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 37.34 s, en çok 41.99 s (8 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95813, watermark ile düşen toplam 0, en çok durum belleği 25581904 bayt
+operatör stateStoreSave: en çok durum satırı 30516, watermark ile düşen toplam 0, en çok durum belleği 11502692 bayt
+son watermark: 2026-12-07T20:10:33.328Z
+foreachBatch süresi: ortalama 8.46 s, en çok 20.22 s
+kesinleştirme UPDATE: 10 yığında, ortalama 2.09 s, en çok 3.66 s, kesinleşen satır toplamı 2415
+
+-- akis_yavas_yol: 10 yığın (9 tanesi girdili)
+girdi satırı toplamı: 66541 | kirli toplamı: 124 | tekil toplamı: 66276 | tekrar olarak düşen: 141
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.09 s, en az 8.08 s, en çok 25.50 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 37.60 s, en çok 42.43 s (8 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95813, watermark ile düşen toplam 0, en çok durum belleği 23332400 bayt
+operatör stateStoreSave: en çok durum satırı 7048, watermark ile düşen toplam 0, en çok durum belleği 29367624 bayt
+son watermark: 2026-12-07T20:10:33.328Z
+foreachBatch süresi: ortalama 10.68 s, en çok 22.88 s
+
+-- olaylar: 10 yığın (9 tanesi girdili)
+girdi satırı toplamı: 66541 | kirli toplamı: 124 | tekil toplamı: 66276 | tekrar olarak düşen: 141
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.65 s, en az 2.80 s, en çok 11.76 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 30.90 s, en çok 34.69 s (8 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95813, watermark ile düşen toplam 0, en çok durum belleği 23078768 bayt
+son watermark: 2026-12-07T20:10:33.328Z
+
+JSON özeti: calisma/restart/R2-1/kontrol1.json
+
+-- sürüm: spark-submit is/akis_kontrol.py --deney-etiketi R2-1 --surum-karsilastir 5 6 --yigin 5
+══ akis_alarm sürüm karşılaştırması (karşılaştırma dışı sütunlar: guncelleme_zamani, alarm_durumu, kesinlesme_zamani, kesinlesme_batch_id)
+v1=5
+v2=6
+yigin=5
+yigin_satir_v1=4965
+yigin_satir_v2=4965
+yalniz_v1=0
+yalniz_v2=0
+tablo_satir_v1=10136
+tablo_satir_v2=10136
+
+════════ R1-2 · R1 tekrar 2 · SIGTERM (tetikler arasinda)
+ilk başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R1-2 --ilerleme-dosya calisma/restart/R1-2/ilerleme.jsonl 
+yeniden başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R1-2 --ilerleme-dosya calisma/restart/R1-2/ilerleme.jsonl 
+üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 480 · 2026-12-07T20:24:50Z – 2026-12-07T20:32:52Z · gönderilen 96000
+durdurma (UTC): 2026-12-07T20:27:21.140Z · yeniden başlatma: 2026-12-07T20:29:23.236Z · kesinti 122 s
+tetikler arası: tetik sınırından 20.8 s sonra
+başlangıç offset'leri: {"web-loglari":{"0":79515,"1":511826,"10":100761,"11":80772,"12":29529,"13":52065,"14":75524,"15":35259,"2":16019,"3":31527,"4":55022,"5":24698,"6":52723,"7":136530,"8":259691,"9":19114}}
+bitiş offset'leri:     {"web-loglari":{"0":84401,"1":543204,"10":106906,"11":85733,"12":31320,"13":55367,"14":80202,"15":37456,"2":17041,"3":33449,"4":58360,"5":26225,"6":55998,"7":144988,"8":275855,"9":20277}}
+-- checkpoint, durdurmadan sonra
+akis_alarm: son offsets/5 · son commits/5 · commit'siz yığın: None · offsets/5 bitiş toplamı 1586216 (watermark_ms 1796674529967)
+akis_yavas_yol: son offsets/5 · son commits/5 · commit'siz yığın: None · offsets/5 bitiş toplamı 1586216 (watermark_ms 1796674529967)
+olaylar: son offsets/5 · son commits/5 · commit'siz yığın: None · offsets/5 bitiş toplamı 1586216 (watermark_ms 1796674529967)
+-- akis_alarm sürümleri, durdurmadan sonra (son 6)
+sürüm 1 MERGE 20:25:11.402000 kaynak=2889 eklenen=2889 güncellenen=0
+sürüm 2 MERGE 20:25:38.927000 kaynak=4923 eklenen=2959 güncellenen=1964
+sürüm 3 MERGE 20:26:08.943000 kaynak=4962 eklenen=1378 güncellenen=3584
+sürüm 4 MERGE 20:26:37.616000 kaynak=5067 eklenen=1616 güncellenen=3451
+sürüm 5 MERGE 20:27:08.096000 kaynak=5076 eklenen=780 güncellenen=4296
+sürüm 6 UPDATE 20:27:09.921000 kaynak=None eklenen=None güncellenen=None
+-- olay klasörü ve _spark_metadata, durdurmadan sonra
+_spark_metadata kayıtları: ['0', '1', '2', '3', '4', '5']
+diskteki Parquet 40 · günlükte kayıtlı 40 · yetim 0
+durdurma anında commit'siz yığın: akis_alarm=None, akis_yavas_yol=None, olaylar=None
+-- checkpoint, koşu sonunda
+akis_alarm: son offsets/14 · son commits/14 · commit'siz yığın: None · offsets/14 bitiş toplamı 1656782 (watermark_ms 1796674912902)
+akis_yavas_yol: son offsets/14 · son commits/14 · commit'siz yığın: None · offsets/14 bitiş toplamı 1656782 (watermark_ms 1796674912902)
+olaylar: son offsets/14 · son commits/14 · commit'siz yığın: None · offsets/14 bitiş toplamı 1656782 (watermark_ms 1796674912902)
+-- yeniden başlatma
+yeniden başlatma komutu (UTC, konteyner saati): 2026-12-07T20:29:23.236Z · o andaki Kafka başı toplamı 1614679 · S1 son commit'li offset toplamı 1586216 (commits/5) · birikme 28463 mesaj
+akis_alarm: yeniden başlayan ilk yığın 6 · startOffset toplamı 1586216 · son commit'li bitiş 1586216 · bölüm bölüm eşit: True · Kafka başı 1614679 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 30469, 22.8, 7: 5409, 9.3, 8: 6014, 10.5, 9: 6019, 10.5, 10: 6013, 11.4, 11: 6015, 8.2, 12: 6019, 9.5, 13: 4608, 13.5
+akis_yavas_yol: yeniden başlayan ilk yığın 6 · startOffset toplamı 1586216 · son commit'li bitiş 1586216 · bölüm bölüm eşit: True · Kafka başı 1614679 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 30469, 24.5, 7: 5409, 10.5, 8: 6014, 10.8, 9: 6019, 11.1, 10: 6013, 14.7, 11: 6015, 11.2, 12: 6019, 10.9, 13: 4608, 9.5
+olaylar: yeniden başlayan ilk yığın 6 · startOffset toplamı 1586216 · son commit'li bitiş 1586216 · bölüm bölüm eşit: True · Kafka başı 1614679 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 30469, 13.2, 7: 5409, 3.6, 8: 6014, 4.6, 9: 6019, 5.0, 10: 6013, 3.4, 11: 6015, 4.6, 12: 6019, 3.3, 13: 4608, 3.7
+toparlanma: S1 yığın 6 (yeni koşunun 1. yığını) bitince yeniden başlatma anındaki Kafka başına ulaşıldı → komuttan 31.2 s, ilk yığın başlangıcından 22.8 s
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi R1-2 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 96000
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=96207
+okunan_mesaj=96207
+farkli_ham_mesaj=96000
+gonderildi_uretici=96000
+kirli=206
+temiz=96001
+tekil_temiz=95794
+akista_yazilan=95794
+kacan=0
+kacan_yuzde=0.0
+kayip=0
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=95794
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=0
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi R1-2 --kosu 20261207T202928-db6b
+
+══ Delta tabloları
+akis_alarm: 16906 satır · 23 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 3376 satır · 5 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/R1-2/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 95794
+Parquet dosyası (işlem günlüğündeki): 104 adet · toplam 2675817 bayt · ortalama 25729 bayt · en küçük 8687 · en büyük 88115
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 3376 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 115 · son durumda alarm: 74 · geçici (sonradan alarm=false): 41 · alarm veren farklı yol: 56
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-07 20:27:00|2026-12-07 20:32:00|/urun/247|55   |12      |0.2182|true |on          |2026-12-07 20:30:33.215742|
+|2026-12-07 20:28:00|2026-12-07 20:33:00|/urun/247|50   |11      |0.22  |true |on          |2026-12-07 20:31:36.645694|
+|2026-12-07 20:27:00|2026-12-07 20:32:00|/urun/469|49   |9       |0.1837|true |on          |2026-12-07 20:31:04.899222|
+|2026-12-07 20:26:00|2026-12-07 20:31:00|/urun/333|47   |8       |0.1702|true |on          |2026-12-07 20:30:33.215742|
+|2026-12-07 20:29:00|2026-12-07 20:34:00|/urun/247|47   |11      |0.234 |true |on          |2026-12-07 20:31:36.645694|
+|2026-12-07 20:28:00|2026-12-07 20:33:00|/urun/363|47   |8       |0.1702|true |on          |2026-12-07 20:31:04.899222|
+|2026-12-07 20:27:00|2026-12-07 20:32:00|/urun/209|47   |8       |0.1702|true |on          |2026-12-07 20:30:33.215742|
+|2026-12-07 20:25:00|2026-12-07 20:30:00|/urun/333|47   |8       |0.1702|true |on          |2026-12-07 20:29:44.989899|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 115 · hâlâ on 115 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+[uretim_sonrasi] ön alarm verilen 112 · hâlâ on 112 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'on': 115, None: 16791}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 20:21:52 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 2222 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları)
+20:30:00 UTC patlaması → ilk ön alarm yığını 8, Delta yazımı bitti 20:30:40.442000 → 40.4 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 111 · son durumda hâlâ alarm: 70 · geri çekilen: 41
+  bu dakikayı içeren pencerelerden kesinleşen yok
+
+══ ilerleme dosyası · koşu 20261207T202928-db6b
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=R1-2
+
+-- akis_alarm: 9 yığın (8 tanesi girdili)
+girdi satırı toplamı: 70566 | kirli toplamı: 148 | tekil toplamı: 70252 | tekrar olarak düşen: 166
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.96 s, en az 8.20 s, en çok 22.76 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.17 s, en çok 43.50 s (7 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95794, watermark ile düşen toplam 0, en çok durum belleği 23365416 bayt
+operatör stateStoreSave: en çok durum satırı 30326, watermark ile düşen toplam 0, en çok durum belleği 9353800 bayt
+son watermark: 2026-12-07T20:21:52.902Z
+foreachBatch süresi: ortalama 8.78 s, en çok 17.92 s
+kesinleştirme UPDATE: 9 yığında, ortalama 2.03 s, en çok 2.47 s, kesinleşen satır toplamı 2221
+
+-- akis_yavas_yol: 9 yığın (8 tanesi girdili)
+girdi satırı toplamı: 70566 | kirli toplamı: 148 | tekil toplamı: 70252 | tekrar olarak düşen: 166
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.89 s, en az 9.52 s, en çok 24.45 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.96 s, en çok 44.68 s (7 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95794, watermark ile düşen toplam 0, en çok durum belleği 23364152 bayt
+operatör stateStoreSave: en çok durum satırı 6558, watermark ile düşen toplam 0, en çok durum belleği 23861136 bayt
+son watermark: 2026-12-07T20:21:52.902Z
+foreachBatch süresi: ortalama 11.53 s, en çok 22.24 s
+
+-- olaylar: 9 yığın (8 tanesi girdili)
+girdi satırı toplamı: 70566 | kirli toplamı: 148 | tekil toplamı: 70252 | tekrar olarak düşen: 166
+mikro-yığın süresi (triggerExecution, girdili): ortalama 5.18 s, en az 3.29 s, en çok 13.22 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 33.70 s, en çok 35.01 s (7 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95794, watermark ile düşen toplam 0, en çok durum belleği 23364744 bayt
+son watermark: 2026-12-07T20:21:52.902Z
+
+JSON özeti: calisma/restart/R1-2/kontrol1.json
+
+════════ R2-2 · R2 tekrar 2 · kill -9 (merge_bitti sonrasi)
+ilk başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R2-2 --ilerleme-dosya calisma/restart/R2-2/ilerleme.jsonl 
+yeniden başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R2-2 --ilerleme-dosya calisma/restart/R2-2/ilerleme.jsonl 
+üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 480 · 2026-12-07T20:35:37Z – 2026-12-07T20:43:40Z · gönderilen 96000
+durdurma (UTC): 2026-12-07T20:38:10.079Z · yeniden başlatma: 2026-12-07T20:40:12.419Z · kesinti 122 s
+2026-12-07T20:38:10.079Z
+başlangıç offset'leri: {"web-loglari":{"0":84401,"1":543204,"10":106906,"11":85733,"12":31320,"13":55367,"14":80202,"15":37456,"2":17041,"3":33449,"4":58360,"5":26225,"6":55998,"7":144988,"8":275855,"9":20277}}
+bitiş offset'leri:     {"web-loglari":{"0":89293,"1":574664,"10":113052,"11":90673,"12":33175,"13":58607,"14":84877,"15":39663,"2":18035,"3":35420,"4":61739,"5":27767,"6":59228,"7":153396,"8":291977,"9":21409}}
+-- checkpoint, durdurmadan sonra
+akis_alarm: son offsets/5 · son commits/4 · commit'siz yığın: 5 · offsets/4 bitiş toplamı 1679017 (watermark_ms 1796675159940) · offsets/5 bitiş toplamı 1685028 (watermark_ms 1796675189086)
+akis_yavas_yol: son offsets/5 · son commits/4 · commit'siz yığın: 5 · offsets/4 bitiş toplamı 1679017 (watermark_ms 1796675159940) · offsets/5 bitiş toplamı 1685028 (watermark_ms 1796675189086)
+olaylar: son offsets/5 · son commits/5 · commit'siz yığın: None · offsets/5 bitiş toplamı 1685028 (watermark_ms 1796675189086)
+-- akis_alarm sürümleri, durdurmadan sonra (son 6)
+sürüm 0 CREATE TABLE 20:35:19.869000 kaynak=None eklenen=None güncellenen=None
+sürüm 1 MERGE 20:36:11.524000 kaynak=4345 eklenen=4345 güncellenen=0
+sürüm 2 MERGE 20:36:37.201000 kaynak=4998 eklenen=2299 güncellenen=2699
+sürüm 3 MERGE 20:37:07.691000 kaynak=4921 eklenen=1216 güncellenen=3705
+sürüm 4 MERGE 20:37:34.717000 kaynak=5020 eklenen=1432 güncellenen=3588
+sürüm 5 MERGE 20:38:09.927000 kaynak=4959 eklenen=625 güncellenen=4334
+-- olay klasörü ve _spark_metadata, durdurmadan sonra
+_spark_metadata kayıtları: ['0', '1', '2', '3', '4', '5']
+diskteki Parquet 40 · günlükte kayıtlı 40 · yetim 0
+R2 geçerlilik: commit'siz S1 yığını 5 · merge_bitti yığını 5 satır 4959 · son MERGE kaynak satır 4959 → GEÇERLİ
+-- checkpoint, koşu sonunda
+akis_alarm: son offsets/14 · son commits/14 · commit'siz yığın: None · offsets/14 bitiş toplamı 1752975 (watermark_ms 1796675559979)
+akis_yavas_yol: son offsets/14 · son commits/14 · commit'siz yığın: None · offsets/14 bitiş toplamı 1752975 (watermark_ms 1796675559979)
+olaylar: son offsets/15 · son commits/15 · commit'siz yığın: None · offsets/15 bitiş toplamı 1752975 (watermark_ms 1796675559979)
+-- yeniden başlatma
+yeniden başlatma komutu (UTC, konteyner saati): 2026-12-07T20:40:12.419Z · o andaki Kafka başı toplamı 1711283 · S1 son commit'li offset toplamı 1679017 (commits/4) · birikme 32266 mesaj
+akis_alarm: yeniden başlayan ilk yığın 5 · startOffset toplamı 1679017 · son commit'li bitiş 1679017 · bölüm bölüm eşit: True · Kafka başı 1711283 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 5: 6011, 23.2, 6: 32667, 9.0, 7: 3209, 10.9, 8: 6016, 10.3, 9: 6016, 10.6, 10: 6008, 12.8, 11: 6014, 10.5, 12: 6012, 11.6
+akis_yavas_yol: yeniden başlayan ilk yığın 5 · startOffset toplamı 1679017 · son commit'li bitiş 1679017 · bölüm bölüm eşit: True · Kafka başı 1711283 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 5: 6011, 23.2, 6: 32667, 9.9, 7: 3209, 10.5, 8: 6016, 11.5, 9: 6016, 14.3, 10: 6008, 13.0, 11: 6014, 10.1, 12: 6012, 10.7
+olaylar: yeniden başlayan ilk yığın 6 · startOffset toplamı 1685028 · son commit'li bitiş 1685028 · bölüm bölüm eşit: True · Kafka başı 1711283 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 28260, 14.5, 7: 2803, 3.7, 8: 4813, 2.8, 9: 6016, 4.3, 10: 6016, 4.9, 11: 6008, 4.6, 12: 6014, 4.1, 13: 6012, 4.4
+toparlanma: S1 yığın 6 (yeni koşunun 2. yığını) bitince yeniden başlatma anındaki Kafka başına ulaşıldı → komuttan 40.2 s, ilk yığın başlangıcından 32.2 s
+akis_alarm yığını 5: ilk deneme satır 4959 · yeniden deneme satır 4959
+MERGE ilk deneme: sürüm 5 · kaynak satır 4959 · eklenen 625 · güncellenen 4334
+MERGE yeniden deneme: sürüm 6 · kaynak satır 4959 · eklenen 0 · güncellenen 4959
+akis_alarm: offsets/5 yeniden başlatmadan sonra aynı: True · commits/5 şimdi var: True
+akis_yavas_yol: offsets/5 yeniden başlatmadan sonra aynı: True · commits/5 şimdi var: True
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi R2-2 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 96000
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=96193
+okunan_mesaj=96193
+farkli_ham_mesaj=96000
+gonderildi_uretici=96000
+kirli=199
+temiz=95994
+tekil_temiz=95801
+akista_yazilan=95801
+kacan=0
+kacan_yuzde=0.0
+kayip=0
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=95801
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=0
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi R2-2 --kosu 20261207T204017-77f8
+
+══ Delta tabloları
+akis_alarm: 16983 satır · 23 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 3248 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/R2-2/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 95801
+Parquet dosyası (işlem günlüğündeki): 112 adet · toplam 2717787 bayt · ortalama 24266 bayt · en küçük 9651 · en büyük 81852
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 3248 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 149 · son durumda alarm: 73 · geçici (sonradan alarm=false): 76 · alarm veren farklı yol: 65
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-07 20:37:00|2026-12-07 20:42:00|/urun/284|53   |9       |0.1698|true |on          |2026-12-07 20:41:04.881728|
+|2026-12-07 20:38:00|2026-12-07 20:43:00|/urun/444|50   |10      |0.2   |true |on          |2026-12-07 20:40:47.844328|
+|2026-12-07 20:36:00|2026-12-07 20:41:00|/urun/333|49   |10      |0.2041|true |on          |2026-12-07 20:40:47.844328|
+|2026-12-07 20:36:00|2026-12-07 20:41:00|/urun/214|47   |8       |0.1702|true |on          |2026-12-07 20:41:04.881728|
+|2026-12-07 20:40:00|2026-12-07 20:45:00|/urun/194|47   |9       |0.1915|true |on          |2026-12-07 20:42:36.869789|
+|2026-12-07 20:39:00|2026-12-07 20:44:00|/urun/286|47   |8       |0.1702|true |on          |2026-12-07 20:42:04.95529 |
+|2026-12-07 20:36:00|2026-12-07 20:41:00|/urun/160|46   |8       |0.1739|true |on          |2026-12-07 20:41:04.881728|
+|2026-12-07 20:39:00|2026-12-07 20:44:00|/urun/284|46   |8       |0.1739|true |on          |2026-12-07 20:42:04.95529 |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 149 · hâlâ on 147 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 2 (önceki yığında ön alarmlı 2, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %100.0
+[uretim_sonrasi] ön alarm verilen 142 · hâlâ on 142 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'on': 147, None: 16834, 'geri_cekildi': 2}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 20:32:39 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 2322 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları)
+aralıkta patlama dakikası yok; doğrudan ölçüm yapılamadı
+
+══ ilerleme dosyası · koşu 20261207T204017-77f8
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=R2-2
+
+-- akis_alarm: 10 yığın (9 tanesi girdili)
+girdi satırı toplamı: 73958 | kirli toplamı: 152 | tekil toplamı: 73648 | tekrar olarak düşen: 158
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.01 s, en az 8.99 s, en çok 23.17 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 38.05 s, en çok 42.82 s (8 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95801, watermark ile düşen toplam 0, en çok durum belleği 24403976 bayt
+operatör stateStoreSave: en çok durum satırı 30452, watermark ile düşen toplam 0, en çok durum belleği 11957584 bayt
+son watermark: 2026-12-07T20:32:39.979Z
+foreachBatch süresi: ortalama 8.78 s, en çok 18.23 s
+kesinleştirme UPDATE: 10 yığında, ortalama 2.07 s, en çok 3.97 s, kesinleşen satır toplamı 2322
+
+-- akis_yavas_yol: 10 yığın (9 tanesi girdili)
+girdi satırı toplamı: 73958 | kirli toplamı: 152 | tekil toplamı: 73648 | tekrar olarak düşen: 158
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.91 s, en az 9.92 s, en çok 23.23 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 39.02 s, en çok 44.33 s (8 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95801, watermark ile düşen toplam 0, en çok durum belleği 25212224 bayt
+operatör stateStoreSave: en çok durum satırı 6198, watermark ile düşen toplam 0, en çok durum belleği 28685420 bayt
+son watermark: 2026-12-07T20:32:39.979Z
+foreachBatch süresi: ortalama 11.93 s, en çok 21.52 s
+
+-- olaylar: 10 yığın (9 tanesi girdili)
+girdi satırı toplamı: 67947 | kirli toplamı: 142 | tekil toplamı: 67658 | tekrar olarak düşen: 147
+mikro-yığın süresi (triggerExecution, girdili): ortalama 5.40 s, en az 2.75 s, en çok 14.53 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 31.62 s, en çok 35.37 s (8 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95801, watermark ile düşen toplam 0, en çok durum belleği 22851928 bayt
+son watermark: 2026-12-07T20:32:39.979Z
+
+JSON özeti: calisma/restart/R2-2/kontrol1.json
+
+-- sürüm: spark-submit is/akis_kontrol.py --deney-etiketi R2-2 --surum-karsilastir 5 6 --yigin 5
+══ akis_alarm sürüm karşılaştırması (karşılaştırma dışı sütunlar: guncelleme_zamani, alarm_durumu, kesinlesme_zamani, kesinlesme_batch_id)
+v1=5
+v2=6
+yigin=5
+yigin_satir_v1=4959
+yigin_satir_v2=4959
+yalniz_v1=0
+yalniz_v2=0
+tablo_satir_v1=9917
+tablo_satir_v2=9917
+
+════════ R1-3 · R1 tekrar 3 · SIGTERM (tetikler arasinda)
+ilk başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R1-3 --ilerleme-dosya calisma/restart/R1-3/ilerleme.jsonl 
+yeniden başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R1-3 --ilerleme-dosya calisma/restart/R1-3/ilerleme.jsonl 
+üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 480 · 2026-12-07T20:46:54Z – 2026-12-07T20:54:56Z · gönderilen 96000
+durdurma (UTC): 2026-12-07T20:49:40.882Z · yeniden başlatma: 2026-12-07T20:51:43.605Z · kesinti 123 s
+tetikler arası: tetik sınırından 10.5 s sonra
+başlangıç offset'leri: {"web-loglari":{"0":89293,"1":574664,"10":113052,"11":90673,"12":33175,"13":58607,"14":84877,"15":39663,"2":18035,"3":35420,"4":61739,"5":27767,"6":59228,"7":153396,"8":291977,"9":21409}}
+bitiş offset'leri:     {"web-loglari":{"0":94191,"1":605958,"10":119311,"11":95645,"12":34991,"13":61861,"14":89548,"15":41798,"2":19057,"3":37391,"4":65135,"5":29326,"6":62454,"7":161848,"8":308052,"9":22595}}
+-- checkpoint, durdurmadan sonra
+akis_alarm: son offsets/6 · son commits/6 · commit'siz yığın: None · offsets/6 bitiş toplamı 1783833 (watermark_ms 1796675879961)
+akis_yavas_yol: son offsets/6 · son commits/6 · commit'siz yığın: None · offsets/6 bitiş toplamı 1783833 (watermark_ms 1796675879961)
+olaylar: son offsets/6 · son commits/6 · commit'siz yığın: None · offsets/6 bitiş toplamı 1783833 (watermark_ms 1796675879961)
+-- akis_alarm sürümleri, durdurmadan sonra (son 6)
+sürüm 1 MERGE 20:47:11.746000 kaynak=1830 eklenen=1830 güncellenen=0
+sürüm 2 MERGE 20:47:36.767000 kaynak=5046 eklenen=3721 güncellenen=1325
+sürüm 3 MERGE 20:48:06.251000 kaynak=4862 eklenen=1399 güncellenen=3463
+sürüm 4 MERGE 20:48:35.073000 kaynak=5019 eklenen=1649 güncellenen=3370
+sürüm 5 MERGE 20:49:07.187000 kaynak=4972 eklenen=755 güncellenen=4217
+sürüm 6 MERGE 20:49:36.646000 kaynak=4939 eklenen=1159 güncellenen=3780
+-- olay klasörü ve _spark_metadata, durdurmadan sonra
+_spark_metadata kayıtları: ['0', '1', '2', '3', '4', '5', '6']
+diskteki Parquet 48 · günlükte kayıtlı 48 · yetim 0
+durdurma anında commit'siz yığın: akis_alarm=None, akis_yavas_yol=None, olaylar=None
+-- checkpoint, koşu sonunda
+akis_alarm: son offsets/15 · son commits/15 · commit'siz yığın: None · offsets/15 bitiş toplamı 1849161 (watermark_ms 1796676236800)
+akis_yavas_yol: son offsets/15 · son commits/15 · commit'siz yığın: None · offsets/15 bitiş toplamı 1849161 (watermark_ms 1796676236800)
+olaylar: son offsets/15 · son commits/15 · commit'siz yığın: None · offsets/15 bitiş toplamı 1849161 (watermark_ms 1796676236800)
+-- yeniden başlatma
+yeniden başlatma komutu (UTC, konteyner saati): 2026-12-07T20:51:43.605Z · o andaki Kafka başı toplamı 1810477 · S1 son commit'li offset toplamı 1783833 (commits/6) · birikme 26644 mesaj
+akis_alarm: yeniden başlayan ilk yığın 7 · startOffset toplamı 1783833 · son commit'li bitiş 1783833 · bölüm bölüm eşit: True · Kafka başı 1810477 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 7: 28444, 23.7, 8: 4615, 11.4, 9: 2805, 10.3, 10: 6014, 11.1, 11: 6013, 10.8, 12: 6014, 9.1, 13: 6012, 10.5, 14: 5411, 6.9
+akis_yavas_yol: yeniden başlayan ilk yığın 7 · startOffset toplamı 1783833 · son commit'li bitiş 1783833 · bölüm bölüm eşit: True · Kafka başı 1810477 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 7: 28444, 24.8, 8: 4816, 10.2, 9: 2604, 12.8, 10: 6014, 12.3, 11: 6013, 11.1, 12: 6014, 9.6, 13: 6012, 9.3, 14: 5411, 12.3
+olaylar: yeniden başlayan ilk yığın 7 · startOffset toplamı 1783833 · son commit'li bitiş 1783833 · bölüm bölüm eşit: True · Kafka başı 1810477 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 7: 28444, 13.2, 8: 2606, 3.0, 9: 4814, 3.5, 10: 6014, 2.1, 11: 6013, 2.2, 12: 6014, 4.5, 13: 6012, 6.8, 14: 5411, 2.6
+toparlanma: S1 yığın 7 (yeni koşunun 1. yığını) bitince yeniden başlatma anındaki Kafka başına ulaşıldı → komuttan 31.7 s, ilk yığın başlangıcından 23.7 s
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi R1-3 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 96000
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=96186
+okunan_mesaj=96186
+farkli_ham_mesaj=96000
+gonderildi_uretici=96000
+kirli=186
+temiz=96000
+tekil_temiz=95814
+akista_yazilan=95814
+kacan=0
+kacan_yuzde=0.0
+kayip=0
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=95814
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=0
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi R1-3 --kosu 20261207T205148-caf0
+
+══ Delta tabloları
+akis_alarm: 16728 satır · 22 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 3029 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/R1-3/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 95814
+Parquet dosyası (işlem günlüğündeki): 112 adet · toplam 2719875 bayt · ortalama 24285 bayt · en küçük 6565 · en büyük 83713
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 3029 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 154 · son durumda alarm: 81 · geçici (sonradan alarm=false): 73 · alarm veren farklı yol: 62
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-07 20:36:00|2026-12-07 20:41:00|/hesabim |99   |20      |0.202 |true |kesin       |2026-12-07 20:52:04.094078|
+|2026-12-07 20:48:00|2026-12-07 20:53:00|/urun/281|53   |10      |0.1887|true |on          |2026-12-07 20:52:04.094078|
+|2026-12-07 20:48:00|2026-12-07 20:53:00|/urun/184|51   |9       |0.1765|true |on          |2026-12-07 20:52:04.094078|
+|2026-12-07 20:47:00|2026-12-07 20:52:00|/urun/281|51   |11      |0.2157|true |on          |2026-12-07 20:52:04.094078|
+|2026-12-07 20:47:00|2026-12-07 20:52:00|/urun/369|50   |9       |0.18  |true |on          |2026-12-07 20:52:04.094078|
+|2026-12-07 20:49:00|2026-12-07 20:54:00|/urun/281|49   |10      |0.2041|true |on          |2026-12-07 20:52:04.094078|
+|2026-12-07 20:47:00|2026-12-07 20:52:00|/urun/184|48   |9       |0.1875|true |on          |2026-12-07 20:52:04.094078|
+|2026-12-07 20:50:00|2026-12-07 20:55:00|/urun/36 |47   |8       |0.1702|true |on          |2026-12-07 20:53:05.179265|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 154 · hâlâ on 153 · kesin 1 (önceki yığında ön alarmlı 1, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %0.0
+[uretim_sonrasi] ön alarm verilen 129 · hâlâ on 129 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 1, 'on': 153, None: 16574}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 20:43:56 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 2120 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları)
+aralıkta patlama dakikası yok; doğrudan ölçüm yapılamadı
+
+══ ilerleme dosyası · koşu 20261207T205148-caf0
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=R1-3
+
+-- akis_alarm: 9 yığın (8 tanesi girdili)
+girdi satırı toplamı: 65328 | kirli toplamı: 122 | tekil toplamı: 65078 | tekrar olarak düşen: 128
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.71 s, en az 6.85 s, en çok 23.67 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 36.91 s, en çok 41.05 s (7 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95814, watermark ile düşen toplam 0, en çok durum belleği 22536048 bayt
+operatör stateStoreSave: en çok durum satırı 30116, watermark ile düşen toplam 0, en çok durum belleği 9862040 bayt
+son watermark: 2026-12-07T20:43:56.800Z
+foreachBatch süresi: ortalama 7.79 s, en çok 17.54 s
+kesinleştirme UPDATE: 9 yığında, ortalama 2.15 s, en çok 3.76 s, kesinleşen satır toplamı 2120
+
+-- akis_yavas_yol: 9 yığın (8 tanesi girdili)
+girdi satırı toplamı: 65328 | kirli toplamı: 122 | tekil toplamı: 65078 | tekrar olarak düşen: 128
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.81 s, en az 9.31 s, en çok 24.80 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 37.97 s, en çok 42.30 s (7 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95814, watermark ile düşen toplam 0, en çok durum belleği 22535752 bayt
+operatör stateStoreSave: en çok durum satırı 5848, watermark ile düşen toplam 0, en çok durum belleği 25779024 bayt
+son watermark: 2026-12-07T20:43:56.800Z
+foreachBatch süresi: ortalama 11.61 s, en çok 22.81 s
+
+-- olaylar: 9 yığın (8 tanesi girdili)
+girdi satırı toplamı: 65328 | kirli toplamı: 122 | tekil toplamı: 65078 | tekrar olarak düşen: 128
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.74 s, en az 2.10 s, en çok 13.17 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 30.36 s, en çok 36.80 s (7 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95814, watermark ile düşen toplam 0, en çok durum belleği 22541744 bayt
+son watermark: 2026-12-07T20:43:56.800Z
+
+JSON özeti: calisma/restart/R1-3/kontrol1.json
+
+════════ R2-3 · R2 tekrar 3 · kill -9 (merge_bitti sonrasi)
+ilk başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R2-3 --ilerleme-dosya calisma/restart/R2-3/ilerleme.jsonl 
+yeniden başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R2-3 --ilerleme-dosya calisma/restart/R2-3/ilerleme.jsonl 
+üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 480 · 2026-12-07T20:57:39Z – 2026-12-07T21:05:42Z · gönderilen 96000
+durdurma (UTC): 2026-12-07T21:00:41.614Z · yeniden başlatma: 2026-12-07T21:02:43.235Z · kesinti 122 s
+2026-12-07T21:00:41.614Z
+başlangıç offset'leri: {"web-loglari":{"0":94191,"1":605958,"10":119311,"11":95645,"12":34991,"13":61861,"14":89548,"15":41798,"2":19057,"3":37391,"4":65135,"5":29326,"6":62454,"7":161848,"8":308052,"9":22595}}
+bitiş offset'leri:     {"web-loglari":{"0":99121,"1":637397,"10":125462,"11":100606,"12":36798,"13":65066,"14":94254,"15":43918,"2":20082,"3":39361,"4":68473,"5":30883,"6":65710,"7":170226,"8":324249,"9":23750}}
+-- checkpoint, durdurmadan sonra
+akis_alarm: son offsets/6 · son commits/5 · commit'siz yığın: 6 · offsets/5 bitiş toplamı 1877007 (watermark_ms 1796676509029) · offsets/6 bitiş toplamı 1883017 (watermark_ms 1796676539188)
+akis_yavas_yol: son offsets/6 · son commits/6 · commit'siz yığın: None · offsets/6 bitiş toplamı 1883017 (watermark_ms 1796676539188)
+olaylar: son offsets/6 · son commits/6 · commit'siz yığın: None · offsets/6 bitiş toplamı 1883017 (watermark_ms 1796676539188)
+-- akis_alarm sürümleri, durdurmadan sonra (son 6)
+sürüm 2 MERGE 20:58:38.862000 kaynak=5033 eklenen=2413 güncellenen=2620
+sürüm 3 MERGE 20:59:08.247000 kaynak=4977 eklenen=1235 güncellenen=3742
+sürüm 4 MERGE 20:59:37.319000 kaynak=4942 eklenen=1453 güncellenen=3489
+sürüm 5 MERGE 21:00:07.687000 kaynak=4898 eklenen=647 güncellenen=4251
+sürüm 6 UPDATE 21:00:09.749000 kaynak=None eklenen=None güncellenen=None
+sürüm 7 MERGE 21:00:41.439000 kaynak=5040 eklenen=1111 güncellenen=3929
+-- olay klasörü ve _spark_metadata, durdurmadan sonra
+_spark_metadata kayıtları: ['0', '1', '2', '3', '4', '5', '6']
+diskteki Parquet 48 · günlükte kayıtlı 48 · yetim 0
+R2 geçerlilik: commit'siz S1 yığını 6 · merge_bitti yığını 6 satır 5040 · son MERGE kaynak satır 5040 → GEÇERLİ
+-- checkpoint, koşu sonunda
+akis_alarm: son offsets/14 · son commits/14 · commit'siz yığın: None · offsets/14 bitiş toplamı 1945356 (watermark_ms 1796676881956)
+akis_yavas_yol: son offsets/15 · son commits/15 · commit'siz yığın: None · offsets/15 bitiş toplamı 1945356 (watermark_ms 1796676881956)
+olaylar: son offsets/15 · son commits/15 · commit'siz yığın: None · offsets/15 bitiş toplamı 1945356 (watermark_ms 1796676881956)
+-- yeniden başlatma
+yeniden başlatma komutu (UTC, konteyner saati): 2026-12-07T21:02:43.235Z · o andaki Kafka başı toplamı 1909471 · S1 son commit'li offset toplamı 1877007 (commits/5) · birikme 32464 mesaj
+akis_alarm: yeniden başlayan ilk yığın 6 · startOffset toplamı 1877007 · son commit'li bitiş 1877007 · bölüm bölüm eşit: True · Kafka başı 1909471 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 6010, 20.6, 7: 32270, 11.3, 8: 3605, 11.6, 9: 6019, 11.0, 10: 6009, 10.4, 11: 6019, 9.1, 12: 6011, 11.8, 13: 2406, 11.9
+akis_yavas_yol: yeniden başlayan ilk yığın 7 · startOffset toplamı 1883017 · son commit'li bitiş 1883017 · bölüm bölüm eşit: True · Kafka başı 1909471 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 7: 28461, 23.9, 8: 4609, 9.2, 9: 2805, 11.2, 10: 6019, 14.1, 11: 6009, 8.4, 12: 6019, 9.6, 13: 6011, 13.1, 14: 2406, 12.5
+olaylar: yeniden başlayan ilk yığın 7 · startOffset toplamı 1883017 · son commit'li bitiş 1883017 · bölüm bölüm eşit: True · Kafka başı 1909471 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 7: 28461, 11.3, 8: 2205, 3.6, 9: 5209, 5.3, 10: 6019, 2.4, 11: 6009, 3.5, 12: 6019, 4.6, 13: 6011, 4.4, 14: 2406, 2.8
+toparlanma: S1 yığın 7 (yeni koşunun 2. yığını) bitince yeniden başlatma anındaki Kafka başına ulaşıldı → komuttan 40.0 s, ilk yığın başlangıcından 31.9 s
+akis_alarm yığını 6: ilk deneme satır 5040 · yeniden deneme satır 5040
+MERGE ilk deneme: sürüm 7 · kaynak satır 5040 · eklenen 1111 · güncellenen 3929
+MERGE yeniden deneme: sürüm 8 · kaynak satır 5040 · eklenen 0 · güncellenen 5040
+akis_alarm: offsets/6 yeniden başlatmadan sonra aynı: True · commits/6 şimdi var: True
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi R2-3 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 96000
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=96195
+okunan_mesaj=96195
+farkli_ham_mesaj=96000
+gonderildi_uretici=96000
+kirli=184
+temiz=96011
+tekil_temiz=95816
+akista_yazilan=95816
+kacan=0
+kacan_yuzde=0.0
+kayip=0
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=95816
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=0
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi R2-3 --kosu 20261207T210248-fc1d
+
+══ Delta tabloları
+akis_alarm: 17000 satır · 23 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 3659 satır · 5 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 42 satır · 5 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/R2-3/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 95816
+Parquet dosyası (işlem günlüğündeki): 112 adet · toplam 2720619 bayt · ortalama 24291 bayt · en küçük 10275 · en büyük 84649
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 3659 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 132 · son durumda alarm: 77 · geçici (sonradan alarm=false): 55 · alarm veren farklı yol: 63
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol             |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-07 20:46:00|2026-12-07 20:51:00|/hesabim        |49   |10      |0.2041|true |kesin       |2026-12-07 20:59:35.011307|
+|2026-12-07 20:58:00|2026-12-07 21:03:00|/urun/150       |48   |9       |0.1875|true |on          |2026-12-07 21:03:15.799316|
+|2026-12-07 20:58:00|2026-12-07 21:03:00|/urun/306       |47   |9       |0.1915|true |on          |2026-12-07 21:03:15.799316|
+|2026-12-07 21:00:00|2026-12-07 21:05:00|/urun/62        |46   |8       |0.1739|true |on          |2026-12-07 21:03:35.39163 |
+|2026-12-07 20:46:00|2026-12-07 20:51:00|/static/logo.png|46   |8       |0.1739|true |kesin       |2026-12-07 20:59:35.011307|
+|2026-12-07 20:58:00|2026-12-07 21:03:00|/urun/333       |46   |8       |0.1739|true |on          |2026-12-07 21:03:15.799316|
+|2026-12-07 20:58:00|2026-12-07 21:03:00|/urun/62        |45   |8       |0.1778|true |on          |2026-12-07 21:03:15.799316|
+|2026-12-07 20:59:00|2026-12-07 21:04:00|/urun/62        |45   |8       |0.1778|true |on          |2026-12-07 21:03:15.799316|
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 132 · hâlâ on 128 · kesin 4 (önceki yığında ön alarmlı 4, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %0.0
+[uretim_sonrasi] ön alarm verilen 85 · hâlâ on 85 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 4, 'on': 128, None: 16868}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 20:54:41 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 2328 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları)
+aralıkta patlama dakikası yok; doğrudan ölçüm yapılamadı
+
+══ ilerleme dosyası · koşu 20261207T210248-fc1d
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=R2-3
+
+-- akis_alarm: 9 yığın (8 tanesi girdili)
+girdi satırı toplamı: 68349 | kirli toplamı: 127 | tekil toplamı: 68073 | tekrar olarak düşen: 149
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.21 s, en az 9.05 s, en çok 20.62 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 37.97 s, en çok 41.87 s (7 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95816, watermark ile düşen toplam 0, en çok durum belleği 24010848 bayt
+operatör stateStoreSave: en çok durum satırı 30490, watermark ile düşen toplam 0, en çok durum belleği 10412432 bayt
+son watermark: 2026-12-07T20:54:41.956Z
+foreachBatch süresi: ortalama 8.57 s, en çok 16.60 s
+kesinleştirme UPDATE: 9 yığında, ortalama 2.21 s, en çok 4.36 s, kesinleşen satır toplamı 2321
+
+-- akis_yavas_yol: 9 yığın (8 tanesi girdili)
+girdi satırı toplamı: 62339 | kirli toplamı: 120 | tekil toplamı: 62080 | tekrar olarak düşen: 139
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.75 s, en az 8.35 s, en çok 23.91 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 38.08 s, en çok 44.08 s (7 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95816, watermark ile düşen toplam 0, en çok durum belleği 23102704 bayt
+operatör stateStoreSave: en çok durum satırı 6912, watermark ile düşen toplam 0, en çok durum belleği 25325992 bayt
+son watermark: 2026-12-07T20:54:41.956Z
+foreachBatch süresi: ortalama 11.56 s, en çok 22.01 s
+
+-- olaylar: 9 yığın (8 tanesi girdili)
+girdi satırı toplamı: 62339 | kirli toplamı: 120 | tekil toplamı: 62080 | tekrar olarak düşen: 139
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.72 s, en az 2.42 s, en çok 11.28 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 30.66 s, en çok 34.57 s (7 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95816, watermark ile düşen toplam 0, en çok durum belleği 23107240 bayt
+son watermark: 2026-12-07T20:54:41.956Z
+
+JSON özeti: calisma/restart/R2-3/kontrol1.json
+
+-- sürüm: spark-submit is/akis_kontrol.py --deney-etiketi R2-3 --surum-karsilastir 7 8 --yigin 6
+══ akis_alarm sürüm karşılaştırması (karşılaştırma dışı sütunlar: guncelleme_zamani, alarm_durumu, kesinlesme_zamani, kesinlesme_batch_id)
+v1=7
+v2=8
+yigin=6
+yigin_satir_v1=5040
+yigin_satir_v2=5040
+yalniz_v1=0
+yalniz_v2=0
+tablo_satir_v1=11014
+tablo_satir_v2=11014
+
+════════ R3 · R3 tekrar 1 · SIGTERM (tetikler arasinda)
+ilk başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R3 --ilerleme-dosya calisma/restart/R3/ilerleme.jsonl 
+yeniden başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R3-sonra --ilerleme-dosya calisma/restart/R3/ilerleme.jsonl 
+üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 480 · 2026-12-07T21:08:56Z – 2026-12-07T21:16:58Z · gönderilen 96000
+durdurma (UTC): 2026-12-07T21:11:42.417Z · yeniden başlatma: 2026-12-07T21:13:44.390Z · kesinti 122 s
+tetikler arası: tetik sınırından 12.0 s sonra
+başlangıç offset'leri: {"web-loglari":{"0":99121,"1":637397,"10":125462,"11":100606,"12":36798,"13":65066,"14":94254,"15":43918,"2":20082,"3":39361,"4":68473,"5":30883,"6":65710,"7":170226,"8":324249,"9":23750}}
+bitiş offset'leri:     {"web-loglari":{"0":103997,"1":668956,"10":131661,"11":105562,"12":38631,"13":68303,"14":98947,"15":46052,"2":21090,"3":41327,"4":71785,"5":32433,"6":68980,"7":178601,"8":340316,"9":24904}}
+-- checkpoint, durdurmadan sonra
+akis_alarm: son offsets/6 · son commits/6 · commit'siz yığın: None · offsets/6 bitiş toplamı 1976006 (watermark_ms 1796677199630)
+akis_yavas_yol: son offsets/6 · son commits/6 · commit'siz yığın: None · offsets/6 bitiş toplamı 1976006 (watermark_ms 1796677199630)
+olaylar: son offsets/6 · son commits/6 · commit'siz yığın: None · offsets/6 bitiş toplamı 1976006 (watermark_ms 1796677199630)
+-- akis_alarm sürümleri, durdurmadan sonra (son 6)
+sürüm 2 MERGE 21:09:36.069000 kaynak=5121 eklenen=4143 güncellenen=978
+sürüm 3 MERGE 21:10:09.168000 kaynak=5023 eklenen=1533 güncellenen=3490
+sürüm 4 MERGE 21:10:37.965000 kaynak=5149 eklenen=1728 güncellenen=3421
+sürüm 5 MERGE 21:11:10.053000 kaynak=5036 eklenen=783 güncellenen=4253
+sürüm 6 UPDATE 21:11:11.842000 kaynak=None eklenen=None güncellenen=None
+sürüm 7 MERGE 21:11:39.018000 kaynak=5000 eklenen=1175 güncellenen=3825
+-- olay klasörü ve _spark_metadata, durdurmadan sonra
+_spark_metadata kayıtları: ['0', '1', '2', '3', '4', '5', '6']
+diskteki Parquet 48 · günlükte kayıtlı 48 · yetim 0
+durdurma anında commit'siz yığın: akis_alarm=None, akis_yavas_yol=None, olaylar=None
+-- checkpoint, koşu sonunda
+akis_alarm: son offsets/8 · son commits/8 · commit'siz yığın: None · offsets/8 bitiş toplamı 2041545 (watermark_ms 1796677558475)
+akis_yavas_yol: son offsets/8 · son commits/8 · commit'siz yığın: None · offsets/8 bitiş toplamı 2041545 (watermark_ms 1796677558475)
+olaylar: son offsets/8 · son commits/8 · commit'siz yığın: None · offsets/8 bitiş toplamı 2041545 (watermark_ms 1796677558475)
+-- yeniden başlatma
+yeniden başlatma komutu (UTC, konteyner saati): 2026-12-07T21:13:44.390Z · o andaki Kafka başı toplamı 2002664 · S1 son commit'li offset toplamı 1976006 (commits/6) · birikme 26658 mesaj
+akis_alarm: YENİ checkpoint, ilk yığın 0 · latest ile alınan ilk offset toplamı (sources/0/0) 2005267 · eski checkpoint'in son commit'li bitişi 1976006 · atlanan mesaj 29261
+  yeni koşunun yığınları (batch: girdi, süre s): 0: 0, 11.5, 1: 2204, 10.1, 2: 4408, 9.7, 3: 6014, 8.5, 4: 5813, 9.8, 5: 6013, 10.6, 6: 6015, 9.9, 7: 5811, 9.2
+akis_yavas_yol: YENİ checkpoint, ilk yığın 0 · latest ile alınan ilk offset toplamı (sources/0/0) 2005267 · eski checkpoint'in son commit'li bitişi 1976006 · atlanan mesaj 29261
+  yeni koşunun yığınları (batch: girdi, süre s): 0: 200, 18.7, 1: 3408, 8.4, 2: 3004, 10.0, 3: 6014, 9.9, 4: 5813, 11.3, 5: 6013, 10.3, 6: 6015, 12.0, 7: 5811, 12.0
+olaylar: YENİ checkpoint, ilk yığın 0 · latest ile alınan ilk offset toplamı (sources/0/0) 2005267 · eski checkpoint'in son commit'li bitişi 1976006 · atlanan mesaj 29261
+  yeni koşunun yığınları (batch: girdi, süre s): 0: 0, 4.2, 1: 801, 9.0, 2: 5811, 2.6, 3: 6014, 4.9, 4: 5813, 3.4, 5: 6013, 4.8, 6: 6015, 2.1, 7: 5811, 2.6
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi R3 R3-sonra --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 96000
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=96189
+okunan_mesaj=96189
+farkli_ham_mesaj=96000
+gonderildi_uretici=96000
+kirli=208
+temiz=95981
+tekil_temiz=95792
+akista_yazilan=66657
+kacan=29135
+kacan_yuzde=30.41485719057959
+kayip=29135
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=66657
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=10128
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi R3 --kosu 20261207T210829-9817
+
+══ Delta tabloları
+akis_alarm: 10642 satır · 18 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 2376 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 30 satır · 3 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/R3/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 30534
+Parquet dosyası (işlem günlüğündeki): 48 adet · toplam 935628 bayt · ortalama 19492 bayt · en küçük 5407 · en büyük 23669
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 2376 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 23 · son durumda alarm: 16 · geçici (sonradan alarm=false): 7 · alarm veren farklı yol: 15
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol             |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-07 21:10:00|2026-12-07 21:15:00|/hesabim        |818  |137     |0.1675|true |on          |2026-12-07 21:10:35.342843|
+|2026-12-07 21:10:00|2026-12-07 21:15:00|/static/app.js  |792  |133     |0.1679|true |on          |2026-12-07 21:10:35.342843|
+|2026-12-07 21:10:00|2026-12-07 21:15:00|/yardim         |782  |147     |0.188 |true |on          |2026-12-07 21:10:35.342843|
+|2026-12-07 21:10:00|2026-12-07 21:15:00|/odeme          |782  |139     |0.1777|true |on          |2026-12-07 21:10:35.342843|
+|2026-12-07 21:10:00|2026-12-07 21:15:00|/static/logo.png|758  |129     |0.1702|true |on          |2026-12-07 21:10:35.342843|
+|2026-12-07 21:10:00|2026-12-07 21:15:00|/kampanya       |757  |127     |0.1678|true |on          |2026-12-07 21:10:35.342843|
+|2026-12-07 21:08:00|2026-12-07 21:13:00|/urun/45        |34   |8       |0.2353|true |on          |2026-12-07 21:11:35.458495|
+|2026-12-07 21:09:00|2026-12-07 21:14:00|/urun/45        |34   |8       |0.2353|true |on          |2026-12-07 21:11:35.458495|
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 23 · hâlâ on 23 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+[uretim_sonrasi] ön alarm verilen 21 · hâlâ on 21 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'on': 23, None: 10619}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 20:59:59 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 1 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları)
+21:10:00 UTC patlaması → ilk ön alarm yığını 4, Delta yazımı bitti 21:10:39.583000 → 39.6 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 21 · son durumda hâlâ alarm: 16 · geri çekilen: 5
+  bu dakikayı içeren pencerelerden kesinleşen yok
+
+══ ilerleme dosyası · koşu 20261207T210829-9817
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=R3
+
+-- akis_alarm: 7 yığın (6 tanesi girdili)
+girdi satırı toplamı: 30650 | kirli toplamı: 66 | tekil toplamı: 30534 | tekrar olarak düşen: 50
+mikro-yığın süresi (triggerExecution, girdili): ortalama 10.61 s, en az 7.58 s, en çok 13.29 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.07 s, en çok 42.00 s (5 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 30534, watermark ile düşen toplam 0, en çok durum belleği 3689448 bayt
+operatör stateStoreSave: en çok durum satırı 21282, watermark ile düşen toplam 0, en çok durum belleği 4137680 bayt
+son watermark: 2026-12-07T20:59:59.630Z
+foreachBatch süresi: ortalama 8.52 s, en çok 12.57 s
+kesinleştirme UPDATE: 7 yığında, ortalama 1.08 s, en çok 1.79 s, kesinleşen satır toplamı 1
+
+-- akis_yavas_yol: 7 yığın (6 tanesi girdili)
+girdi satırı toplamı: 30650 | kirli toplamı: 66 | tekil toplamı: 30534 | tekrar olarak düşen: 50
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.08 s, en az 10.61 s, en çok 15.12 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.48 s, en çok 41.98 s (5 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 30534, watermark ile düşen toplam 0, en çok durum belleği 3688840 bayt
+operatör stateStoreSave: en çok durum satırı 4752, watermark ile düşen toplam 0, en çok durum belleği 5169216 bayt
+son watermark: 2026-12-07T20:59:59.630Z
+foreachBatch süresi: ortalama 10.11 s, en çok 12.57 s
+
+-- olaylar: 7 yığın (6 tanesi girdili)
+girdi satırı toplamı: 30650 | kirli toplamı: 66 | tekil toplamı: 30534 | tekrar olarak düşen: 50
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.26 s, en az 2.15 s, en çok 9.50 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 33.22 s, en çok 34.13 s (5 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 30534, watermark ile düşen toplam 0, en çok durum belleği 3689512 bayt
+son watermark: 2026-12-07T20:59:59.630Z
+
+JSON özeti: calisma/restart/R3/kontrol1.json
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi R3-sonra --kosu 20261207T211349-4525
+
+══ Delta tabloları
+akis_alarm: 10978 satır · 17 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 2449 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 30 satır · 3 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/R3-sonra/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 36123
+Parquet dosyası (işlem günlüğündeki): 56 adet · toplam 1105179 bayt · ortalama 19735 bayt · en küçük 6160 · en büyük 23346
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 2449 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 0 · son durumda alarm: 0 · geçici (sonradan alarm=false): 0 · alarm veren farklı yol: 0
++-----------------+-------------+---+-----+--------+----+-----+------------+----------------+
+|pencere_baslangic|pencere_bitis|yol|istek|hata_5xx|oran|alarm|alarm_durumu|ilk_alarm_zamani|
++-----------------+-------------+---+-----+--------+----+-----+------------+----------------+
++-----------------+-------------+---+-----+--------+----+-----+------------+----------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 0 · hâlâ on 0 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+[uretim_sonrasi] ön alarm verilen 0 · hâlâ on 0 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {None: 10978}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 21:05:58 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 55 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilerleme dosyası · koşu 20261207T211349-4525
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=R3-sonra
+
+-- akis_alarm: 9 yığın (7 tanesi girdili)
+girdi satırı toplamı: 36278 | kirli toplamı: 77 | tekil toplamı: 36123 | tekrar olarak düşen: 78
+mikro-yığın süresi (triggerExecution, girdili): ortalama 9.67 s, en az 8.47 s, en çok 10.57 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 38.29 s, en çok 40.57 s (6 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 36123, watermark ile düşen toplam 0, en çok durum belleği 4833208 bayt
+operatör stateStoreSave: en çok durum satırı 21846, watermark ile düşen toplam 0, en çok durum belleği 5310104 bayt
+son watermark: 2026-12-07T21:05:58.475Z
+foreachBatch süresi: ortalama 6.93 s, en çok 9.42 s
+kesinleştirme UPDATE: 9 yığında, ortalama 1.22 s, en çok 2.20 s, kesinleşen satır toplamı 55
+
+-- akis_yavas_yol: 9 yığın (8 tanesi girdili)
+girdi satırı toplamı: 36278 | kirli toplamı: 77 | tekil toplamı: 36123 | tekrar olarak düşen: 78
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.58 s, en az 8.42 s, en çok 18.73 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 36.75 s, en çok 42.05 s (7 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 36123, watermark ile düşen toplam 0, en çok durum belleği 7110008 bayt
+operatör stateStoreSave: en çok durum satırı 4788, watermark ile düşen toplam 0, en çok durum belleği 7049072 bayt
+son watermark: 2026-12-07T21:05:58.475Z
+foreachBatch süresi: ortalama 10.23 s, en çok 15.49 s
+
+-- olaylar: 9 yığın (7 tanesi girdili)
+girdi satırı toplamı: 36278 | kirli toplamı: 77 | tekil toplamı: 36123 | tekrar olarak düşen: 78
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.19 s, en az 2.13 s, en çok 9.02 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 33.16 s, en çok 34.86 s (6 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 36123, watermark ile düşen toplam 0, en çok durum belleği 4832648 bayt
+son watermark: 2026-12-07T21:05:58.475Z
+
+JSON özeti: calisma/restart/R3/kontrol2.json
+
+════════ R1-sinir · R1-sinir tekrar 1 · SIGTERM (tetikler arasinda)
+ilk başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R1-sinir --ilerleme-dosya calisma/restart/R1-sinir/ilerleme.jsonl 
+yeniden başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R1-sinir --ilerleme-dosya calisma/restart/R1-sinir/ilerleme.jsonl  --max-offset 12000
+üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 600 · 2026-12-07T21:19:52Z – 2026-12-07T21:29:55Z · gönderilen 120000
+durdurma (UTC): 2026-12-07T21:22:23.072Z · yeniden başlatma: 2026-12-07T21:24:25.509Z · kesinti 122 s
+tetikler arası: tetik sınırından 22.7 s sonra
+başlangıç offset'leri: {"web-loglari":{"0":103997,"1":668956,"10":131661,"11":105562,"12":38631,"13":68303,"14":98947,"15":46052,"2":21090,"3":41327,"4":71785,"5":32433,"6":68980,"7":178601,"8":340316,"9":24904}}
+bitiş offset'leri:     {"web-loglari":{"0":110140,"1":708236,"10":139417,"11":111699,"12":40936,"13":72408,"14":104789,"15":48760,"2":22330,"3":43774,"4":75985,"5":34386,"6":73114,"7":189079,"8":360460,"9":26272}}
+-- checkpoint, durdurmadan sonra
+akis_alarm: son offsets/5 · son commits/5 · commit'siz yığın: None · offsets/5 bitiş toplamı 2066782 (watermark_ms 1796677829016)
+akis_yavas_yol: son offsets/5 · son commits/5 · commit'siz yığın: None · offsets/5 bitiş toplamı 2066782 (watermark_ms 1796677829016)
+olaylar: son offsets/5 · son commits/5 · commit'siz yığın: None · offsets/5 bitiş toplamı 2066782 (watermark_ms 1796677829016)
+-- akis_alarm sürümleri, durdurmadan sonra (son 6)
+sürüm 1 MERGE 21:20:11.840000 kaynak=2389 eklenen=2389 güncellenen=0
+sürüm 2 MERGE 21:20:39.001000 kaynak=5090 eklenen=3438 güncellenen=1652
+sürüm 3 MERGE 21:21:07.918000 kaynak=4937 eklenen=1376 güncellenen=3561
+sürüm 4 MERGE 21:21:37.118000 kaynak=5053 eklenen=1668 güncellenen=3385
+sürüm 5 MERGE 21:22:09.004000 kaynak=5097 eklenen=752 güncellenen=4345
+sürüm 6 UPDATE 21:22:11.634000 kaynak=None eklenen=None güncellenen=None
+-- olay klasörü ve _spark_metadata, durdurmadan sonra
+_spark_metadata kayıtları: ['0', '1', '2', '3', '4', '5']
+diskteki Parquet 40 · günlükte kayıtlı 40 · yetim 0
+durdurma anında commit'siz yığın: akis_alarm=None, akis_yavas_yol=None, olaylar=None
+-- checkpoint, koşu sonunda
+akis_alarm: son offsets/18 · son commits/18 · commit'siz yığın: None · offsets/18 bitiş toplamı 2161785 (watermark_ms 1796678335601)
+akis_yavas_yol: son offsets/18 · son commits/18 · commit'siz yığın: None · offsets/18 bitiş toplamı 2161785 (watermark_ms 1796678335601)
+olaylar: son offsets/18 · son commits/18 · commit'siz yığın: None · offsets/18 bitiş toplamı 2161785 (watermark_ms 1796678335601)
+-- yeniden başlatma
+yeniden başlatma komutu (UTC, konteyner saati): 2026-12-07T21:24:25.509Z · o andaki Kafka başı toplamı 2095647 · S1 son commit'li offset toplamı 2066782 (commits/5) · birikme 28865 mesaj
+akis_alarm: yeniden başlayan ilk yığın 6 · startOffset toplamı 2066782 · son commit'li bitiş 2066782 · bölüm bölüm eşit: True · Kafka başı 2095647 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 11994, 23.6, 7: 11993, 10.2, 8: 11993, 12.4, 9: 11925, 13.8, 10: 6015, 10.3, 11: 6014, 9.8, 12: 6012, 9.8, 13: 5809, 12.8
+akis_yavas_yol: yeniden başlayan ilk yığın 6 · startOffset toplamı 2066782 · son commit'li bitiş 2066782 · bölüm bölüm eşit: True · Kafka başı 2095647 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 11994, 24.2, 7: 11993, 7.8, 8: 11993, 9.9, 9: 11925, 13.7, 10: 6015, 12.4, 11: 6014, 10.6, 12: 6012, 10.6, 13: 5809, 13.6
+olaylar: yeniden başlayan ilk yığın 6 · startOffset toplamı 2066782 · son commit'li bitiş 2066782 · bölüm bölüm eşit: True · Kafka başı 2095647 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 11992, 11.1, 7: 11992, 2.8, 8: 11994, 1.3, 9: 11927, 3.4, 10: 6015, 4.7, 11: 6014, 3.7, 12: 6012, 2.3, 13: 5809, 4.6
+toparlanma: S1 yığın 8 (yeni koşunun 3. yığını) bitince yeniden başlatma anındaki Kafka başına ulaşıldı → komuttan 76.9 s, ilk yığın başlangıcından 69.1 s
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi R1-sinir --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 120000
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=120240
+okunan_mesaj=120240
+farkli_ham_mesaj=120000
+gonderildi_uretici=120000
+kirli=250
+temiz=119990
+tekil_temiz=119750
+akista_yazilan=119750
+kacan=0
+kacan_yuzde=0.0
+kayip=0
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=119750
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=0
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi R1-sinir --kosu 20261207T212430-eb28
+
+══ Delta tabloları
+akis_alarm: 18995 satır · 25 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 3408 satır · 5 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/R1-sinir/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 119750
+Parquet dosyası (işlem günlüğündeki): 136 adet · toplam 3411866 bayt · ortalama 25087 bayt · en küçük 7708 · en büyük 40165
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 3408 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 186 · son durumda alarm: 85 · geçici (sonradan alarm=false): 101 · alarm veren farklı yol: 73
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-07 21:20:00|2026-12-07 21:25:00|/urun/163|65   |11      |0.1692|true |on          |2026-12-07 21:24:46.683285|
+|2026-12-07 21:20:00|2026-12-07 21:25:00|/urun/92 |54   |12      |0.2222|true |on          |2026-12-07 21:24:46.683285|
+|2026-12-07 21:20:00|2026-12-07 21:25:00|/urun/333|52   |9       |0.1731|true |on          |2026-12-07 21:25:05.824043|
+|2026-12-07 21:19:00|2026-12-07 21:24:00|/urun/92 |50   |11      |0.22  |true |on          |2026-12-07 21:24:46.683285|
+|2026-12-07 21:20:00|2026-12-07 21:25:00|/urun/437|49   |9       |0.1837|true |on          |2026-12-07 21:25:05.824043|
+|2026-12-07 21:19:00|2026-12-07 21:24:00|/urun/333|48   |9       |0.1875|true |on          |2026-12-07 21:25:05.824043|
+|2026-12-07 21:19:00|2026-12-07 21:24:00|/urun/268|47   |10      |0.2128|true |on          |2026-12-07 21:25:05.824043|
+|2026-12-07 21:20:00|2026-12-07 21:25:00|/urun/268|46   |8       |0.1739|true |on          |2026-12-07 21:25:05.824043|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 186 · hâlâ on 186 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+[uretim_sonrasi] ön alarm verilen 58 · hâlâ on 58 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'on': 186, None: 18809}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 21:18:55 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 3738 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları)
+21:30:00 UTC patlaması → ilk ön alarm yığını 17, Delta yazımı bitti 21:30:10.862000 → 10.9 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 1 · son durumda hâlâ alarm: 1 · geri çekilen: 0
+  bu dakikayı içeren pencerelerden kesinleşen yok
+
+══ ilerleme dosyası · koşu 20261207T212430-eb28
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=12000 deney_etiketi=R1-sinir
+
+-- akis_alarm: 13 yığın (12 tanesi girdili)
+girdi satırı toplamı: 95003 | kirli toplamı: 185 | tekil toplamı: 94615 | tekrar olarak düşen: 203
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.04 s, en az 8.34 s, en çok 23.63 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.68 s, en çok 43.77 s (11 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 119750, watermark ile düşen toplam 0, en çok durum belleği 34840944 bayt
+operatör stateStoreSave: en çok durum satırı 31566, watermark ile düşen toplam 0, en çok durum belleği 14001144 bayt
+son watermark: 2026-12-07T21:18:55.601Z
+foreachBatch süresi: ortalama 8.54 s, en çok 17.80 s
+kesinleştirme UPDATE: 13 yığında, ortalama 2.14 s, en çok 2.98 s, kesinleşen satır toplamı 3735
+
+-- akis_yavas_yol: 13 yığın (12 tanesi girdili)
+girdi satırı toplamı: 95003 | kirli toplamı: 185 | tekil toplamı: 94615 | tekrar olarak düşen: 203
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.20 s, en az 7.78 s, en çok 24.20 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.78 s, en çok 43.73 s (11 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 119750, watermark ile düşen toplam 0, en çok durum belleği 34838736 bayt
+operatör stateStoreSave: en çok durum satırı 6554, watermark ile düşen toplam 0, en çok durum belleği 45259244 bayt
+son watermark: 2026-12-07T21:18:55.601Z
+foreachBatch süresi: ortalama 10.89 s, en çok 22.37 s
+
+-- olaylar: 13 yığın (12 tanesi girdili)
+girdi satırı toplamı: 95003 | kirli toplamı: 185 | tekil toplamı: 94615 | tekrar olarak düşen: 203
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.09 s, en az 1.35 s, en çok 11.06 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 33.09 s, en çok 34.70 s (11 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 119750, watermark ile düşen toplam 0, en çok durum belleği 34841280 bayt
+son watermark: 2026-12-07T21:18:55.601Z
+
+JSON özeti: calisma/restart/R1-sinir/kontrol1.json
+
+Not: R4 ilk denemesi yeniden başlatmadan sonra, ölçüm alınmadan yarıda kesildi (bilgisayar kapatılacaktı, 2026-12-07 UTC); sonuca dahil değil, R4b olarak yinelenecek.
+
+════════ R4b · R4 tekrar 1 · kill -9 (olay_yazildi sonrasi)
+ilk başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R4b --ilerleme-dosya calisma/restart/R4b/ilerleme.jsonl --olay-yazimi duz-ekleme --yazma-sonrasi-bekle-sn 15
+yeniden başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R4b --ilerleme-dosya calisma/restart/R4b/ilerleme.jsonl --olay-yazimi duz-ekleme --yazma-sonrasi-bekle-sn 15
+üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 480 · 2026-12-08T18:28:05Z – 2026-12-08T18:36:08Z · gönderilen 96000
+durdurma (UTC): 2026-12-08T18:30:42.628Z · yeniden başlatma: 2026-12-08T18:32:44.579Z · kesinti 122 s
+2026-12-08T18:30:42.628Z
+başlangıç offset'leri: {"web-loglari":{"0":113596,"1":730412,"10":143724,"11":115196,"12":42236,"13":74681,"14":108082,"15":50324,"2":23029,"3":45134,"4":78298,"5":35448,"6":75341,"7":195016,"8":371699,"9":27103}}
+bitiş offset'leri:     {"web-loglari":{"0":118535,"1":761878,"10":149918,"11":120189,"12":44041,"13":77900,"14":112804,"15":52449,"2":24042,"3":47094,"4":81625,"5":36971,"6":78639,"7":203410,"8":387758,"9":28256}}
+-- checkpoint, durdurmadan sonra
+akis_alarm: son offsets/5 · son commits/5 · commit'siz yığın: None · offsets/5 bitiş toplamı 2257965 (watermark_ms 1796753938987)
+akis_yavas_yol: son offsets/5 · son commits/5 · commit'siz yığın: None · offsets/5 bitiş toplamı 2257965 (watermark_ms 1796753938987)
+olaylar: son offsets/5 · son commits/4 · commit'siz yığın: 5 · offsets/4 bitiş toplamı 2251953 (watermark_ms 1796753909819) · offsets/5 bitiş toplamı 2257965 (watermark_ms 1796753938987)
+-- akis_alarm sürümleri, durdurmadan sonra (son 6)
+sürüm 0 CREATE TABLE 18:27:49.317000 kaynak=None eklenen=None güncellenen=None
+sürüm 1 MERGE 18:28:43.565000 kaynak=4601 eklenen=4601 güncellenen=0
+sürüm 2 MERGE 18:29:09.679000 kaynak=4922 eklenen=1719 güncellenen=3203
+sürüm 3 MERGE 18:29:35.894000 kaynak=5061 eklenen=1808 güncellenen=3253
+sürüm 4 MERGE 18:30:05.406000 kaynak=4868 eklenen=863 güncellenen=4005
+sürüm 5 MERGE 18:30:38.399000 kaynak=5205 eklenen=1300 güncellenen=3905
+R4 geçerlilik: commit'siz olaylar yığını 5 · olay_yazildi yığını 5 satır 5990 → GEÇERLİ
+-- checkpoint, koşu sonunda
+akis_alarm: son offsets/15 · son commits/15 · commit'siz yığın: None · offsets/15 bitiş toplamı 2325509 (watermark_ms 1796754307898)
+akis_yavas_yol: son offsets/15 · son commits/15 · commit'siz yığın: None · offsets/15 bitiş toplamı 2325509 (watermark_ms 1796754307898)
+olaylar: son offsets/14 · son commits/14 · commit'siz yığın: None · offsets/14 bitiş toplamı 2325509 (watermark_ms 1796754307898)
+-- yeniden başlatma
+yeniden başlatma komutu (UTC, konteyner saati): 2026-12-08T18:32:44.579Z · o andaki Kafka başı toplamı 2284824 · S1 son commit'li offset toplamı 2257965 (commits/5) · birikme 26859 mesaj
+akis_alarm: yeniden başlayan ilk yığın 6 · startOffset toplamı 2257965 · son commit'li bitiş 2257965 · bölüm bölüm eşit: True · Kafka başı 2284824 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 28664, 23.0, 7: 4603, 12.5, 8: 2610, 11.4, 9: 6011, 11.8, 10: 6015, 8.1, 11: 6011, 8.8, 12: 6012, 9.6, 13: 6015, 11.3
+akis_yavas_yol: yeniden başlayan ilk yığın 6 · startOffset toplamı 2257965 · son commit'li bitiş 2257965 · bölüm bölüm eşit: True · Kafka başı 2284824 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 28664, 25.9, 7: 5208, 10.0, 8: 2005, 9.7, 9: 6011, 13.0, 10: 6015, 12.8, 11: 6011, 11.9, 12: 6012, 10.4, 13: 6015, 8.2
+olaylar: yeniden başlayan ilk yığın 5 · startOffset toplamı 2251953 · son commit'li bitiş 2251953 · bölüm bölüm eşit: True · Kafka başı 2284824 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 5: 6012, 27.8, 6: 34273, 21.4, 7: 4206, 24.8, 8: 5013, 23.5, 9: 4611, 25.3, 10: 5811, 25.5, 11: 6012, 25.4, 12: 6015, 21.1
+toparlanma: S1 yığın 6 (yeni koşunun 1. yığını) bitince yeniden başlatma anındaki Kafka başına ulaşıldı → komuttan 31.5 s, ilk yığın başlangıcından 23.0 s
+olaylar yığını 5: ilk deneme satır 5990 · yeniden deneme satır 5990
+olaylar: offsets/5 yeniden başlatmadan sonra aynı: True · commits/5 şimdi var: True
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi R4b --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 96000
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=96190
+okunan_mesaj=96190
+farkli_ham_mesaj=96000
+gonderildi_uretici=96000
+kirli=200
+temiz=95990
+tekil_temiz=95800
+akista_yazilan=101790
+kacan=-5990
+kacan_yuzde=-6.252609603340292
+kayip=0
+ayni_offset_tekrari=5990
+uretici_tekrari_sizan=0
+tekrar_sayisi=5990
+aralik_disi=0
+diskteki_satir=101790
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=0
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi R4b --kosu 20261208T183250-32be
+
+══ Delta tabloları
+akis_alarm: 17135 satır · 23 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 3670 satır · 5 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/R4b/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 101790
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 3670 anahtar, uyuşmayan 1123
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 111 · son durumda alarm: 59 · geçici (sonradan alarm=false): 52 · alarm veren farklı yol: 61
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-08 18:29:00|2026-12-08 18:34:00|/urun/388|53   |9       |0.1698|true |on          |2026-12-08 18:33:05.143723|
+|2026-12-08 18:28:00|2026-12-08 18:33:00|/urun/388|48   |9       |0.1875|true |on          |2026-12-08 18:33:05.143723|
+|2026-12-08 18:28:00|2026-12-08 18:33:00|/urun/303|48   |9       |0.1875|true |on          |2026-12-08 18:33:05.143723|
+|2026-12-08 18:27:00|2026-12-08 18:32:00|/urun/323|47   |8       |0.1702|true |on          |2026-12-08 18:35:03.984084|
+|2026-12-08 18:28:00|2026-12-08 18:33:00|/urun/150|46   |8       |0.1739|true |on          |2026-12-08 18:33:05.143723|
+|2026-12-08 18:29:00|2026-12-08 18:34:00|/urun/303|45   |8       |0.1778|true |on          |2026-12-08 18:33:05.143723|
+|2026-12-08 18:29:00|2026-12-08 18:34:00|/urun/317|45   |8       |0.1778|true |on          |2026-12-08 18:36:36.470908|
+|2026-12-08 18:27:00|2026-12-08 18:32:00|/urun/442|44   |8       |0.1818|true |on          |2026-12-08 18:30:36.079741|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 111 · hâlâ on 109 · kesin 2 (önceki yığında ön alarmlı 2, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %0.0
+[uretim_sonrasi] ön alarm verilen 79 · hâlâ on 79 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 2, 'on': 109, None: 17024}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 18:25:07 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 5205
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 2754 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 640 · alarm_durumu beklenenden farklı 1
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları)
+aralıkta patlama dakikası yok; doğrudan ölçüm yapılamadı
+
+══ ilerleme dosyası · koşu 20261208T183250-32be
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=R4b
+
+-- akis_alarm: 10 yığın (9 tanesi girdili)
+girdi satırı toplamı: 67544 | kirli toplamı: 142 | tekil toplamı: 67258 | tekrar olarak düşen: 144
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.06 s, en az 8.07 s, en çok 23.05 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 37.80 s, en çok 42.02 s (8 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95800, watermark ile düşen toplam 0, en çok durum belleği 23138096 bayt
+operatör stateStoreSave: en çok durum satırı 30124, watermark ile düşen toplam 0, en çok durum belleği 10992424 bayt
+son watermark: 2026-12-08T18:25:07.898Z
+foreachBatch süresi: ortalama 8.87 s, en çok 16.84 s
+kesinleştirme UPDATE: 10 yığında, ortalama 2.14 s, en çok 3.51 s, kesinleşen satır toplamı 2754
+
+-- akis_yavas_yol: 10 yığın (9 tanesi girdili)
+girdi satırı toplamı: 67544 | kirli toplamı: 142 | tekil toplamı: 67258 | tekrar olarak düşen: 144
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.80 s, en az 8.18 s, en çok 25.91 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 38.25 s, en çok 43.36 s (8 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95800, watermark ile düşen toplam 0, en çok durum belleği 23193592 bayt
+operatör stateStoreSave: en çok durum satırı 7054, watermark ile düşen toplam 0, en çok durum belleği 26346864 bayt
+son watermark: 2026-12-08T18:25:07.898Z
+foreachBatch süresi: ortalama 11.63 s, en çok 24.23 s
+
+-- olaylar: 10 yığın (9 tanesi girdili)
+girdi satırı toplamı: 73556 | kirli toplamı: 152 | tekil toplamı: 73248 | tekrar olarak düşen: 156
+mikro-yığın süresi (triggerExecution, girdili): ortalama 24.11 s, en az 21.05 s, en çok 27.77 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 50.71 s, en çok 55.39 s (8 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95800, watermark ile düşen toplam 0, en çok durum belleği 24221320 bayt
+son watermark: 2026-12-08T18:25:07.898Z
+
+JSON özeti: calisma/restart/R4b/kontrol1.json
+
+════════ R5 · R5 tekrar 1 · kill -9 (dosya sink yazarken)
+ilk başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R5 --ilerleme-dosya calisma/restart/R5/ilerleme.jsonl --olay-bekle-isareti /kit/calisma/restart/R5/bekle --olay-bekle-sn 30
+yeniden başlatma: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi R5 --ilerleme-dosya calisma/restart/R5/ilerleme.jsonl --olay-bekle-isareti /kit/calisma/restart/R5/bekle --olay-bekle-sn 30
+üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 480 · 2026-12-08T18:39:21Z – 2026-12-08T18:47:24Z · gönderilen 96000
+durdurma (UTC): 2026-12-08T18:42:06.977Z · yeniden başlatma: 2026-12-08T18:44:11.666Z · kesinti 125 s
+olaylar yığını 6: offsets var, commits yok, _spark_metadata kaydı yok, yetim dosya 7 (görev beklemeye başlayalı 5.2 s)
+başlangıç offset'leri: {"web-loglari":{"0":118535,"1":761878,"10":149918,"11":120189,"12":44041,"13":77900,"14":112804,"15":52449,"2":24042,"3":47094,"4":81625,"5":36971,"6":78639,"7":203410,"8":387758,"9":28256}}
+bitiş offset'leri:     {"web-loglari":{"0":123459,"1":793221,"10":156120,"11":125096,"12":45912,"13":81188,"14":117546,"15":54577,"2":25071,"3":49000,"4":84986,"5":38530,"6":81916,"7":211820,"8":403862,"9":29396}}
+-- checkpoint, durdurmadan sonra
+akis_alarm: son offsets/6 · son commits/5 · commit'siz yığın: 6 · offsets/5 bitiş toplamı 2350947 (watermark_ms 1796754599027) · offsets/6 bitiş toplamı 2356960 (watermark_ms 1796754629187)
+akis_yavas_yol: son offsets/6 · son commits/5 · commit'siz yığın: 6 · offsets/5 bitiş toplamı 2350947 (watermark_ms 1796754599027) · offsets/6 bitiş toplamı 2356960 (watermark_ms 1796754629187)
+olaylar: son offsets/6 · son commits/5 · commit'siz yığın: 6 · offsets/5 bitiş toplamı 2350947 (watermark_ms 1796754599027) · offsets/6 bitiş toplamı 2356960 (watermark_ms 1796754629187)
+-- akis_alarm sürümleri, durdurmadan sonra (son 6)
+sürüm 0 CREATE TABLE 18:38:58.329000 kaynak=None eklenen=None güncellenen=None
+sürüm 1 MERGE 18:39:42.097000 kaynak=2625 eklenen=2625 güncellenen=0
+sürüm 2 MERGE 18:40:07.295000 kaynak=4903 eklenen=2802 güncellenen=2101
+sürüm 3 MERGE 18:40:36.502000 kaynak=4992 eklenen=1979 güncellenen=3013
+sürüm 4 MERGE 18:41:06.633000 kaynak=5023 eklenen=1126 güncellenen=3897
+sürüm 5 MERGE 18:41:39.610000 kaynak=5112 eklenen=1402 güncellenen=3710
+-- olay klasörü ve _spark_metadata, durdurmadan sonra
+_spark_metadata kayıtları: ['0', '1', '2', '3', '4', '5']
+  _spark_metadata/0: 0 dosya: 
+  _spark_metadata/1: 8 dosya: part-00000-a76f463c-1215-4cff-bc28-804b05d34db7.c000.snappy.parquet part-00001-76d78711-dc35-4e5e-ae5c-45312598c55c.c000.snappy.parquet part-00002-736093e7-577c-47bf-937e-1f51ec212b9e.c000.snappy.parquet part-00003-2de640cd-6148-4098-bb46-513e456b3f6f.c000.snappy.parquet part-00004-c22e5013-6acb-43b5-aec6-2b803604e2a4.c000.snappy.parquet part-00005-c6467824-94f4-46b7-ba30-8549cf58fc9c.c000.snappy.parquet part-00006-12db45af-b9e0-41ca-932c-738e6bba6f6c.c000.snappy.parquet part-00007-b3006667-01fd-4a93-980f-c704c0b91453.c000.snappy.parquet
+  _spark_metadata/2: 8 dosya: part-00000-6e943bd5-2a0f-4106-80d3-67bd0f3d25d2.c000.snappy.parquet part-00001-9a5e5a3a-2e77-4d43-94c6-742ff02c801f.c000.snappy.parquet part-00002-7e4a7b24-1545-4273-a63a-1e4e4c9d3b89.c000.snappy.parquet part-00003-be93feef-ec1c-46cc-aa52-1ef270e1cc0e.c000.snappy.parquet part-00004-d4ecfe35-ab59-4627-91e6-91e0e718f343.c000.snappy.parquet part-00005-d8a1b337-08a7-4615-92e5-88ef146c9479.c000.snappy.parquet part-00006-149fdf93-9898-4ace-99a0-d5dd5c5e7205.c000.snappy.parquet part-00007-54030517-57a8-4db5-a342-ef473a7a4c0d.c000.snappy.parquet
+  _spark_metadata/3: 8 dosya: part-00000-b1fc6b1a-403e-4667-a9c1-6c34093ca0cf.c000.snappy.parquet part-00001-9786722f-bcf4-40ee-aa4a-e27827e5cabf.c000.snappy.parquet part-00002-d9782ef8-adb4-41ed-9969-0bfbec317e14.c000.snappy.parquet part-00003-fa34e11c-4790-4f8b-b7f2-c3e182ce38b0.c000.snappy.parquet part-00004-7185f9db-16fa-46aa-946d-199ef3efa70c.c000.snappy.parquet part-00005-0a94a27f-7880-4b3f-bda5-2ae9fa809b1d.c000.snappy.parquet part-00006-bee2a66e-52d7-452d-84b2-79c2747fb10c.c000.snappy.parquet part-00007-1403c5a3-0821-4043-ad41-28c6d0724c9f.c000.snappy.parquet
+  _spark_metadata/4: 8 dosya: part-00000-8f6cbc2d-7242-4c56-ba34-514172f69545.c000.snappy.parquet part-00001-83180c86-c303-4d4e-a661-9e064d1f54cd.c000.snappy.parquet part-00002-5f16a237-a2a5-44c0-997d-c4a7b9813ecf.c000.snappy.parquet part-00003-91985cae-4f30-48d6-8f6b-568e34c384b6.c000.snappy.parquet part-00004-793f8f44-fca8-4782-a94a-654aa1db9eb9.c000.snappy.parquet part-00005-5eea78c7-8efe-44af-9948-ad9502391e47.c000.snappy.parquet part-00006-098eeec8-b205-4907-a016-87102941f54f.c000.snappy.parquet part-00007-a764559c-406f-4f52-ac85-46bf51cf17b4.c000.snappy.parquet
+  _spark_metadata/5: 8 dosya: part-00000-820f5c46-0c1c-4d62-bd27-4f10b78d61fc.c000.snappy.parquet part-00001-2486b5a1-c1d9-4c99-a113-5641521fe504.c000.snappy.parquet part-00002-b9029e21-156a-475d-a294-6325537a763e.c000.snappy.parquet part-00003-2b8252fc-ed76-4028-b99e-fee4994a6421.c000.snappy.parquet part-00004-fdd8ebbb-1440-4efc-b336-a969d49da64e.c000.snappy.parquet part-00005-5e236f38-b6af-4d54-8e7b-0fb91f62b4c9.c000.snappy.parquet part-00006-f972fdb2-6c01-459a-9545-529fc94d5f36.c000.snappy.parquet part-00007-651a615c-c3dd-4b02-9175-960f3bee7965.c000.snappy.parquet
+diskteki Parquet 47 · günlükte kayıtlı 40 · yetim 7
+  yetim: tarih=2026-12-08/part-00001-81f31f7e-3913-438f-a4f4-06e491ba7a37.c000.snappy.parquet
+  yetim: tarih=2026-12-08/part-00002-5173816c-25b9-4e06-b58c-de287578c6cf.c000.snappy.parquet
+  yetim: tarih=2026-12-08/part-00003-cf7e15db-60d3-48ee-a5d4-effc895d78f0.c000.snappy.parquet
+  yetim: tarih=2026-12-08/part-00004-010ff7b2-a381-4783-b8eb-0a769535181c.c000.snappy.parquet
+  yetim: tarih=2026-12-08/part-00005-b77edc95-9b20-4fef-bcc6-38392913d570.c000.snappy.parquet
+  yetim: tarih=2026-12-08/part-00006-889bb0ea-7c5b-4252-83aa-de6801abcc1c.c000.snappy.parquet
+  yetim: tarih=2026-12-08/part-00007-ee8e1c8c-e771-42c6-b545-f053a6e9f167.c000.snappy.parquet
+R5 geçerlilik: commit'siz olaylar yığını 6 · _spark_metadata/6 yok ve yetim dosya 7 → GEÇERLİ
+-- checkpoint, koşu sonunda
+akis_alarm: son offsets/14 · son commits/14 · commit'siz yığın: None · offsets/14 bitiş toplamı 2421700 (watermark_ms 1796754984446)
+akis_yavas_yol: son offsets/14 · son commits/14 · commit'siz yığın: None · offsets/14 bitiş toplamı 2421700 (watermark_ms 1796754984446)
+olaylar: son offsets/14 · son commits/14 · commit'siz yığın: None · offsets/14 bitiş toplamı 2421700 (watermark_ms 1796754984446)
+-- yeniden başlatma
+yeniden başlatma komutu (UTC, konteyner saati): 2026-12-08T18:44:11.666Z · o andaki Kafka başı toplamı 2383017 · S1 son commit'li offset toplamı 2350947 (commits/5) · birikme 32070 mesaj
+akis_alarm: yeniden başlayan ilk yığın 6 · startOffset toplamı 2350947 · son commit'li bitiş 2350947 · bölüm bölüm eşit: True · Kafka başı 2383017 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 6013, 31.0, 7: 34673, 13.3, 8: 2604, 12.6, 9: 4611, 15.1, 10: 6013, 15.1, 11: 5814, 15.4, 12: 6016, 12.2, 13: 5009, 10.7
+akis_yavas_yol: yeniden başlayan ilk yığın 6 · startOffset toplamı 2350947 · son commit'li bitiş 2350947 · bölüm bölüm eşit: True · Kafka başı 2383017 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 6013, 34.5, 7: 35273, 12.9, 8: 2605, 10.5, 9: 4010, 15.9, 10: 6013, 15.9, 11: 5814, 12.3, 12: 6016, 14.0, 13: 5009, 9.7
+olaylar: yeniden başlayan ilk yığın 6 · startOffset toplamı 2350947 · son commit'li bitiş 2350947 · bölüm bölüm eşit: True · Kafka başı 2383017 (startingOffsets=latest yok sayıldı: True)
+  yeni koşunun yığınları (batch: girdi, süre s): 6: 6013, 13.0, 7: 31265, 4.3, 8: 4608, 2.8, 9: 6015, 3.2, 10: 6013, 3.5, 11: 5814, 3.6, 12: 6016, 4.5, 13: 5009, 5.2
+toparlanma: S1 yığın 7 (yeni koşunun 2. yığını) bitince yeniden başlatma anındaki Kafka başına ulaşıldı → komuttan 55.1 s, ilk yığın başlangıcından 44.2 s
+akis_alarm: offsets/6 yeniden başlatmadan sonra aynı: True · commits/6 şimdi var: True
+akis_yavas_yol: offsets/6 yeniden başlatmadan sonra aynı: True · commits/6 şimdi var: True
+olaylar: offsets/6 yeniden başlatmadan sonra aynı: True · commits/6 şimdi var: True
+-- olay klasörü ve _spark_metadata, koşu sonunda
+_spark_metadata kayıtları: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9.compact', '10', '11', '12', '13', '14']
+  _spark_metadata/0: 0 dosya: 
+  _spark_metadata/1: 8 dosya: part-00000-a76f463c-1215-4cff-bc28-804b05d34db7.c000.snappy.parquet part-00001-76d78711-dc35-4e5e-ae5c-45312598c55c.c000.snappy.parquet part-00002-736093e7-577c-47bf-937e-1f51ec212b9e.c000.snappy.parquet part-00003-2de640cd-6148-4098-bb46-513e456b3f6f.c000.snappy.parquet part-00004-c22e5013-6acb-43b5-aec6-2b803604e2a4.c000.snappy.parquet part-00005-c6467824-94f4-46b7-ba30-8549cf58fc9c.c000.snappy.parquet part-00006-12db45af-b9e0-41ca-932c-738e6bba6f6c.c000.snappy.parquet part-00007-b3006667-01fd-4a93-980f-c704c0b91453.c000.snappy.parquet
+  _spark_metadata/2: 8 dosya: part-00000-6e943bd5-2a0f-4106-80d3-67bd0f3d25d2.c000.snappy.parquet part-00001-9a5e5a3a-2e77-4d43-94c6-742ff02c801f.c000.snappy.parquet part-00002-7e4a7b24-1545-4273-a63a-1e4e4c9d3b89.c000.snappy.parquet part-00003-be93feef-ec1c-46cc-aa52-1ef270e1cc0e.c000.snappy.parquet part-00004-d4ecfe35-ab59-4627-91e6-91e0e718f343.c000.snappy.parquet part-00005-d8a1b337-08a7-4615-92e5-88ef146c9479.c000.snappy.parquet part-00006-149fdf93-9898-4ace-99a0-d5dd5c5e7205.c000.snappy.parquet part-00007-54030517-57a8-4db5-a342-ef473a7a4c0d.c000.snappy.parquet
+  _spark_metadata/3: 8 dosya: part-00000-b1fc6b1a-403e-4667-a9c1-6c34093ca0cf.c000.snappy.parquet part-00001-9786722f-bcf4-40ee-aa4a-e27827e5cabf.c000.snappy.parquet part-00002-d9782ef8-adb4-41ed-9969-0bfbec317e14.c000.snappy.parquet part-00003-fa34e11c-4790-4f8b-b7f2-c3e182ce38b0.c000.snappy.parquet part-00004-7185f9db-16fa-46aa-946d-199ef3efa70c.c000.snappy.parquet part-00005-0a94a27f-7880-4b3f-bda5-2ae9fa809b1d.c000.snappy.parquet part-00006-bee2a66e-52d7-452d-84b2-79c2747fb10c.c000.snappy.parquet part-00007-1403c5a3-0821-4043-ad41-28c6d0724c9f.c000.snappy.parquet
+  _spark_metadata/4: 8 dosya: part-00000-8f6cbc2d-7242-4c56-ba34-514172f69545.c000.snappy.parquet part-00001-83180c86-c303-4d4e-a661-9e064d1f54cd.c000.snappy.parquet part-00002-5f16a237-a2a5-44c0-997d-c4a7b9813ecf.c000.snappy.parquet part-00003-91985cae-4f30-48d6-8f6b-568e34c384b6.c000.snappy.parquet part-00004-793f8f44-fca8-4782-a94a-654aa1db9eb9.c000.snappy.parquet part-00005-5eea78c7-8efe-44af-9948-ad9502391e47.c000.snappy.parquet part-00006-098eeec8-b205-4907-a016-87102941f54f.c000.snappy.parquet part-00007-a764559c-406f-4f52-ac85-46bf51cf17b4.c000.snappy.parquet
+  _spark_metadata/5: 8 dosya: part-00000-820f5c46-0c1c-4d62-bd27-4f10b78d61fc.c000.snappy.parquet part-00001-2486b5a1-c1d9-4c99-a113-5641521fe504.c000.snappy.parquet part-00002-b9029e21-156a-475d-a294-6325537a763e.c000.snappy.parquet part-00003-2b8252fc-ed76-4028-b99e-fee4994a6421.c000.snappy.parquet part-00004-fdd8ebbb-1440-4efc-b336-a969d49da64e.c000.snappy.parquet part-00005-5e236f38-b6af-4d54-8e7b-0fb91f62b4c9.c000.snappy.parquet part-00006-f972fdb2-6c01-459a-9545-529fc94d5f36.c000.snappy.parquet part-00007-651a615c-c3dd-4b02-9175-960f3bee7965.c000.snappy.parquet
+  _spark_metadata/6: 8 dosya: part-00000-edf4217a-1e34-4e70-88d6-c22a763c5603.c000.snappy.parquet part-00001-9115aa47-061a-49fe-817d-e49c17c3a803.c000.snappy.parquet part-00002-bc7cc0ac-6538-4d18-a8b1-cd20c810b837.c000.snappy.parquet part-00003-a7060a18-266b-45ec-b40e-dec5d83b8a3e.c000.snappy.parquet part-00004-399ca859-e80e-4ed7-ac46-2833dd764bfb.c000.snappy.parquet part-00005-7d4eb7a4-50e2-4a8f-81f4-36d25da4c75f.c000.snappy.parquet part-00006-2234f5bc-0214-4760-8c96-c83a5e19d6b6.c000.snappy.parquet part-00007-4c1bbd0e-3137-418b-beb3-0aa8f8596fe8.c000.snappy.parquet
+  _spark_metadata/7: 8 dosya: part-00000-4f177690-f58c-4b16-bbb6-b3b6e91eeccb.c000.snappy.parquet part-00001-3b3867ac-b833-475a-a3c5-2e117175f58f.c000.snappy.parquet part-00002-b7ce86e7-a49f-4231-b885-e451bc92725e.c000.snappy.parquet part-00003-0eab3b39-3535-4427-a557-000cd259ab20.c000.snappy.parquet part-00004-983f6998-27d2-44f8-b922-fef184e9072c.c000.snappy.parquet part-00005-31d7dbd8-7ec0-45d9-a3e0-cd30fe31c6ed.c000.snappy.parquet part-00006-cc7ab2d4-2628-425c-a446-6d327d015d79.c000.snappy.parquet part-00007-278d5f66-b2ac-455e-995f-a378ed85c576.c000.snappy.parquet
+  _spark_metadata/8: 8 dosya: part-00000-3d11682a-865a-49fc-a5a2-7b737d07a22f.c000.snappy.parquet part-00001-3e26c275-33a9-4492-a896-f7f38fdfe31a.c000.snappy.parquet part-00002-63f71f86-1e9a-4b1b-b9fe-5c83db21c40a.c000.snappy.parquet part-00003-15e3cbd0-de5a-4ecf-88f0-d787b3758cf9.c000.snappy.parquet part-00004-d2246a0c-dc1d-4bb6-9016-a4d22d6f1381.c000.snappy.parquet part-00005-a632f66d-e173-4bb6-92c2-c6244f1b7b4e.c000.snappy.parquet part-00006-5a60b141-fb5e-4dfb-871d-41e3b3ba347d.c000.snappy.parquet part-00007-3619ef87-f39a-4f94-8515-52daee13aa13.c000.snappy.parquet
+  _spark_metadata/9.compact: 72 dosya: part-00000-3d11682a-865a-49fc-a5a2-7b737d07a22f.c000.snappy.parquet part-00000-4f177690-f58c-4b16-bbb6-b3b6e91eeccb.c000.snappy.parquet part-00000-6e943bd5-2a0f-4106-80d3-67bd0f3d25d2.c000.snappy.parquet part-00000-820f5c46-0c1c-4d62-bd27-4f10b78d61fc.c000.snappy.parquet part-00000-8f6cbc2d-7242-4c56-ba34-514172f69545.c000.snappy.parquet part-00000-a76f463c-1215-4cff-bc28-804b05d34db7.c000.snappy.parquet part-00000-b1fc6b1a-403e-4667-a9c1-6c34093ca0cf.c000.snappy.parquet part-00000-edf4217a-1e34-4e70-88d6-c22a763c5603.c000.snappy.parquet part-00000-f80db59e-f4bd-4a66-8484-34172b4c8158.c000.snappy.parquet part-00001-0640d427-878a-42ca-a5b5-5778e922f987.c000.snappy.parquet part-00001-2486b5a1-c1d9-4c99-a113-5641521fe504.c000.snappy.parquet part-00001-3b3867ac-b833-475a-a3c5-2e117175f58f.c000.snappy.parquet part-00001-3e26c275-33a9-4492-a896-f7f38fdfe31a.c000.snappy.parquet part-00001-76d78711-dc35-4e5e-ae5c-45312598c55c.c000.snappy.parquet part-00001-83180c86-c303-4d4e-a661-9e064d1f54cd.c000.snappy.parquet part-00001-9115aa47-061a-49fe-817d-e49c17c3a803.c000.snappy.parquet part-00001-9786722f-bcf4-40ee-aa4a-e27827e5cabf.c000.snappy.parquet part-00001-9a5e5a3a-2e77-4d43-94c6-742ff02c801f.c000.snappy.parquet part-00002-5f16a237-a2a5-44c0-997d-c4a7b9813ecf.c000.snappy.parquet part-00002-63f71f86-1e9a-4b1b-b9fe-5c83db21c40a.c000.snappy.parquet part-00002-736093e7-577c-47bf-937e-1f51ec212b9e.c000.snappy.parquet part-00002-7e4a7b24-1545-4273-a63a-1e4e4c9d3b89.c000.snappy.parquet part-00002-aec910d2-ca60-45d7-8fb0-a180040af1d8.c000.snappy.parquet part-00002-b7ce86e7-a49f-4231-b885-e451bc92725e.c000.snappy.parquet part-00002-b9029e21-156a-475d-a294-6325537a763e.c000.snappy.parquet part-00002-bc7cc0ac-6538-4d18-a8b1-cd20c810b837.c000.snappy.parquet part-00002-d9782ef8-adb4-41ed-9969-0bfbec317e14.c000.snappy.parquet part-00003-0eab3b39-3535-4427-a557-000cd259ab20.c000.snappy.parquet part-00003-15e3cbd0-de5a-4ecf-88f0-d787b3758cf9.c000.snappy.parquet part-00003-2b8252fc-ed76-4028-b99e-fee4994a6421.c000.snappy.parquet part-00003-2de640cd-6148-4098-bb46-513e456b3f6f.c000.snappy.parquet part-00003-883f7b1d-e31c-4886-84cc-8a61b67f60d9.c000.snappy.parquet part-00003-91985cae-4f30-48d6-8f6b-568e34c384b6.c000.snappy.parquet part-00003-a7060a18-266b-45ec-b40e-dec5d83b8a3e.c000.snappy.parquet part-00003-be93feef-ec1c-46cc-aa52-1ef270e1cc0e.c000.snappy.parquet part-00003-fa34e11c-4790-4f8b-b7f2-c3e182ce38b0.c000.snappy.parquet part-00004-030ed16e-69cf-4d63-afc5-1bd2a18ccac7.c000.snappy.parquet part-00004-399ca859-e80e-4ed7-ac46-2833dd764bfb.c000.snappy.parquet part-00004-7185f9db-16fa-46aa-946d-199ef3efa70c.c000.snappy.parquet part-00004-793f8f44-fca8-4782-a94a-654aa1db9eb9.c000.snappy.parquet part-00004-983f6998-27d2-44f8-b922-fef184e9072c.c000.snappy.parquet part-00004-c22e5013-6acb-43b5-aec6-2b803604e2a4.c000.snappy.parquet part-00004-d2246a0c-dc1d-4bb6-9016-a4d22d6f1381.c000.snappy.parquet part-00004-d4ecfe35-ab59-4627-91e6-91e0e718f343.c000.snappy.parquet part-00004-fdd8ebbb-1440-4efc-b336-a969d49da64e.c000.snappy.parquet part-00005-0a94a27f-7880-4b3f-bda5-2ae9fa809b1d.c000.snappy.parquet part-00005-18688865-2713-495d-a1da-f4c547b242da.c000.snappy.parquet part-00005-31d7dbd8-7ec0-45d9-a3e0-cd30fe31c6ed.c000.snappy.parquet part-00005-5e236f38-b6af-4d54-8e7b-0fb91f62b4c9.c000.snappy.parquet part-00005-5eea78c7-8efe-44af-9948-ad9502391e47.c000.snappy.parquet part-00005-7d4eb7a4-50e2-4a8f-81f4-36d25da4c75f.c000.snappy.parquet part-00005-a632f66d-e173-4bb6-92c2-c6244f1b7b4e.c000.snappy.parquet part-00005-c6467824-94f4-46b7-ba30-8549cf58fc9c.c000.snappy.parquet part-00005-d8a1b337-08a7-4615-92e5-88ef146c9479.c000.snappy.parquet part-00006-098eeec8-b205-4907-a016-87102941f54f.c000.snappy.parquet part-00006-12db45af-b9e0-41ca-932c-738e6bba6f6c.c000.snappy.parquet part-00006-149fdf93-9898-4ace-99a0-d5dd5c5e7205.c000.snappy.parquet part-00006-2234f5bc-0214-4760-8c96-c83a5e19d6b6.c000.snappy.parquet part-00006-5a60b141-fb5e-4dfb-871d-41e3b3ba347d.c000.snappy.parquet part-00006-bee2a66e-52d7-452d-84b2-79c2747fb10c.c000.snappy.parquet part-00006-cc7ab2d4-2628-425c-a446-6d327d015d79.c000.snappy.parquet part-00006-e721b469-a28c-46f3-a397-b6edc1f2eb8c.c000.snappy.parquet part-00006-f972fdb2-6c01-459a-9545-529fc94d5f36.c000.snappy.parquet part-00007-1403c5a3-0821-4043-ad41-28c6d0724c9f.c000.snappy.parquet part-00007-278d5f66-b2ac-455e-995f-a378ed85c576.c000.snappy.parquet part-00007-3619ef87-f39a-4f94-8515-52daee13aa13.c000.snappy.parquet part-00007-443ed921-9ce5-4f9c-923e-40ca8daa2239.c000.snappy.parquet part-00007-4c1bbd0e-3137-418b-beb3-0aa8f8596fe8.c000.snappy.parquet part-00007-54030517-57a8-4db5-a342-ef473a7a4c0d.c000.snappy.parquet part-00007-651a615c-c3dd-4b02-9175-960f3bee7965.c000.snappy.parquet part-00007-a764559c-406f-4f52-ac85-46bf51cf17b4.c000.snappy.parquet part-00007-b3006667-01fd-4a93-980f-c704c0b91453.c000.snappy.parquet
+  _spark_metadata/10: 8 dosya: part-00000-224018f1-0ec6-4145-88b1-b52574ba2c39.c000.snappy.parquet part-00001-f14bab72-f359-4784-940c-09214069d1a0.c000.snappy.parquet part-00002-62cf74e9-1318-4a48-82a4-a79d6a9c6929.c000.snappy.parquet part-00003-d9028756-5b38-44d0-adc1-a8d3c635f59c.c000.snappy.parquet part-00004-f2d5eece-0f1a-444f-a624-695e22e853ce.c000.snappy.parquet part-00005-f0407da3-c5c7-47d0-be5f-1ba8f376369f.c000.snappy.parquet part-00006-5d6ff635-63e7-4e69-959b-5820fb6ec347.c000.snappy.parquet part-00007-8cff9e1b-a26a-4e77-8189-90cb910154fd.c000.snappy.parquet
+  _spark_metadata/11: 8 dosya: part-00000-f25618df-9382-4eee-9a57-4cfed08d7e73.c000.snappy.parquet part-00001-7c47de39-35ca-414b-8773-27ae44aa6868.c000.snappy.parquet part-00002-4be43f36-10b5-4b50-9bf6-9ab7b1cc1316.c000.snappy.parquet part-00003-52795eb7-b6f2-445f-bdd1-12e3c8c2bb89.c000.snappy.parquet part-00004-4907a1c2-1167-41ee-bde0-80065526317f.c000.snappy.parquet part-00005-40ee993d-a802-4d10-90cb-ba402b4e5be3.c000.snappy.parquet part-00006-e6beaa65-23fe-4f99-8ef0-b10f30c01eca.c000.snappy.parquet part-00007-ae5b7b07-7568-4989-ac5d-a73d3d9e02e7.c000.snappy.parquet
+  _spark_metadata/12: 8 dosya: part-00000-3fe1a4ec-8ec3-42a8-b375-a4943b40a28a.c000.snappy.parquet part-00001-440fccc2-3101-4556-84ca-50b7c2c128f9.c000.snappy.parquet part-00002-79c40e46-7f35-4676-9518-34b023a9b3cf.c000.snappy.parquet part-00003-aa3392ad-46b3-4b06-a64e-4c637eb54d23.c000.snappy.parquet part-00004-238a847d-1919-4877-a868-1065fea995d0.c000.snappy.parquet part-00005-ec93cb53-0f3f-43e5-b210-5cb64dcc9867.c000.snappy.parquet part-00006-caecc756-ebc0-4786-a432-83fb71844e14.c000.snappy.parquet part-00007-93c45f2d-143f-40f7-bb74-fa4bd0203290.c000.snappy.parquet
+  _spark_metadata/13: 8 dosya: part-00000-1716d615-56fd-4760-a225-a21d54e4e85a.c000.snappy.parquet part-00001-07e349cc-03dd-400c-ad1e-3d366089ddec.c000.snappy.parquet part-00002-0f88ddbf-1af9-4935-96e3-1f295f821c24.c000.snappy.parquet part-00003-534aa823-d27d-4f93-a971-0498d2d9fe0e.c000.snappy.parquet part-00004-c085b32c-762b-4cab-9869-929c948e6b5a.c000.snappy.parquet part-00005-1bd28bec-14dc-4013-80d6-7161a0d3ce4e.c000.snappy.parquet part-00006-a94c0268-5118-4d44-b8cd-9fe2b00fa430.c000.snappy.parquet part-00007-47d716e1-3275-48e4-8108-50e372b36a8d.c000.snappy.parquet
+  _spark_metadata/14: 0 dosya: 
+diskteki Parquet 111 · günlükte kayıtlı 104 · yetim 7
+  yetim: tarih=2026-12-08/part-00001-81f31f7e-3913-438f-a4f4-06e491ba7a37.c000.snappy.parquet
+  yetim: tarih=2026-12-08/part-00002-5173816c-25b9-4e06-b58c-de287578c6cf.c000.snappy.parquet
+  yetim: tarih=2026-12-08/part-00003-cf7e15db-60d3-48ee-a5d4-effc895d78f0.c000.snappy.parquet
+  yetim: tarih=2026-12-08/part-00004-010ff7b2-a381-4783-b8eb-0a769535181c.c000.snappy.parquet
+  yetim: tarih=2026-12-08/part-00005-b77edc95-9b20-4fef-bcc6-38392913d570.c000.snappy.parquet
+  yetim: tarih=2026-12-08/part-00006-889bb0ea-7c5b-4252-83aa-de6801abcc1c.c000.snappy.parquet
+  yetim: tarih=2026-12-08/part-00007-ee8e1c8c-e771-42c6-b545-f053a6e9f167.c000.snappy.parquet
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi R5 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 96000
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=96191
+okunan_mesaj=96191
+farkli_ham_mesaj=96000
+gonderildi_uretici=96000
+kirli=207
+temiz=95984
+tekil_temiz=95793
+akista_yazilan=95793
+kacan=0
+kacan_yuzde=0.0
+kayip=0
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=101025
+gunluk_disi_satir=5232
+s1_gercek_uyumsuz=0
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi R5 --kosu 20261208T184418-c221
+
+══ Delta tabloları
+akis_alarm: 17202 satır · 23 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 3492 satır · 5 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/R5/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 95793
+Parquet dosyası (işlem günlüğündeki): 104 adet · toplam 2701249 bayt · ortalama 25974 bayt · en küçük 8157 · en büyük 91961
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 3492 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 102 · son durumda alarm: 80 · geçici (sonradan alarm=false): 22 · alarm veren farklı yol: 55
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-08 18:40:00|2026-12-08 18:45:00|/urun/92 |58   |12      |0.2069|true |on          |2026-12-08 18:44:57.793168|
+|2026-12-08 18:40:00|2026-12-08 18:45:00|/urun/163|53   |10      |0.1887|true |on          |2026-12-08 18:44:57.793168|
+|2026-12-08 18:39:00|2026-12-08 18:44:00|/urun/163|50   |10      |0.2   |true |on          |2026-12-08 18:44:57.793168|
+|2026-12-08 18:39:00|2026-12-08 18:44:00|/urun/92 |50   |10      |0.2   |true |on          |2026-12-08 18:44:57.793168|
+|2026-12-08 18:39:00|2026-12-08 18:44:00|/urun/233|45   |10      |0.2222|true |on          |2026-12-08 18:44:57.793168|
+|2026-12-08 18:40:00|2026-12-08 18:45:00|/urun/313|44   |8       |0.1818|true |on          |2026-12-08 18:44:57.793168|
+|2026-12-08 18:40:00|2026-12-08 18:45:00|/urun/367|43   |10      |0.2326|true |on          |2026-12-08 18:44:57.793168|
+|2026-12-08 18:40:00|2026-12-08 18:45:00|/urun/12 |43   |11      |0.2558|true |on          |2026-12-08 18:44:57.793168|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 102 · hâlâ on 99 · kesin 1 (önceki yığında ön alarmlı 1, aynı yığında doğrudan 0) · geri çekildi 2 (önceki yığında ön alarmlı 2, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %66.7
+[uretim_sonrasi] ön alarm verilen 31 · hâlâ on 31 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 1, 'on': 99, None: 17100, 'geri_cekildi': 2}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 18:36:24 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 2594 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları)
+aralıkta patlama dakikası yok; doğrudan ölçüm yapılamadı
+
+══ ilerleme dosyası · koşu 20261208T184418-c221
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=R5
+
+-- akis_alarm: 9 yığın (8 tanesi girdili)
+girdi satırı toplamı: 70753 | kirli toplamı: 147 | tekil toplamı: 70453 | tekrar olarak düşen: 153
+mikro-yığın süresi (triggerExecution, girdili): ortalama 15.67 s, en az 10.72 s, en çok 30.98 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.27 s, en çok 45.40 s (7 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95793, watermark ile düşen toplam 0, en çok durum belleği 23759944 bayt
+operatör stateStoreSave: en çok durum satırı 30556, watermark ile düşen toplam 0, en çok durum belleği 9416400 bayt
+son watermark: 2026-12-08T18:36:24.446Z
+foreachBatch süresi: ortalama 11.02 s, en çok 25.30 s
+kesinleştirme UPDATE: 9 yığında, ortalama 2.99 s, en çok 5.34 s, kesinleşen satır toplamı 2594
+
+-- akis_yavas_yol: 9 yığın (8 tanesi girdili)
+girdi satırı toplamı: 70753 | kirli toplamı: 147 | tekil toplamı: 70453 | tekrar olarak düşen: 153
+mikro-yığın süresi (triggerExecution, girdili): ortalama 15.71 s, en az 9.65 s, en çok 34.54 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 39.75 s, en çok 47.45 s (7 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95793, watermark ile düşen toplam 0, en çok durum belleği 23814872 bayt
+operatör stateStoreSave: en çok durum satırı 6798, watermark ile düşen toplam 0, en çok durum belleği 22227100 bayt
+son watermark: 2026-12-08T18:36:24.446Z
+foreachBatch süresi: ortalama 14.59 s, en çok 32.48 s
+
+-- olaylar: 9 yığın (8 tanesi girdili)
+girdi satırı toplamı: 70753 | kirli toplamı: 147 | tekil toplamı: 70453 | tekrar olarak düşen: 153
+mikro-yığın süresi (triggerExecution, girdili): ortalama 5.01 s, en az 2.84 s, en çok 13.00 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 30.52 s, en çok 35.15 s (7 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 95793, watermark ile düşen toplam 0, en çok durum belleği 23432104 bayt
+son watermark: 2026-12-08T18:36:24.446Z
+
+JSON özeti: calisma/restart/R5/kontrol1.json

@@ -1,8 +1,8 @@
 # Z8 — Akış işi: iki soru, pencere, watermark, sink (rapor Bölüm 8 taslağı, 2. kısım)
 
-Grup G231210008, Şablon 1. Tarih: 2026-12-05 (P4) ve 2026-12-06 (P5); saatler UTC.
+Grup G231210008, Şablon 1. Tarih: 2026-12-05 (P4), 2026-12-06 (P5), 2026-12-07/08 (P6); saatler UTC.
 Kod: `is/akis_iskelet.py`, `is/akis_esik_hesapla.py`, `is/akis_kontrol.py`, `is/akis_referans.py`.
-Kaynaklar: `kanit/akis-esik-hesabi.log`, `kanit/akis-islevsel-test.log`, `kanit/akis-on-kesin-alarm.log`, `kanit/watermark-deneyi.csv`, `kanit/watermark-deneyi.log`, `kanit/olcumler.csv`, `kanit/senaryo.txt`.
+Kaynaklar: `kanit/akis-esik-hesabi.log`, `kanit/akis-islevsel-test.log`, `kanit/akis-on-kesin-alarm.log`, `kanit/watermark-deneyi.csv`, `kanit/watermark-deneyi.log`, `kanit/restart-deneyi.csv`, `kanit/restart-deneyi.log`, `kanit/olcumler.csv`, `kanit/senaryo.txt`.
 Senaryo: 6.000 olay/s (tepe 48.000), uyarı en geç 120 s, olayların %15'i en fazla 10 dk geç, kayıp sınırı 0.
 
 Tüm süreler tek makinede, **200 olay/s** ile alınmıştır; senaryo yükünü (6.000 / 48.000 olay/s) temsil etmez. "Ölçülen süreler" bölümü 3 dakikalık tek bir işlevsel testtir (P4); "Ön / kesin alarm" ve "Watermark deneyi" bölümleri P5'tir (5 dakikalık ana üretim + düşük hızlı kuyruk, 3 tekrar).
@@ -62,8 +62,8 @@ Tüm süreler tek makinede, **200 olay/s** ile alınmıştır; senaryo yükünü
 
 - `startingOffsets=latest`: yalnızca ilk başlangıçta geçerli. Yeniden başlatmada checkpoint'teki offset kullanılır.
 - `failOnDataLoss=true`: offset kaybolursa iş sessizce atlamaz, durur (kayıp 0).
-- `maxOffsetsPerTrigger = 1.440.000` (48.000 olay/s × 30 s, hesap): tepede bir yığın bir tetiklik veri alır; birikmiş yük parçalar hâlinde işlenir. Etkisi ölçülmedi (P8).
-- `minPartitions = 32`: konu 16 bölümlü, Spark 16 çekirdekli ve en dolu bölüm ortalamanın 5,238 katı (`kanit/kafka-olcum.log`). 16'dan büyük değer sıcak bölümü birkaç göreve böler. Bölüm içi sıra bozulur; sorularımızda sorun değildir: sayım, toplam ve yüzdelik sıradan bağımsız birleşir, gruplama olay zamanı ve yol iledir, tekilleştirme içerik kimliğiyle yapılır. **Etkisi ölçülmedi** (`--min-bolum 0` ile P6/P8).
+- `maxOffsetsPerTrigger = 1.440.000` (48.000 olay/s × 30 s, hesap): tepede bir yığın bir tetiklik veri alır; birikmiş yük parçalar hâlinde işlenir. Küçük bir sınırın (12.000) toparlanmaya etkisi yeniden başlatma deneyinde ölçüldü; senaryo yükündeki etkisi ölçülmedi (P8).
+- `minPartitions = 32`: konu 16 bölümlü, Spark 16 çekirdekli ve en dolu bölüm ortalamanın 5,238 katı (`kanit/kafka-olcum.log`). 16'dan büyük değer sıcak bölümü birkaç göreve böler. Bölüm içi sıra bozulur; sorularımızda sorun değildir: sayım, toplam ve yüzdelik sıradan bağımsız birleşir, gruplama olay zamanı ve yol iledir, tekilleştirme içerik kimliğiyle yapılır. **Etkisi ölçülmedi** (`--min-bolum 0` ile P8).
 - `spark.kafka.consumer.cache.capacity=128`: konsol koşusunda 64 adet "Pool exceeds its soft max size" uyarısı çıktı; ayardan sonraki koşuda 0.
 
 ## Sink ve teslim garantisi
@@ -76,7 +76,7 @@ Tüm süreler tek makinede, **200 olay/s** ile alınmıştır; senaryo yükünü
 
 - Checkpoint'ler `s3a://islenmis/_checkpoint/log/<sorgu>/`.
 - Dosya sink'i update modunu desteklemediği için S1/S2 `foreachBatch` + Delta kullanır.
-- Tasarım iddiası: offset ve durum checkpoint'te, sink idempotent (aynı batchId yeniden işlense de anahtar başına tek satır, aynı sayımlar) ya da kendi işlem günlüğü olan dosya sink'i → uçtan uca **tam-bir-kez etkisi**. **P6'da kanıtlanacak** (yeniden başlatma deneyi henüz yok; P5'te yalnızca boş bir yığındaki kesinleştirmenin yeniden çalıştırılması sınandı, bkz. "Ön / kesin alarm").
+- Tasarım iddiası: offset ve durum checkpoint'te, sink idempotent (aynı batchId yeniden işlense de anahtar başına tek satır, aynı sayımlar) ya da kendi işlem günlüğü olan dosya sink'i → uçtan uca **tam-bir-kez etkisi**. Yeniden başlatma deneyiyle sınandı (aşağıda "Yeniden başlatma ve teslim garantisi"; kapsamı ve sınırları orada).
 - Sınırlar: `guncelleme_zamani` yeniden işlemede değişir; p95 yaklaşık değerdir; S2'nin iki tablosu tek işlemde güncellenmez (arada okuyan biri eski ilk 10'u görebilir).
 - Yapılan denetim: üç Delta tablosunda anahtar tekrarı 0; olay Parquet'inden yeniden sayım ile S1 ve S2 tablolarındaki `istek` 2.494 (5 dk pencere, yol) anahtarının tümünde aynı; `akis_yavas_yol`, `akis_yol_gecikme`'den yeniden hesaplanan ilk 10 ile aynı.
 - S2'nin en yavaş iki yolu `/api/arama` ve `/sepet` çıktı; bunlar üreticinin bu grup için yavaşlattığı yollardır.
@@ -147,7 +147,7 @@ Ayrıca: iş yeni başladığında, başlangıçtan eski pencerelerde yalnızca 
 - Denetimler (hepsi 0): kesinleşmiş ama bitişi > watermark; kesinleşmemiş ama bitişi ≤ watermark; kesinleştikten sonra güncellenen satır. Olay Parquet'inden S1'in yeniden hesaplanması 11.981 kesinleşmiş satırda tabloyla birebir aynı (sayım farkı 0, `alarm_durumu` farkı 0). Referans: kaçan olay 0.
 - İlk ön alarm: 07:50:00 patlaması 12,0 s, 08:00:00 patlaması 12,1 s sonra Delta'ya yazıldı. Eşik düşük (0,06) olduğu için gerçek eşikten (aşağıda ~38 s) daha erken çıkar; bu değer gerçek eşik için sonuç sayılmaz.
 - Kesinleşme gecikmesi (07:50 patlamasını içeren 5 pencere, `kesinlesme_zamani − pencere_bitis`): ortalama 728,6 s (727,2–730,2). 08:00 patlamasının pencereleri koşu bittiğinde henüz kesinleşmemişti (watermark 07:56'da).
-- **Yeniden çalıştırma (idempotentlik) kanıtı, sınırlı:** iş durdu, tablonun anlık görüntüsü alındı, S1 checkpoint'indeki son `commits/38` silindi, iş yeniden başlatıldı; yığın 38 aynı watermark değeriyle (`1796543766000`) yeniden çalıştı ve 0 satır kesinleştirdi (ilk çalışmada 1.011). `guncelleme_zamani` hariç 16 sütunda tablo anlık görüntüyle birebir aynı (önce−sonra 0, sonra−önce 0), anahtar tekrarı 0. **Sınır:** yığın 38 veri içermiyordu, yani bu test kesinleştirme `UPDATE`'inin yeniden çalışmasını sınadı; MERGE'in veri içeren bir yığında yeniden çalışması bu testte sınanmadı (P6).
+- **Yeniden çalıştırma (idempotentlik) kanıtı, sınırlı:** iş durdu, tablonun anlık görüntüsü alındı, S1 checkpoint'indeki son `commits/38` silindi, iş yeniden başlatıldı; yığın 38 aynı watermark değeriyle (`1796543766000`) yeniden çalıştı ve 0 satır kesinleştirdi (ilk çalışmada 1.011). `guncelleme_zamani` hariç 16 sütunda tablo anlık görüntüyle birebir aynı (önce−sonra 0, sonra−önce 0), anahtar tekrarı 0. **Sınır:** yığın 38 veri içermiyordu, yani bu test kesinleştirme `UPDATE`'inin yeniden çalışmasını sınadı; MERGE'in veri içeren bir yığında yeniden çalışması bu testte sınanmadı; sonradan yeniden başlatma deneyinde (R2) sınandı.
 
 **Gerçek eşikle (0,166667) üç tekrarlı koşular** (aşağıdaki deneyin W=11 koşuları; üretim başlangıcından sonraki pencereler, `kanit/watermark-deneyi.log`):
 
@@ -211,6 +211,60 @@ Grup adları: `kart` = geç oranı 0,15 (senaryo kartı); `g30` = 0,30 (kart dı
 - Gerçek ana üretim hızı 198,7–199,3 olay/s ölçüldü (gönderilen ÷ duvar saati süresi; başlatma süresi dahil, yani alt sınır).
 - Küçük patlamalar (her 10 dk'nın ilk dakikası) ölçüldü; büyük patlama koşularda yoktu.
 
+## Yeniden başlatma ve teslim garantisi
+
+Soru (yönerge Adım 11.5–11.6): iş yarıda durup yeniden başlayınca olay kayboluyor mu, iki kez sayılıyor mu? Kaynak: `kanit/restart-deneyi.csv` (koşu başına satır), `kanit/restart-deneyi.log` (komutlar, offset'ler, checkpoint ve işlem günlüğü içerikleri, referans ve kontrol çıktıları), `kanit/olcumler.csv` (`Z8,restart_deneyi`). Koşular 2026-12-07 ve 2026-12-08.
+
+**Yöntem.** Her koşu kendi deney etiketiyle ve boş checkpoint'le başlar. Üretici `--hiz 200` ile çalışırken yaklaşık 150 s sonra iş durdurulur ya da öldürülür, yaklaşık 2 dk sonra yeniden başlatılır; üretici bitince üç sorgunun Kafka bitiş offset'ine ulaşması beklenir. **Yer gerçeği** `is/akis_referans.py`: aynı offset aralığı akıştan bağımsız okunur; çıktı satırları Kafka bölüm + offset ile eşlenir. *Kayıp* = çıktıda hiç bulunmayan tekil temiz olay; *tekrar* = aynı olayın fazladan satırları. W kadar beklenmedi: olay akışı hemen yazar, S1/S2 update modunda her yığında yazar; sayım eşitliği kesinleşmeye bağlı değildir. On koşunun hiçbirinde watermark yüzünden düşen satır olmadı ve hepsinde farklı ham mesaj = üreticinin gönderdiği sayıydı.
+
+| koşu | durdurma ve yeniden başlatma | birikme (mesaj) | toparlanma (s) | tekil temiz | yazılan | kayıp | tekrar | sonuç |
+|---|---|---|---|---|---|---|---|---|
+| R1-1 (etiket R1-1b) | SIGTERM, tetikler arasında; aynı checkpoint | 27.663 | 31,2 | 95.801 | 95.801 | 0 | 0 | tam bir kez |
+| R1-2 | aynı | 28.463 | 31,2 | 95.794 | 95.794 | 0 | 0 | tam bir kez |
+| R1-3 | aynı | 26.644 | 31,7 | 95.814 | 95.814 | 0 | 0 | tam bir kez |
+| R2-1 | `kill -9`, S1 MERGE'i bitmiş, commit yazılmamış; aynı checkpoint | 32.269 | 44,4 | 95.813 | 95.813 | 0 | 0 | tam bir kez |
+| R2-2 | aynı | 32.266 | 40,2 | 95.801 | 95.801 | 0 | 0 | tam bir kez |
+| R2-3 | aynı | 32.464 | 40,0 | 95.816 | 95.816 | 0 | 0 | tam bir kez |
+| R3 (tek koşu) | SIGTERM; **boş checkpoint**, `latest` | 26.658 | — | 95.792 | 66.657 | **29.135** | 0 | en fazla bir kez |
+| R1-sınır (tek koşu) | R1 gibi; yeniden başlatmada `maxOffsetsPerTrigger=12.000` | 28.865 | 76,9 | 119.750 | 119.750 | 0 | 0 | tam bir kez |
+| R4 (tek koşu; etiket R4b) | `kill -9`; olay yazımı **idempotent olmayan** düz ekleme | 26.859 | 31,5 | 95.800 | 101.790 | 0 | **5.990** | en az bir kez |
+| R5 (tek koşu) | `kill -9`, dosya sink'i yazarken; aynı checkpoint | 32.070 | 55,1 | 95.793 | 95.793 | 0 | 0 | tam bir kez |
+
+- *Birikme* = yeniden başlatma anındaki Kafka başı − S1'in son commit'li offset'i. *Toparlanma* = yeniden başlatma komutundan, o andaki Kafka başına ulaşan ilk S1 yığınının bitişine kadar (JVM açılışı dahil).
+- Üç tekrarın ortalaması: R1'de birikme 27.590 mesaj, toparlanma 31,4 s; R2'de 32.333 mesaj, 41,5 s. R2 daha uzun sürer, çünkü önce yarım kalan yığın aynı offset'lerle yeniden çalışır, birikme ikinci yığında erir.
+- R1-sınır: sınır 12.000 olunca birikme yaklaşık 12.000'lik dört yığında işlendi ve toparlanma 76,9 s sürdü; varsayılan sınırla (1.440.000) birikmenin tamamı tek yığında işlenir (R1). Bu birikme boyutunda sınır toparlanmayı yavaşlatır. Sınırın bellek için gerekli olacağı büyük birikmeler ölçülmedi.
+
+### Üç garanti
+
+| garanti | çökmeden sonra ne olur? | bizde ölçülen | ne zaman kabul edilir? |
+|---|---|---|---|
+| En fazla bir kez (at-most-once) | yarıda kalanlar ve kesintide gelenler kaybolur | R3: 95.792 olaydan 29.135'i kayıp (%30,4, hesap), tekrar 0 | kaybın önemsiz olduğu yerler; **bizim kartımızda kabul edilemez** (kayıp 0) |
+| En az bir kez (at-least-once) | bazı olaylar iki kez işlenir | R4: kayıp 0, 5.990 satır tekrar (öldürülen yığının tamamı) | tekrarın zararsız ya da ayıklanabilir olduğu yerler |
+| Tam bir kez (exactly-once) | her olay sonuca bir kez yansır | R1 ve R2 (3'er tekrar), R1-sınır ve R5: kayıp 0, tekrar 0 | kaybın da tekrarın da zararlı olduğu yerler |
+
+**Bizim hattımız:** Kafka'ya yazılmış olaydan S1, S2 ve olay çıktılarına kadar, sınanan arıza türlerinde (süreci durdurma ve öldürme) **tam bir kez etkisi**. Olaylar yeniden *işlenebilir*, ama sonuca bir kez yansır.
+
+### Mekanizma ve kanıtı
+
+1. **Checkpoint (offset + durum).** Aynı checkpoint ile başlayan 9 koşunun üç sorgusunda da (27 / 27) ilk yığının başlangıç offset'i, son commit'li bitiş offset'ine bölüm bölüm eşitti; `startingOffsets=latest` yok sayıldı. Durdurmayı aşan pencerelerdeki S1 sayıları Kafka'dan yapılan bağımsız sayımla aynıydı (uyuşmayan anahtar 0), yani toplulaştırma durumu da geri yüklendi.
+2. **Idempotent MERGE (S1) ve `replaceWhere` (S2).** R2'nin üç tekrarında da aynı batchId aynı offset'lerle yeniden çalıştı (`offsets/k` değişmedi, `commits/k` ancak yeniden çalışmadan sonra oluştu). Veri içeren yığında ikinci MERGE 0 satır ekledi, yalnızca güncelledi (kaynak satır 4.965 / 4.959 / 5.040, iki denemede aynı). Delta'nın önceki ve sonraki sürümü karşılaştırıldı: yığının satırları aynı, tablo satır sayısı değişmedi (`guncelleme_zamani`, `alarm_durumu` ve kesinleşme sütunları karşılaştırma dışı). Anahtar tekrarı on koşuda 0. Bu, P5'te yalnızca boş yığınla sınanabilmişti.
+3. **Dosya sink'inin `_spark_metadata` günlüğü (olaylar).** R5'te yığın 6 yazılırken süreç öldürüldü: `offsets/6` var, `commits/6` ve `_spark_metadata/6` yok, klasörde günlükte kaydı olmayan **7 yetim Parquet dosyası** oluşmuştu. Yeniden başlatmada yığın 6 yeni dosyalarla yazıldı; yetim dosyalar diskte kaldı. Spark'ın klasörü günlük üzerinden okuması 95.793 satır verdi (= tekil temiz). Aynı klasör günlük atlanarak (`tarih=*` deseni) okununca 101.025 satır çıktı: **5.232 fazladan satır**. Bu klasörü dosya deseniyle ya da günlüğü bilmeyen bir araçla okuyan kişi tekrar görür. (Yazma penceresini genişletmek için yalnızca bu koşuda bir görev deney bayrağıyla bekletildi.)
+4. **`dropDuplicatesWithinWatermark`.** Üreticinin tekrar gönderimleri (örneğin R1-1'de 194 mesaj) hiçbir koşuda çıktıya sızmadı. İlk kopyası durdurmadan önce, ikincisi sonra gelen bir tekrarın olup olmadığı ayrıca denetlenmedi.
+
+**Karşıtlıkların öğrettiği.**
+
+- **R3:** boş checkpoint `latest`'i okuduğu andaki baştan başlar: 29.261 mesaj atlandı (komut anındaki birikmeden 2.603 fazla, hesap: iş açılırken gelenler). S1 tablosunda 10.128 (pencere, yol) anahtarı Kafka'daki gerçekten farklıydı; buna karşın her parçanın S1 tablosu kendi Parquet'iyle tam tutarlıydı. **İç tutarlılık denetimi kaybı göremez**; kayıp ancak kaynaktan sayılarak bulunur. R3'ün yeniden başlayan parçası ayrı etikete (ayrı tablolar ve klasör) yazıldı; checkpoint'i silip aynı çıktı klasörüne yazma durumu sınanmadı.
+- **R4:** checkpoint tek başına yetmez. Olaylar, yalnızca bu koşu için deney bayrağıyla `foreachBatch` içinde düz ekleme ile yazıldı (yazımdan sonra 15 s bekletilip öldürüldü). Yeniden çalışan yığın 5.990 satırı ikinci kez ekledi. Delta tabloları idempotent oldukları için doğru kaldı (Kafka gerçeğiyle uyuşmayan 0), ama tekrarlı Parquet'ten yapılan yeniden sayım 5.205 S1 anahtarında tabloyla uyuşmadı.
+
+### Sınırlar
+
+- Tek makine, tek Kafka broker'ı (kopya sayısı 1), 200 olay/s. 6.000 / 48.000 olay/s'de yeniden başlatma sınanmadı.
+- Sınanan arıza yalnızca akış sürecinin durması ya da öldürülmesidir. Makine, disk, Kafka ya da S3 arızası; checkpoint kaybı dışındaki bozulmalar sınanmadı.
+- SIGTERM yalnızca tetikler arasında gönderildi; yığın ortasında durdurma `kill -9` koşularıyla (R2, R4, R5) kapsandı.
+- "Uçtan uca" iddiası **Kafka'ya yazılmış olaylardan** başlar. Üretici teslimi ayrıca doğrulamıyor (P3 notu); bu koşularda broker arızası olmadı ve gönderilen sayı Kafka'daki farklı mesaj sayısıyla tuttu, ama bu bir üretici garantisi değildir.
+- S2'nin iki tablosu tek işlemde güncellenmez; p95 yaklaşık değerdir.
+- R3, R4, R5 ve R1-sınır tek koşudur.
+
 ## Küçük dosya sorunu (Z4)
 
 3 dakikalık s3 koşusunda olay akışı **56 Parquet dosyası** yazdı: toplam 927.257 bayt, ortalama **16.558 bayt** (en küçük 5.661, en büyük 19.765). Her mikro-yığın, shuffle bölümü sayısı (8) kadar küçük dosya üretiyor. Küçük dosyalar listeleme ve açma maliyetini artırır, okumayı yavaşlatır. Üretimde: olay sorgusunun tetiğini uyarı sorgusundan ayırıp büyütmek (ör. dakikalar), yazmadan önce bölüm sayısını azaltmak ve periyodik birleştirme (compaction) çalıştırmak gerekir. Delta tablolarında bu `OPTIMIZE` ile yapılır. Dosya sink'inin çıktısı ise yerinde birleştirilmemelidir, çünkü `_spark_metadata` günlüğü eski dosyaları gösterir; olay akışını Delta'ya yazmak ya da birleştirilmiş kopyayı ayrı bir yola üretmek gerekir. Delta tablolarının dosya sayısı ölçülmedi. Bu öneriler denenmedi.
@@ -222,6 +276,6 @@ Docker'da OOM yok (`OOMKilled=false`). `bsm461-spark` için örneklenen en yüks
 ## Açık noktalar
 
 - P5 tamamlandı: W=11 ile 200 olay/s'de kayıp 0, W=2 ile %9,4 (kart) ve %18,6 (0,30); `numRowsDroppedByWatermark` operatör düzeyinde ölçüldü. Kalanlar: W için ara değerler (2 ile 11 arası, 51 s altı) ve W=2 için tekrarlı koşular ölçülmedi.
-- P6: yeniden başlatma ve teslim garantisi; MERGE'in veri içeren yığında yeniden çalışması hâlâ kanıtlanmadı (P5'te yalnızca boş yığındaki kesinleştirme yeniden çalıştırıldı).
-- P8: 6.000 / 48.000 olay/s'de kayıp, yığın süresi, tekilleştirme durumu, `minPartitions` ve `maxOffsetsPerTrigger` etkisi.
+- P6 tamamlandı: sınanan arıza türlerinde tam bir kez etkisi (R1, R2, R5). Kalanlar: yüksek hızda yeniden başlatma; broker, S3 ya da makine arızası; checkpoint'i silip aynı çıktı klasörüne yazma durumu.
+- P8: 6.000 / 48.000 olay/s'de kayıp, yığın süresi, tekilleştirme durumu, `minPartitions` etkisi ve büyük birikmede `maxOffsetsPerTrigger` etkisi.
 - Ön alarmın panoda nasıl sunulacağı (ekip kararı); büyük patlamanın akışta ön/kesin davranışı (günde bir kez, 15 dk; bu P5 koşularında yoktu).

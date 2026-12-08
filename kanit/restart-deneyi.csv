@@ -1,0 +1,11 @@
+deney,tekrar,birikme,toparlanma_s,kayip,tekrar_sayisi,s1_uyumsuz,sonuc,etiket,durdurma,kesinti_s,max_offset,tekil_temiz,yazilan,yeniden_calisan_yigin,s1_gercek_uyumsuz,anahtar_tekrari,watermark_dusen,gunluk_disi_satir
+R1,1,27663,31.2,0,0,0,tam-bir-kez,R1-1b,SIGTERM (tetikler arasinda),122,1440000,95801,95801,,0,0,0,0
+R2,1,32269,44.4,0,0,0,tam-bir-kez,R2-1,kill -9 (merge_bitti sonrasi),122,1440000,95813,95813,akis_alarm:5,0,0,0,0
+R1,2,28463,31.2,0,0,0,tam-bir-kez,R1-2,SIGTERM (tetikler arasinda),122,1440000,95794,95794,,0,0,0,0
+R2,2,32266,40.2,0,0,0,tam-bir-kez,R2-2,kill -9 (merge_bitti sonrasi),122,1440000,95801,95801,akis_alarm:5;akis_yavas_yol:5,0,0,0,0
+R1,3,26644,31.7,0,0,0,tam-bir-kez,R1-3,SIGTERM (tetikler arasinda),123,1440000,95814,95814,,0,0,0,0
+R2,3,32464,40.0,0,0,0,tam-bir-kez,R2-3,kill -9 (merge_bitti sonrasi),122,1440000,95816,95816,akis_alarm:6,0,0,0,0
+R3,1,26658,,29135,0,0,en-fazla-bir-kez,R3,SIGTERM (tetikler arasinda),122,1440000,95792,66657,,10128,0,0,0
+R1-sinir,1,28865,76.9,0,0,0,tam-bir-kez,R1-sinir,SIGTERM (tetikler arasinda),122,12000,119750,119750,,0,0,0,0
+R4,1,26859,31.5,0,5990,5205,en-az-bir-kez,R4b,kill -9 (olay_yazildi sonrasi),122,1440000,95800,101790,olaylar:5,0,0,0,0
+R5,1,32070,55.1,0,0,0,tam-bir-kez,R5,kill -9 (dosya sink yazarken),125,1440000,95793,95793,akis_alarm:6;akis_yavas_yol:6;olaylar:6,0,0,0,5232
