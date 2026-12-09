@@ -14,9 +14,85 @@ Z4,kucuk_dosya_sayisi,daginik_8_parca,112,,,112,dosya,2026-12-02,"ort 0.498 MB, 
 Z4,kucuk_dosya_sorgu,daginik_8_parca,10.2323,2.4451,2.1066,4.928,s,2026-12-02,LIST 0.232 s
 Z4,kucuk_dosya_sayisi,birlesik_gunluk,14,,,14,dosya,2026-12-02,"ort 3.593 MB, yazma 51.193 s"
 Z4,kucuk_dosya_sorgu,birlesik_gunluk,1.876,1.1223,1.2427,1.4137,s,2026-12-02,LIST 0.165 s
-Z5,join_stratejisi_sure,SortMergeJoin_once,12.5882,4.8426,3.8534,7.0947,s,2026-12-02,REST API zaman asimi (3s) - 4 Exchange plani
-Z5,join_stratejisi_sure,BroadcastHashJoin_sonra,4.3423,3.8932,2.6603,3.6319,s,2026-12-02,3 tur toplam shuffle 6.891 MB
+Z5,join_stratejisi_sure,SortMergeJoin_once,21.8815,13.6241,12.9618,16.1558,s,2026-12-08,isinmali normal sira; 3 tur toplam shuffle 28.741 MB
+Z5,join_stratejisi_sure,BroadcastHashJoin_sonra,3.3043,3.0467,3.2886,3.2132,s,2026-12-08,isinmali normal sira; 3 tur toplam shuffle 7.006 MB
+Z5,join_stratejisi_shuffle,SortMergeJoin_once,9.58,,,9.58,MB,2026-12-08,isinmali normal sira; tur basina ort shuffle (AppStatusStore)
+Z5,join_stratejisi_shuffle,BroadcastHashJoin_sonra,2.335,,,2.335,MB,2026-12-08,isinmali normal sira; tur basina ort shuffle (AppStatusStore)
+Z5,join_stratejisi_sure,BroadcastHashJoin_ters_1_sira,5.5871,6.8896,4.4072,5.628,s,2026-12-08,ters sira (1. sira); 3 tur toplam shuffle 6.998 MB
+Z5,join_stratejisi_sure,SortMergeJoin_ters_2_sira,7.4146,6.1881,8.2614,7.288,s,2026-12-08,ters sira (2. sira); 3 tur toplam shuffle 28.737 MB
 Z1,ornek_olay_boyutu,ham_json_1000_ornek,178.56,,,178.56,bayt,2026-12-02,grup G231210008 log/tarih=2026-11-18
+Z1,hesap,ort_hiz,,,,6000,olay/s,2026-12-06,hesaplandi; senaryo.txt
+Z1,hesap,tepe_hiz,,,,48000,olay/s,2026-12-06,hesaplandi; senaryo.txt: ortalama x 8
+Z1,hesap,olay_boyutu,,,,178.56,bayt,2026-12-06,hesaplandi; kanit/olcumler.csv
+Z1,hesap,gunluk_olay,,,,518400000,olay/gun,2026-12-06,hesaplandi; ort_hiz x 86400
+Z1,hesap,giris_bant_ort,,,,1.0714,MB/s,2026-12-06,hesaplandi; ort_hiz x olay_boyutu
+Z1,hesap,giris_bant_tepe,,,,8.5709,MB/s,2026-12-06,hesaplandi; tepe_hiz x olay_boyutu
+Z1,hesap,ham_json_gunluk,,,,92.5655,GB/gun,2026-12-06,hesaplandi; ort_hiz x bayt x 86400
+Z1,hesap,ham_json_saklama,,,,33.7864,TB,2026-12-06,hesaplandi; x 365 gun
+Z1,hesap,parquet_snappy_orani,,,,0.0979486,oran,2026-12-06,hesaplandi; Z2 olcumu: snappy MB / ham JSON MB
+Z1,hesap,parquet_snappy_saklama,,,,3.3093,TB,2026-12-06,hesaplandi; ham_json_saklama x snappy orani
+Z1,hesap,parquet_zstd_orani,,,,0.071147,oran,2026-12-06,hesaplandi; Z2 olcumu: zstd MB / ham JSON MB
+Z1,hesap,parquet_zstd_saklama,,,,2.4038,TB,2026-12-06,hesaplandi; ham_json_saklama x zstd orani
+Z1,hesap,parquet_gzip_orani,,,,0.0705122,oran,2026-12-06,hesaplandi; Z2 olcumu: gzip MB / ham JSON MB
+Z1,hesap,parquet_gzip_saklama,,,,2.3824,TB,2026-12-06,hesaplandi; ham_json_saklama x gzip orani
+Z1,hesap,ham_json_saklama_uretim_rf3,,,,101.3592,TB,2026-12-06,hesaplandi; uretimde 3 kopya (S3/HDFS RF=3)
+Z1,hesap,x10_tepe_hiz,,,,480000,olay/s,2026-12-06,hesaplandi; 10 kat
+Z1,hesap,x10_ham_json_saklama,,,,337.8641,TB,2026-12-06,hesaplandi; 10 kat
+Z1,hesap,x10_parquet_zstd_saklama,,,,24.038,TB,2026-12-06,hesaplandi; 10 kat
+Z1,hesap,x100_tepe_hiz,,,,4800000,olay/s,2026-12-06,hesaplandi; 100 kat
+Z1,hesap,x100_ham_json_saklama,,,,3378.6409,TB,2026-12-06,hesaplandi; 100 kat
+Z1,hesap,x100_parquet_zstd_saklama,,,,240.3803,TB,2026-12-06,hesaplandi; 100 kat
+Z6,mongo_gecikme_S1,p50,0.099,0.099,0.099,0.099,ms,2026-12-06,"S1 kurum türünün 24 saatlik profili; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S1,p95,0.111,0.109,0.109,0.11,ms,2026-12-06,"S1 kurum türünün 24 saatlik profili; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S1,p99,0.12,0.117,0.119,0.119,ms,2026-12-06,"S1 kurum türünün 24 saatlik profili; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S2,p50,0.077,0.077,0.077,0.077,ms,2026-12-06,"S2 bir saatteki tüm kurum türleri; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S2,p95,0.086,0.084,0.083,0.084,ms,2026-12-06,"S2 bir saatteki tüm kurum türleri; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S2,p99,0.093,0.094,0.092,0.093,ms,2026-12-06,"S2 bir saatteki tüm kurum türleri; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S3,p50,0.089,0.089,0.089,0.089,ms,2026-12-06,"S3 en sorunlu 15 kombinasyon (Pareto); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S3,p95,0.098,0.099,0.099,0.099,ms,2026-12-06,"S3 en sorunlu 15 kombinasyon (Pareto); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S3,p99,0.107,0.108,0.108,0.108,ms,2026-12-06,"S3 en sorunlu 15 kombinasyon (Pareto); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S4,p50,0.087,0.086,0.086,0.086,ms,2026-12-06,"S4 bir yolun ülke/kurum kırılımı; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S4,p95,0.097,0.097,0.098,0.097,ms,2026-12-06,"S4 bir yolun ülke/kurum kırılımı; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S4,p99,0.105,0.107,0.105,0.106,ms,2026-12-06,"S4 bir yolun ülke/kurum kırılımı; 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S5,p50,0.068,0.068,0.068,0.068,ms,2026-12-06,"S5 tek belge (_id); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S5,p95,0.078,0.077,0.078,0.078,ms,2026-12-06,"S5 tek belge (_id); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S5,p99,0.089,0.086,0.09,0.088,ms,2026-12-06,"S5 tek belge (_id); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S4',p50,1.813,1.801,1.808,1.807,ms,2026-12-06,"S4' aynı sorgu İNDEKSSİZ (koleksiyon taraması); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S4',p95,1.901,1.851,1.85,1.867,ms,2026-12-06,"S4' aynı sorgu İNDEKSSİZ (koleksiyon taraması); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z6,mongo_gecikme_S4',p99,2.144,1.893,1.873,1.97,ms,2026-12-06,"S4' aynı sorgu İNDEKSSİZ (koleksiyon taraması); 1000 sorgu/tur; MacBook Pro M-serisi 12 cekirdek 24 GB, Docker 8 GB"
+Z11,es_yuk,bosta_sorgu_p99,,,,33.363,ms,2026-12-06,heap 768 MB; 300 sorgu
+Z11,es_yuk,analitik_orta_ms,919.2,475.8,465.6,620.2,ms,2026-12-06,heap 768 MB; 3/3 basarili; hata yok
+Z11,es_yuk,analitik_orta_toparlanma_s,0.0,0.0,0.0,0.0,s,2026-12-06,heap 768 MB; arama istegi yeniden kabul edilene ve heap %75 altina inene kadar
+Z11,es_yuk,analitik_agir_ms,3453.1,4050.4,2939.3,3480.9,ms,2026-12-06,heap 768 MB; 0/3 basarili; 400 search_phase_execution_exception; 429 search_phase_execution_exception
+Z11,es_yuk,analitik_agir_toparlanma_s,0.0,1.0,1.0,0.7,s,2026-12-06,heap 768 MB; arama istegi yeniden kabul edilene ve heap %75 altina inene kadar
+Z11,es_yuk,1x500_belge_s,7247.2,14416.9,7874.8,9846.3,belge/s,2026-12-06,heap 768 MB; 1000000 belge/tur
+Z11,es_yuk,1x500_sorgu_p99,47.750,32.158,40.684,40.197,ms,2026-12-06,heap 768 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_yuk,1x500_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 768 MB; 1000000 belge/tur; hata yok
+Z11,es_yuk,2x2000_belge_s,15507.5,14970.5,15255.0,15244.3,belge/s,2026-12-06,heap 768 MB; 1000000 belge/tur
+Z11,es_yuk,2x2000_sorgu_p99,116.460,113.650,123.881,117.997,ms,2026-12-06,heap 768 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_yuk,2x2000_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 768 MB; 1000000 belge/tur; hata yok
+Z11,es_yuk,4x5000_belge_s,22402.6,21885.0,20530.3,21606.0,belge/s,2026-12-06,heap 768 MB; 1000000 belge/tur
+Z11,es_yuk,4x5000_sorgu_p99,212.809,224.351,264.837,233.999,ms,2026-12-06,heap 768 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_yuk,4x5000_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 768 MB; 1000000 belge/tur; hata yok
+Z11,es_yuk,8x10000_belge_s,18812.8,22969.7,24210.7,21997.8,belge/s,2026-12-06,heap 768 MB; 1000000 belge/tur
+Z11,es_yuk,8x10000_sorgu_p99,287.068,250.980,264.774,267.607,ms,2026-12-06,heap 768 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_yuk,8x10000_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 768 MB; 1000000 belge/tur; hata yok
+Z11,es_bellek,agir_sorgu_dugum_coktu,,,,1,olay,2026-12-06,"heap 256 MB; OutOfMemoryError, exit 3; request breaker 162,4>153,5 MB x2"
+Z11,es_bellek,bosta_sorgu_p99,,,,50.863,ms,2026-12-06,heap 256 MB; 300 sorgu
+Z11,es_bellek,analitik_orta_ms,960.6,521.7,450.0,644.1,ms,2026-12-06,heap 256 MB; 3/3 basarili; hata yok
+Z11,es_bellek,analitik_orta_toparlanma_s,2.1,0.0,0.0,0.7,s,2026-12-06,heap 256 MB; arama istegi yeniden kabul edilene ve heap %75 altina inene kadar
+Z11,es_bellek,1x500_belge_s,9136.0,7558.8,9745.0,8813.3,belge/s,2026-12-06,heap 256 MB; 1000000 belge/tur
+Z11,es_bellek,1x500_sorgu_p99,50.182,42.343,39.496,44.007,ms,2026-12-06,heap 256 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_bellek,1x500_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 256 MB; 1000000 belge/tur; hata yok
+Z11,es_bellek,2x2000_belge_s,35091.5,33593.8,33364.0,34016.4,belge/s,2026-12-06,heap 256 MB; 1000000 belge/tur
+Z11,es_bellek,2x2000_sorgu_p99,53.296,58.535,54.862,55.564,ms,2026-12-06,heap 256 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_bellek,2x2000_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 256 MB; 1000000 belge/tur; hata yok
+Z11,es_bellek,4x5000_belge_s,41908.2,27375.9,16783.5,28689.2,belge/s,2026-12-06,heap 256 MB; 1000000 belge/tur
+Z11,es_bellek,4x5000_sorgu_p99,147.831,215.248,273.404,212.161,ms,2026-12-06,heap 256 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_bellek,4x5000_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 256 MB; 1000000 belge/tur; hata yok
+Z11,es_bellek,8x10000_belge_s,13366.2,15069.5,14019.8,14151.8,belge/s,2026-12-06,heap 256 MB; 1000000 belge/tur
+Z11,es_bellek,8x10000_sorgu_p99,408.342,357.689,375.680,380.571,ms,2026-12-06,heap 256 MB; 1000000 belge/tur; yazarken servis sorgusu
+Z11,es_bellek,8x10000_basarisiz_yazim,310000,250000,280000,280000.0,belge,2026-12-06,heap 256 MB; 1000000 belge/tur; 429 ApiError x840000
 Z3,anahtar_en_dolu_bolum_orani,ip,2.698,,,2.698,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; farkli 1999; en buyuk anahtar %27.842; kaynak kanit/bolumleme-olcum.log
 Z3,anahtar_en_dolu_bolum_orani,yol,1.663,,,1.663,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; farkli 1011; en buyuk anahtar %5.155; kaynak kanit/bolumleme-olcum.log
 Z3,anahtar_en_dolu_bolum_orani,tarih,2.286,,,2.286,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; farkli 14; en buyuk anahtar %7.144; kaynak kanit/bolumleme-olcum.log

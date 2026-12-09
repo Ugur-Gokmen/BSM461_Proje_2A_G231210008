@@ -8,6 +8,9 @@ Ayrıca dört proje şablonu için **sahte veri üreten** bir üretici ve **dold
 > ⚠️ **Kit projenin iskeleti değil, zeminidir.** "Ortam kurulamadı" mazeretini ortadan kaldırmak için verilir.
 > Mimari kararlar, bileşen seçimi, bölümleme, garanti tasarımı ve analiz **sizindir** ve notlanan da odur.
 
+> **Proje Kimliği:** Şube **2A** · Grup Kodu **`G231210008`** · **Şablon 1 — Web sunucu log analizi (`log`)**
+> Depo: `https://github.com/Ugur-Gokmen/BSM461_Proje_2A_G231210008`
+
 ---
 
 ## 1. Gereksinimler
@@ -53,8 +56,9 @@ aynı anda **tek** Spark işi çalıştırın ve kullanmadığınız Kibana'yı 
 ## 2. Kurulum — beş adım
 
 ```bash
-# 1) Kit klasörüne girin
-cd kit
+# 1) Depoyu klonlayıp klasöre girin
+git clone https://github.com/Ugur-Gokmen/BSM461_Proje_2A_G231210008.git
+cd BSM461_Proje_2A_G231210008
 
 # 2) Çekirdeği başlatın (ilk seferde imajlar indirilir: 5–15 dakika)
 docker compose up -d
@@ -107,28 +111,37 @@ Beklenen çıktı:
 ### Dosyalar
 
 ```
-kit/
+BSM461_Proje_2A_G231210008/
 ├── docker-compose.yml        bütün servisler
 ├── spark-defaults.conf       Spark'ın Kafka / S3 / Delta ayarları (her işe kendiliğinden uygulanır)
 ├── log4j2.properties         Spark'ın ekrana yazdığı günlükleri kısar
 ├── dogrula.sh                ortam denetimi
 ├── bin/spark-submit          spark-submit'in sessiz hâli: kütüphane yükleme iletilerini gizler (süzülmemiş çıktı: /opt/spark/bin/spark-submit)
 ├── araclar/
-│   ├── uretici.py            ⭐ dört şablon için sahte veri — akış (Kafka) ya da toplu (S3)
-│   ├── senaryo.py            grubunuzun senaryo kartı (gerçek sistem koşulları)
+│   ├── uretici.py            dört şablon için sahte veri — akış (Kafka) ya da toplu (S3)
+│   ├── senaryo.py            grubunuzun senaryo kartı (G231210008)
 │   ├── grup.py               grup kodundan veri ayarlarını ve senaryoyu türetir
+│   ├── kvkk_ve_kalite.py     Şablon 1 ortak KVKK (/24 IP maskeleme) & Catalyst veri kalitesi kuralları
 │   ├── arama_ornek.py        Elasticsearch: Türkçe analizörlü indeks + arama + toplama
 │   ├── dogrula.py            dogrula.sh'nin çalıştırdığı denemeler
 │   ├── kova_kur.py           S3 kovalarını oluşturur (kendiliğinden çalışır)
 │   ├── ortak.py              adresler ve şablon tanımları
 │   └── Dockerfile, s3.json   araç imajı ve S3 kimlik bilgileri
-└── is/
-    ├── toplu_is.py           ⭐ TOPLU HAT İSKELETİ — ham JSON → Parquet → Delta → sorgu + explain()
-    ├── akis_iskelet.py       ⭐ AKIŞ HATTI İSKELETİ — Kafka → pencere + watermark → çıktı
-    └── dogrula_spark.py      Spark denemesi (dogrula.sh --tam)
+├── is/
+│   ├── toplu_is.py           Şablon 1 PySpark toplu hattı — temizleme, karantina, join, 2 soru, Delta Lake
+│   ├── parquet_kodek_test.py Z2 & Z4 ölçümleri — JSON vs Parquet (snappy/zstd/gzip) ve küçük dosya birleştirme
+│   ├── z5_join_olcum.py      Z5 performans deneyi — SortMergeJoin vs BroadcastHashJoin (3 tekrarlı ölçüm)
+│   ├── delta_deney.py        Z7 deneyleri — zaman yolculuğu (DESCRIBE HISTORY) & kesinti (Ctrl+C) atomik yazma
+│   ├── akis_iskelet.py       akış hattı iskeleti — Kafka → pencere + watermark → çıktı (Z8)
+│   └── dogrula_spark.py      Spark denemesi (dogrula.sh --tam)
+├── testler/
+│   └── test_kvkk_kalite.py   KVKK IP maskeleme ve kirli veri doğrulama birim testleri
+├── analiz/                   Z6 / Z10 analiz ve grafik betikleri
+├── arama_pano/               Z9 Elasticsearch mapping ve Kibana pano dosyaları
+└── kanit/                    senaryo kartı, ölçüm tablosu (olcumler.csv), explain, Spark UI ve kırılma kanıtları
 ```
 
-⭐ işaretli dosyalar **çalışır hâlde** gelir, ama içlerindeki `TODO` satırları sizin işinizdir.
+> ℹ️ `is/toplu_is.py`, `is/parquet_kodek_test.py`, `is/z5_join_olcum.py` ve `is/delta_deney.py` Şablon 1 (`log`) için uygulanmıştır; `is/akis_iskelet.py` akış katmanı için geliştirilmektedir.
 
 ---
 
@@ -221,7 +234,44 @@ Kendi dosyalarınızı `kit/is/` ya da `kit/` altındaki herhangi bir klasöre k
 `/kit` olarak görür. Bilgisayarınızda düzenlediğiniz dosya anında kapsayıcının içinde de değişir.
 
 **Spark UI:** bir iş çalışırken `http://localhost:4040` adresini açın. Aşama, görev süresi dağılımı ve shuffle
-boyutu burada görünür (H7). İş bitince arayüz de kapanır.
+boyutu burada görünür (H7). İş bitince arayüz de kapanır (`is/toplu_is.py --bekle` ile ekran kapanmadan incelenebilir).
+
+### 5.1. Grubumuz (`G231210008`) — Sıfırdan Çalıştırma Adımları (Şablon 1: `log`)
+
+> 💡 3.000.000 satırlık toplu Spark işlerinde varsayılan `spark.driver.memory=1g` bellek sınırında uyarı oluşmaması için `--driver-memory 2g` parametresi kullanılır.
+
+```bash
+# 1) Çekirdeği başlatın ve ortam + KVKK birim testlerini doğrulayın
+docker compose up -d
+./dogrula.sh --tam
+docker compose exec araclar python testler/test_kvkk_kalite.py
+
+# 2) Senaryo kartı ve 14 günlük 3.000.000 satırlık ham log + ip_bilgisi.csv boyut verisini üretin
+docker compose exec araclar python araclar/senaryo.py --grup G231210008 --sablon log
+docker compose exec araclar python araclar/uretici.py --grup G231210008 --sablon log --toplu 3000000 --gun 14
+
+# 3) Z2 & Z4: JSON vs Parquet (snappy, zstd, gzip) ve küçük dosya birleştirme ölçümleri
+docker compose exec spark spark-submit --driver-memory 2g is/parquet_kodek_test.py
+
+# 4) Z5: Tam toplu iş hattı (temizleme, KVKK /24 maskeleme, Broadcast join, 2 toplu soru, Delta Lake)
+docker compose exec spark spark-submit --driver-memory 2g is/toplu_is.py --sablon log --kodek zstd --join-tipi broadcast --explain-dosya kanit/explain-1.txt
+
+# 5) Z5: Join performans deneyi (SortMergeJoin vs BroadcastHashJoin, 3 tekrarlı)
+docker compose exec spark spark-submit --driver-memory 2g is/z5_join_olcum.py
+
+# 6) Z7: Delta Lake zaman yolculuğu ve atomik yazma (Ctrl+C / kesinti) deneyleri
+docker compose exec spark spark-submit --driver-memory 2g is/delta_deney.py --kip zaman-yolculugu --delta-yol s3a://tablolar/log_z7_resmi
+docker compose exec spark spark-submit --driver-memory 2g is/delta_deney.py --kip kesinti-yaz --hedef delta --carpan 20    # yazarken Ctrl+C ile kesin
+docker compose exec spark spark-submit --driver-memory 2g is/delta_deney.py --kip kesinti-yaz --hedef parquet --carpan 20  # yazarken Ctrl+C ile kesin
+docker compose exec spark spark-submit --driver-memory 2g is/delta_deney.py --kip kesinti-kontrol
+
+# 7) Z11 (S3 Kesintisi Kırılma Deneyi)
+docker compose stop s3
+docker compose exec araclar python araclar/dogrula.py   # Kafka ✅, S3/DuckDB ❌ çıktısını gözlemleyin
+docker compose up -d                                    # S3 servisini sağlıklı duruma geri döndürün
+```
+
+*(Kişi 2 `Z3/Z8` akış adımları ile Kişi 3 `Z6/Z9/Z10` MongoDB/Elasticsearch/Kibana/grafik adımları ilgili modüller `main` dalına eklendiğinde bu bölüme eklenecektir.)*
 
 ---
 
@@ -249,6 +299,7 @@ docker compose --profile arama --profile pano --profile servis down -v   # kapsa
 | Akış işi hiçbir şey yazmıyor | Üretici çalışmıyor ya da konu adı yanlış | Üreticinin çalıştığı terminale bakın; `--sablon` iki tarafta aynı olmalı |
 | Pencere sonuçları "eksik" | Watermark geç olayları atıyor | Bu bir hata değil, **sizin karar vermeniz gereken** ödünleşim (H11) |
 | `bsm461-s3` `unhealthy` kalıyor (Windows/WSL2) | SeaweedFS konteynerinde `localhost` IPv6 (`::1`) olarak çözümleniyor | `docker-compose.yml` içindeki `s3` `healthcheck` adresini `http://127.0.0.1:9333/cluster/status` olarak güncelledik |
+| `WARN MemoryManager: Total allocation exceeds 95.00%` | 3M satırlık toplu işte `spark.driver.memory=1g` sınırı doluyor | Komuta `--driver-memory 2g` ekleyerek çalıştırın |
 
 > 📝 **`docker-compose.yml` Değişiklik Notu:** Başlangıç kitine kıyasla yalnızca `s3` servisinin `healthcheck` satırındaki `localhost:9333` adresi Windows/WSL2 IPv6 uyumluluğu için `127.0.0.1:9333` ile değiştirilmiştir.
 

@@ -136,7 +136,7 @@ def main():
 
     # ── 4. Parquet + Boyut Join + Pushdown + explain() (Z2, Z5) ──────────────
     pq_okunan = spark.read.parquet(PARQUET_TEMIZ)
-    boyut_df = spark.read.schema(spark_boyut_semasi()).option("header", True).csv(BOYUT)
+    boyut_df = spark.read.schema(spark_boyut_semasi()).option("header", True).csv(BOYUT).dropDuplicates(["ip"])
     boyut_sag = F.broadcast(boyut_df) if a.join_tipi == "broadcast" else boyut_df
 
     # Toplu Soru 2 temel sorgusu: 4xx/5xx hatalarının yol + yöntem + ülke/kurum maliyeti

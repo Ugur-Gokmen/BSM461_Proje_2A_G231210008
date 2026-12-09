@@ -1,0 +1,143 @@
+{
+  "_aciklama": "Sablon 1 MongoDB servis deposu semasi (Z6). Veritabani: bsm461. arama_pano/kur_es_mongo.py bu dosyayi okuyup koleksiyonlari, $jsonSchema dogrulayicilarini ve indeksleri kurar. Zaman alanlari BSON Date olmalidir (Python datetime); metin ISO zaman reddedilir.",
+  "veritabani": "bsm461",
+
+  "koleksiyonlar": {
+
+    "canli_alarmlar": {
+      "_aciklama": "Akis Sorusu 1: (yol, 5 dk pencere) basina 5xx orani ve alarm durumu. Yazan: Kisi 2 (foreachBatch, replace_one upsert). _id = '<yol>|<pencere_baslangic ISO>' -> ayni pencere tekrar islense de tek belge (idempotent).",
+      "erisim_desenleri": [
+        {"sorgu": "Su an aktif alarmlar: find({alarm_durumu:'ALARM', pencere_bitis:{$gte: simdi-10dk}}).sort({pencere_baslangic:-1})", "siklik": "pano yenilemesi (~5-10 sn)", "indeks": "alarm_durumu_1_pencere_baslangic_-1"},
+        {"sorgu": "Bir yolun son alarm gecmisi: find({yol:'/odeme'}).sort({pencere_baslangic:-1}).limit(20)", "siklik": "talep uzerine", "indeks": "yol_1_pencere_baslangic_-1"},
+        {"sorgu": "Tek alarm: find({_id:'<yol>|<pencere>'})", "siklik": "her upsert", "indeks": "_id"}
+      ],
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["_id", "yol", "pencere_baslangic", "pencere_bitis", "toplam_istek", "hata_5xx_sayisi", "hata_orani", "esik", "alarm_durumu", "yazilma_zamani"],
+          "properties": {
+            "_id":               {"bsonType": "string"},
+            "yol":               {"bsonType": "string", "minLength": 1},
+            "pencere_baslangic": {"bsonType": "date"},
+            "pencere_bitis":     {"bsonType": "date"},
+            "toplam_istek":      {"bsonType": ["int", "long"], "minimum": 0},
+            "hata_5xx_sayisi":   {"bsonType": ["int", "long"], "minimum": 0},
+            "hata_orani":        {"bsonType": ["double", "int"], "minimum": 0, "maximum": 1},
+            "esik":              {"bsonType": ["double", "int"], "minimum": 0, "maximum": 1},
+            "alarm_durumu":      {"enum": ["ALARM", "NORMAL"]},
+            "parti_id":          {"bsonType": ["int", "long", "null"]},
+            "yazilma_zamani":    {"bsonType": "date"}
+          }
+        }
+      },
+      "indeksler": [
+        {"anahtarlar": [["alarm_durumu", 1], ["pencere_baslangic", -1]], "ad": "alarm_durumu_1_pencere_baslangic_-1"},
+        {"anahtarlar": [["yol", 1], ["pencere_baslangic", -1]], "ad": "yol_1_pencere_baslangic_-1"},
+        {"anahtarlar": [["pencere_bitis", 1]], "ad": "ttl_pencere_bitis_7gun", "expireAfterSeconds": 604800}
+      ]
+    },
+
+    "yavas_yollar": {
+      "_aciklama": "Akis Sorusu 2: her 5 dk pencerenin en yavas 10 yolu, TEK belgede gomulu dizi (yollar[]). Pano her zaman 'son pencere'yi tek okumada ister -> gomme (embedding) secildi; dizi en fazla 10 eleman, sinirsiz buyumez. _id = pencere_baslangic ISO.",
+      "erisim_desenleri": [
+        {"sorgu": "Son pencerenin en yavas 10 yolu: find().sort({pencere_bitis:-1}).limit(1)", "siklik": "pano yenilemesi (~5-10 sn)", "indeks": "pencere_bitis_-1"},
+        {"sorgu": "Belirli zaman araligi: find({pencere_baslangic:{$gte:a,$lt:b}})", "siklik": "talep uzerine", "indeks": "pencere_bitis_-1 (aralik) / _id"}
+      ],
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["_id", "pencere_baslangic", "pencere_bitis", "yollar", "yazilma_zamani"],
+          "properties": {
+            "_id":               {"bsonType": "string"},
+            "pencere_baslangic": {"bsonType": "date"},
+            "pencere_bitis":     {"bsonType": "date"},
+            "parti_id":          {"bsonType": ["int", "long", "null"]},
+            "yazilma_zamani":    {"bsonType": "date"},
+            "yollar": {
+              "bsonType": "array", "maxItems": 10,
+              "items": {
+                "bsonType": "object",
+                "required": ["sira", "yol", "istek_sayisi", "ort_sure_ms", "p95_sure_ms", "toplam_bayt"],
+                "properties": {
+                  "sira":         {"bsonType": "int", "minimum": 1, "maximum": 10},
+                  "yol":          {"bsonType": "string"},
+                  "istek_sayisi": {"bsonType": ["int", "long"], "minimum": 0},
+                  "ort_sure_ms":  {"bsonType": ["double", "int"], "minimum": 0},
+                  "p95_sure_ms":  {"bsonType": ["double", "int"], "minimum": 0},
+                  "toplam_bayt":  {"bsonType": ["int", "long"], "minimum": 0},
+                  "ort_bayt":     {"bsonType": ["double", "int"], "minimum": 0}
+                }
+              }
+            }
+          }
+        }
+      },
+      "indeksler": [
+        {"anahtarlar": [["pencere_bitis", -1]], "ad": "pencere_bitis_-1"},
+        {"anahtarlar": [["yazilma_zamani", 1]], "ad": "ttl_yazilma_7gun", "expireAfterSeconds": 604800}
+      ]
+    },
+
+    "saatlik_analiz": {
+      "_aciklama": "Toplu Soru 1 sonucu (s3a://tablolar/log_ozet_saatlik Delta tablosu). Kaynak: Kisi 1, yukleyen: Kisi 3. _id = '<tr_saat 2 hane>|<kurum_turu>' -> yeniden yukleme ayni belgeleri gunceller.",
+      "erisim_desenleri": [
+        {"sorgu": "Bir kurum turunun 24 saatlik profili: find({kurum_turu:'veri-merkezi'}).sort({tr_saat:1})", "siklik": "rapor/pano", "indeks": "kurum_turu_1_tr_saat_1"},
+        {"sorgu": "Bir saatteki tum kurum turleri: find({tr_saat:14})", "siklik": "rapor/pano", "indeks": "tr_saat_1"}
+      ],
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["_id", "tr_saat", "kurum_turu", "istek_sayisi", "hata_4xx_5xx", "hata_5xx", "ort_sure_ms", "hata_orani_yuzde", "yuklenme_zamani"],
+          "properties": {
+            "_id":              {"bsonType": "string"},
+            "tr_saat":          {"bsonType": "int", "minimum": 0, "maximum": 23},
+            "kurum_turu":       {"bsonType": "string"},
+            "istek_sayisi":     {"bsonType": ["int", "long"], "minimum": 0},
+            "hata_4xx_5xx":     {"bsonType": ["int", "long"], "minimum": 0},
+            "hata_5xx":         {"bsonType": ["int", "long"], "minimum": 0},
+            "ort_sure_ms":      {"bsonType": ["double", "int"], "minimum": 0},
+            "hata_orani_yuzde": {"bsonType": ["double", "int"], "minimum": 0, "maximum": 100},
+            "kaynak_tablo":     {"bsonType": "string"},
+            "delta_surum":      {"bsonType": ["int", "long", "null"]},
+            "yuklenme_zamani":  {"bsonType": "date"}
+          }
+        }
+      },
+      "indeksler": [
+        {"anahtarlar": [["kurum_turu", 1], ["tr_saat", 1]], "ad": "kurum_turu_1_tr_saat_1"},
+        {"anahtarlar": [["tr_saat", 1]], "ad": "tr_saat_1"}
+      ]
+    },
+
+    "yol_saglik_ozeti": {
+      "_aciklama": "Toplu Soru 2 sonucu (s3a://tablolar/log_ozet_hata_yol). Kaynak: Kisi 1, yukleyen: Kisi 3. _id = '<yol>|<yontem>|<ulke>|<kurum_turu>'.",
+      "erisim_desenleri": [
+        {"sorgu": "En sorunlu N kombinasyon (Pareto): find().sort({hata_sayisi:-1}).limit(15)", "siklik": "rapor/pano", "indeks": "hata_sayisi_-1"},
+        {"sorgu": "Bir yolun ulke/kurum kirilimi: find({yol:'/odeme', yontem:'POST'})", "siklik": "talep uzerine", "indeks": "yol_1_yontem_1"}
+      ],
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["_id", "yol", "yontem", "ulke", "kurum_turu", "hata_sayisi", "toplam_sure_ms", "ort_sure_ms", "yuklenme_zamani"],
+          "properties": {
+            "_id":             {"bsonType": "string"},
+            "yol":             {"bsonType": "string"},
+            "yontem":          {"bsonType": "string"},
+            "ulke":            {"bsonType": "string"},
+            "kurum_turu":      {"bsonType": "string"},
+            "hata_sayisi":     {"bsonType": ["int", "long"], "minimum": 0},
+            "toplam_sure_ms":  {"bsonType": ["double", "int", "long"], "minimum": 0},
+            "ort_sure_ms":     {"bsonType": ["double", "int"], "minimum": 0},
+            "kaynak_tablo":    {"bsonType": "string"},
+            "delta_surum":     {"bsonType": ["int", "long", "null"]},
+            "yuklenme_zamani": {"bsonType": "date"}
+          }
+        }
+      },
+      "indeksler": [
+        {"anahtarlar": [["hata_sayisi", -1]], "ad": "hata_sayisi_-1"},
+        {"anahtarlar": [["yol", 1], ["yontem", 1]], "ad": "yol_1_yontem_1"}
+      ]
+    }
+  }
+}
