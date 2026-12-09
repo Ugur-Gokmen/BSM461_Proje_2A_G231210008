@@ -1,0 +1,1267 @@
+================================================================================
+K2 TEPE YÜK · k2-t1 · 1 üretici x --hiz 6700 · 2026-12-09T10:42:27Z
+ortam (başlangıç, yük sonrası): docker compose ps
+NAME             STATUS
+bsm461-araclar   Up About an hour
+bsm461-kafka     Up 6 minutes (healthy)
+bsm461-mongo     Exited (0) 41 minutes ago
+bsm461-s3        Up About an hour (healthy)
+bsm461-s3-kur    Exited (0) About an hour ago
+bsm461-spark     Up About an hour
+üreticiler: python araclar/uretici.py --grup G231210008 --sablon log --hiz 6700 --sure 2000 --tohum 1001..1001 (kill -INT ile 301 s sonra durduruldu; 2026-12-09T10:36:57Z - 2026-12-09T10:41:58Z)
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi k2-t1 --ilerleme-dosya calisma/p8/k2-t1/ilerleme.jsonl (varsayılanlar: W=11, tetik 30 s, minPartitions 32, maxOffsetsPerTrigger 1.440.000)
+başlangıç offset: {"web-loglari":{"0":130491,"1":837923,"10":164904,"11":132280,"12":48524,"13":86008,"14":124242,"15":57669,"2":26520,"3":51849,"4":89918,"5":40663,"6":86577,"7":223842,"8":426483,"9":31076}}
+bitiş offset:     {"web-loglari":{"0":169951,"1":874451,"10":242254,"11":234163,"12":80685,"13":107624,"14":191032,"15":136857,"2":226741,"3":83374,"4":117672,"5":521577,"6":370605,"7":244431,"8":479307,"9":82795}}
+toplam offset farkı: 1604550 · üretici toplamı (tekrarlar hariç): 1601300 · yük süresi: 301 s
+gerçekleşen hız (offset farkı / yük süresi): 5330 olay/s
+boşaltma: bosaltildi 20 s · OOMKilled=false · spark.out Traceback/OOM satırı=0 · sorgu sonlanma: 
+üretici çıktı sonları:
+  [1] ✓ toplam 1.601.300 olay
+
+-- ölçüm özeti (JSON; kaynak: ilerleme.jsonl, stats.csv, offs.csv):
+{
+ "sorgu": {
+  "akis_alarm": {
+   "yigin_toplam": 12,
+   "yuk_yigin": 10,
+   "ort_yigin_s": 16.415200000000002,
+   "en_cok_yigin_s": 18.75,
+   "ort_girdi": 145642.8,
+   "ort_islem_hizi": 8969.074105000753,
+   "lag_ilk": 0,
+   "lag_en_cok": 0,
+   "lag_son": 0,
+   "lag_kesintisiz_artan_son": 0,
+   "lag_seri": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "gecikme_ust_ort_s": 46.1299,
+   "gecikme_ust_en_cok_s": 48.75,
+   "durum_satir_en_cok": 1630447,
+   "durum_bellek_mb_en_cok": 91.824172,
+   "watermark_dusen": 0,
+   "sure_dokumu_ort_s": {
+    "addBatch": 14.73,
+    "commitOffsets": 0.09,
+    "getBatch": 0.0,
+    "latestOffset": 0.06,
+    "queryPlanning": 0.16,
+    "triggerExecution": 15.94,
+    "walCommit": 0.88
+   }
+  },
+  "akis_yavas_yol": {
+   "yigin_toplam": 12,
+   "yuk_yigin": 10,
+   "ort_yigin_s": 17.2424,
+   "en_cok_yigin_s": 20.992,
+   "ort_girdi": 145642.8,
+   "ort_islem_hizi": 8778.473048470334,
+   "lag_ilk": 0,
+   "lag_en_cok": 0,
+   "lag_son": 0,
+   "lag_kesintisiz_artan_son": 0,
+   "lag_seri": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "gecikme_ust_ort_s": 46.873599999999996,
+   "gecikme_ust_en_cok_s": 50.107,
+   "durum_satir_en_cok": 1604193,
+   "durum_bellek_mb_en_cok": 200.302372,
+   "watermark_dusen": 0,
+   "sure_dokumu_ort_s": {
+    "addBatch": 15.34,
+    "commitOffsets": 0.06,
+    "getBatch": 0.0,
+    "latestOffset": 0.02,
+    "queryPlanning": 0.12,
+    "triggerExecution": 16.51,
+    "walCommit": 0.95
+   }
+  },
+  "olaylar": {
+   "yigin_toplam": 12,
+   "yuk_yigin": 10,
+   "ort_yigin_s": 7.3969,
+   "en_cok_yigin_s": 10.494,
+   "ort_girdi": 145640.5,
+   "ort_islem_hizi": 22046.575925338453,
+   "lag_ilk": 0,
+   "lag_en_cok": 0,
+   "lag_son": 0,
+   "lag_kesintisiz_artan_son": 0,
+   "lag_seri": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "gecikme_ust_ort_s": 37.0925,
+   "gecikme_ust_en_cok_s": 40.494,
+   "durum_satir_en_cok": 1598127,
+   "durum_bellek_mb_en_cok": 70.186752,
+   "watermark_dusen": 0,
+   "sure_dokumu_ort_s": {
+    "addBatch": 5.76,
+    "commitOffsets": 0.09,
+    "getBatch": 0.0,
+    "latestOffset": 0.02,
+    "queryPlanning": 0.12,
+    "triggerExecution": 6.97,
+    "walCommit": 0.96
+   }
+  }
+ },
+ "stats": {
+  "bsm461-araclar": {
+   "cpu_en_cok": 47.2,
+   "cpu_ort": 17.35222222222222,
+   "bellek_mib_en_cok": 32.11,
+   "ornek": 27
+  },
+  "bsm461-spark": {
+   "cpu_en_cok": 1033.23,
+   "cpu_ort": 357.3955555555556,
+   "bellek_mib_en_cok": 3454.98,
+   "ornek": 27
+  },
+  "bsm461-kafka": {
+   "cpu_en_cok": 188.37,
+   "cpu_ort": 31.497407407407405,
+   "bellek_mib_en_cok": 760.7,
+   "ornek": 27
+  },
+  "bsm461-s3": {
+   "cpu_en_cok": 126.12,
+   "cpu_ort": 23.072962962962965,
+   "bellek_mib_en_cok": 964.9,
+   "ornek": 27
+  }
+ },
+ "bitti": [],
+ "offset_ornek": 27,
+ "hiz_ort_offs_s": 4992.731012658228,
+ "yuk_s": 301.0,
+ "kirilma_olcutleri": []
+}
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi k2-t1 --ana-bas 2026-12-09T10:36:57Z --ana-bit 2026-12-09T10:41:58Z (ilk ön alarm gecikmesi)
+
+══ Delta tabloları
+akis_alarm: 18514 satır · 20 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 3989 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/k2-t1/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 1598127
+Parquet dosyası (işlem günlüğündeki): 88 adet · toplam 34350726 bayt · ortalama 390349 bayt · en küçük 41710 · en büyük 438688
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 3989 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 1154 · son durumda alarm: 250 · geçici (sonradan alarm=false): 904 · alarm veren farklı yol: 780
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-09 10:40:00|2026-12-09 10:45:00|/urun/419|434  |73      |0.1682|true |on          |2026-12-09 10:40:37.824577|
+|2026-12-09 10:40:00|2026-12-09 10:45:00|/urun/139|429  |76      |0.1772|true |on          |2026-12-09 10:40:37.824577|
+|2026-12-09 10:40:00|2026-12-09 10:45:00|/urun/132|427  |72      |0.1686|true |on          |2026-12-09 10:40:37.824577|
+|2026-12-09 10:40:00|2026-12-09 10:45:00|/urun/476|424  |74      |0.1745|true |on          |2026-12-09 10:40:37.824577|
+|2026-12-09 10:40:00|2026-12-09 10:45:00|/urun/145|418  |77      |0.1842|true |on          |2026-12-09 10:40:37.824577|
+|2026-12-09 10:40:00|2026-12-09 10:45:00|/urun/468|418  |70      |0.1675|true |on          |2026-12-09 10:40:37.824577|
+|2026-12-09 10:40:00|2026-12-09 10:45:00|/urun/92 |416  |70      |0.1683|true |on          |2026-12-09 10:40:37.824577|
+|2026-12-09 10:40:00|2026-12-09 10:45:00|/urun/5  |413  |70      |0.1695|true |on          |2026-12-09 10:40:37.824577|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 1154 · hâlâ on 1154 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+[uretim_sonrasi] ön alarm verilen 920 · hâlâ on 920 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'on': 1154, None: 17360}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 10:30:30 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 2354 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+10:40:00 UTC patlaması → ilk ön alarm yığını 8, Delta yazımı bitti 10:40:48.476000 → 48.5 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 913 · son durumda hâlâ alarm: 153 · geri çekilen: 760
+  bu dakikayı içeren pencerelerden kesinleşen yok
+
+══ ilerleme dosyası · koşu 20261209T103630-d058
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=k2-t1
+ana üretim aralığı (UTC): 10:36:57 – 10:41:58
+
+-- akis_alarm: 12 yığın (11 tanesi girdili)
+girdi satırı toplamı: 1604550 | kirli toplamı: 3179 | tekil toplamı: 1598127 | tekrar olarak düşen: 3244
+mikro-yığın süresi (triggerExecution, girdili): ortalama 16.16 s, en az 13.65 s, en çok 18.75 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 46.13 s, en çok 48.75 s (10 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 16.42 s, en çok 18.75 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 46.40 s, en çok 48.75 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 1598127, watermark ile düşen toplam 0, en çok durum belleği 70215504 bayt
+operatör stateStoreSave: en çok durum satırı 34232, watermark ile düşen toplam 0, en çok durum belleği 21608668 bayt
+son watermark: 2026-12-09T10:30:30.002Z
+foreachBatch süresi: ortalama 12.50 s, en çok 16.72 s
+kesinleştirme UPDATE: 12 yığında, ortalama 1.87 s, en çok 3.33 s, kesinleşen satır toplamı 2354
+
+-- akis_yavas_yol: 12 yığın (11 tanesi girdili)
+girdi satırı toplamı: 1604550 | kirli toplamı: 3179 | tekil toplamı: 1598127 | tekrar olarak düşen: 3244
+mikro-yığın süresi (triggerExecution, girdili): ortalama 17.25 s, en az 14.19 s, en çok 20.99 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 46.87 s, en çok 50.11 s (10 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 17.24 s, en çok 20.99 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 46.83 s, en çok 50.11 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 1598127, watermark ile düşen toplam 0, en çok durum belleği 70153120 bayt
+operatör stateStoreSave: en çok durum satırı 7978, watermark ile düşen toplam 0, en çok durum belleği 130149252 bayt
+son watermark: 2026-12-09T10:30:30.002Z
+foreachBatch süresi: ortalama 15.83 s, en çok 20.23 s
+
+-- olaylar: 12 yığın (11 tanesi girdili)
+girdi satırı toplamı: 1604550 | kirli toplamı: 3179 | tekil toplamı: 1598127 | tekrar olarak düşen: 3244
+mikro-yığın süresi (triggerExecution, girdili): ortalama 7.23 s, en az 3.55 s, en çok 10.49 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 37.09 s, en çok 40.49 s (10 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 7.40 s, en çok 10.49 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 37.26 s, en çok 40.49 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 1598127, watermark ile düşen toplam 0, en çok durum belleği 70186752 bayt
+son watermark: 2026-12-09T10:30:30.000Z
+
+JSON özeti: calisma/p8/k2-t1/kontrol.json
+csv satiri eklendi: /kit/kanit/kirilma-deneyi-tepe.csv
+
+-- TEMİZ DURUMA DÖNÜŞ (2026-12-09T10:43:08Z):
+NAME             STATUS
+bsm461-araclar   Up About an hour
+bsm461-kafka     Up 7 minutes (healthy)
+bsm461-mongo     Exited (0) 42 minutes ago
+bsm461-s3        Up About an hour (healthy)
+bsm461-s3-kur    Exited (0) About an hour ago
+bsm461-spark     Up About an hour
+akış süreci: yok
+================================================================================
+K2 TEPE YÜK · k2-t3 · 6 üretici x --hiz 11000 · 2026-12-09T10:53:42Z
+ortam (başlangıç, yük sonrası): docker compose ps
+NAME             STATUS
+bsm461-araclar   Up About an hour
+bsm461-kafka     Up 17 minutes (healthy)
+bsm461-mongo     Exited (0) 52 minutes ago
+bsm461-s3        Up 2 hours (healthy)
+bsm461-s3-kur    Exited (0) About an hour ago
+bsm461-spark     Up 2 hours
+üreticiler: python araclar/uretici.py --grup G231210008 --sablon log --hiz 11000 --sure 2000 --tohum 1001..1006 (kill -INT ile 301 s sonra durduruldu; 2026-12-09T10:45:33Z - 2026-12-09T10:50:34Z)
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi k2-t3 --ilerleme-dosya calisma/p8/k2-t3/ilerleme.jsonl (varsayılanlar: W=11, tetik 30 s, minPartitions 32, maxOffsetsPerTrigger 1.440.000)
+başlangıç offset: {"web-loglari":{"0":169951,"1":874451,"10":242254,"11":234163,"12":80685,"13":107624,"14":191032,"15":136857,"2":226741,"3":83374,"4":117672,"5":521577,"6":370605,"7":244431,"8":479307,"9":82795}}
+bitiş offset:     {"web-loglari":{"0":1156463,"1":1327328,"10":858229,"11":1035611,"12":490506,"13":597304,"14":587043,"15":653793,"2":806668,"3":502979,"4":589928,"5":2186766,"6":991294,"7":658140,"8":1922286,"9":838321}}
+toplam offset farkı: 11039140 · üretici toplamı (tekrarlar hariç): 11017031 · yük süresi: 301 s
+gerçekleşen hız (offset farkı / yük süresi): 36674 olay/s
+boşaltma: bosaltilamadi: akis_alarm: 1113926 offset eksik; akis_yavas_yol: 1113916 offset eksik   · OOMKilled=false · spark.out Traceback/OOM satırı=0 · sorgu sonlanma: 
+üretici çıktı sonları:
+  [1] ✓ toplam 1.817.308 olay
+  [2] ✓ toplam 1.847.380 olay
+  [3] ✓ toplam 1.826.000 olay
+  [4] ✓ toplam 1.853.903 olay
+  [5] ✓ toplam 1.822.652 olay
+  [6] ✓ toplam 1.849.788 olay
+
+-- ölçüm özeti (JSON; kaynak: ilerleme.jsonl, stats.csv, offs.csv):
+{
+ "sorgu": {
+  "akis_alarm": {
+   "yigin_toplam": 9,
+   "yuk_yigin": 4,
+   "ort_yigin_s": 73.2085,
+   "en_cok_yigin_s": 77.596,
+   "ort_girdi": 1401310.25,
+   "ort_islem_hizi": 19155.59430470511,
+   "lag_ilk": 0,
+   "lag_en_cok": 3993910,
+   "lag_son": 0,
+   "lag_kesintisiz_artan_son": 0,
+   "lag_seri": [
+    0,
+    897257,
+    2163661,
+    3359768,
+    3993910,
+    2553920,
+    1113926,
+    0
+   ],
+   "gecikme_ust_ort_s": 141.6085,
+   "gecikme_ust_en_cok_s": 151.281,
+   "durum_satir_en_cok": 11027177,
+   "durum_bellek_mb_en_cok": 105.92037,
+   "watermark_dusen": 0,
+   "sure_dokumu_ort_s": {
+    "addBatch": 50.54,
+    "commitOffsets": 0.11,
+    "getBatch": 0.0,
+    "latestOffset": 0.08,
+    "queryPlanning": 0.22,
+    "triggerExecution": 51.41,
+    "walCommit": 0.46
+   }
+  },
+  "akis_yavas_yol": {
+   "yigin_toplam": 8,
+   "yuk_yigin": 4,
+   "ort_yigin_s": 80.23475,
+   "en_cok_yigin_s": 104.435,
+   "ort_girdi": 1401311.25,
+   "ort_islem_hizi": 18348.91925238586,
+   "lag_ilk": 0,
+   "lag_en_cok": 5001330,
+   "lag_son": 1113916,
+   "lag_kesintisiz_artan_son": 0,
+   "lag_seri": [
+    0,
+    2226607,
+    3777810,
+    5001330,
+    3993903,
+    2553910,
+    1113916
+   ],
+   "gecikme_ust_ort_s": 143.78900000000002,
+   "gecikme_ust_en_cok_s": 188.532,
+   "durum_satir_en_cok": 9893467,
+   "durum_bellek_mb_en_cok": 210.998016,
+   "watermark_dusen": 0,
+   "sure_dokumu_ort_s": {
+    "addBatch": 55.14,
+    "commitOffsets": 0.1,
+    "getBatch": 0.01,
+    "latestOffset": 0.03,
+    "queryPlanning": 0.16,
+    "triggerExecution": 55.84,
+    "walCommit": 0.39
+   }
+  },
+  "olaylar": {
+   "yigin_toplam": 12,
+   "yuk_yigin": 9,
+   "ort_yigin_s": 31.60966666666667,
+   "en_cok_yigin_s": 43.221,
+   "ort_girdi": 1143542.7777777778,
+   "ort_islem_hizi": 36482.86922188944,
+   "lag_ilk": 0,
+   "lag_en_cok": 80358,
+   "lag_son": 0,
+   "lag_kesintisiz_artan_son": 0,
+   "lag_seri": [
+    0,
+    80358,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "gecikme_ust_ort_s": 61.089777777777776,
+   "gecikme_ust_en_cok_s": 79.163,
+   "durum_satir_en_cok": 10994825,
+   "durum_bellek_mb_en_cok": 88.804744,
+   "watermark_dusen": 0,
+   "sure_dokumu_ort_s": {
+    "addBatch": 25.82,
+    "commitOffsets": 0.21,
+    "getBatch": 0.0,
+    "latestOffset": 0.04,
+    "queryPlanning": 0.16,
+    "triggerExecution": 26.51,
+    "walCommit": 0.28
+   }
+  }
+ },
+ "stats": {
+  "bsm461-araclar": {
+   "cpu_en_cok": 437.7,
+   "cpu_ort": 171.35151515151517,
+   "bellek_mib_en_cok": 107.1,
+   "ornek": 33
+  },
+  "bsm461-spark": {
+   "cpu_en_cok": 1462.23,
+   "cpu_ort": 911.84,
+   "bellek_mib_en_cok": 4098.05,
+   "ornek": 33
+  },
+  "bsm461-kafka": {
+   "cpu_en_cok": 267.59,
+   "cpu_ort": 132.29151515151514,
+   "bellek_mib_en_cok": 919.9,
+   "ornek": 33
+  },
+  "bsm461-s3": {
+   "cpu_en_cok": 179.47,
+   "cpu_ort": 34.093030303030304,
+   "bellek_mib_en_cok": 930.5,
+   "ornek": 33
+  }
+ },
+ "bitti": [],
+ "offset_ornek": 33,
+ "hiz_ort_offs_s": 23114.618336886993,
+ "yuk_s": 301.0,
+ "kirilma_olcutleri": [
+  "i:yigin>30s"
+ ]
+}
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi k2-t3 --ana-bas 2026-12-09T10:45:33Z --ana-bit 2026-12-09T10:50:34Z (ilk ön alarm gecikmesi)
+
+══ Delta tabloları
+akis_alarm: 19841 satır · 20 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 4044 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/k2-t3/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 10994825
+Parquet dosyası (işlem günlüğündeki): 80 adet · toplam 209960683 bayt · ortalama 2624509 bayt · en küçük 1827187 · en büyük 3454450
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 4044 anahtar, uyuşmayan 3033
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 1134 · son durumda alarm: 1030 · geçici (sonradan alarm=false): 104 · alarm veren farklı yol: 983
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol             |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-09 10:50:00|2026-12-09 10:55:00|/giris          |54745|12604   |0.2302|true |on          |2026-12-09 10:52:46.148166|
+|2026-12-09 10:50:00|2026-12-09 10:55:00|/yardim         |54662|12606   |0.2306|true |on          |2026-12-09 10:52:46.148166|
+|2026-12-09 10:50:00|2026-12-09 10:55:00|/urunler        |54451|12574   |0.2309|true |on          |2026-12-09 10:52:46.148166|
+|2026-12-09 10:50:00|2026-12-09 10:55:00|/static/logo.png|54408|12612   |0.2318|true |on          |2026-12-09 10:52:46.148166|
+|2026-12-09 10:50:00|2026-12-09 10:55:00|/               |54399|12582   |0.2313|true |on          |2026-12-09 10:52:46.148166|
+|2026-12-09 10:50:00|2026-12-09 10:55:00|/odeme          |54373|12318   |0.2265|true |on          |2026-12-09 10:52:46.148166|
+|2026-12-09 10:50:00|2026-12-09 10:55:00|/kampanya       |54363|12622   |0.2322|true |on          |2026-12-09 10:52:46.148166|
+|2026-12-09 10:50:00|2026-12-09 10:55:00|/static/app.js  |54277|12580   |0.2318|true |on          |2026-12-09 10:52:46.148166|
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 1134 · hâlâ on 1133 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 1 (önceki yığında ön alarmlı 1, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %100.0
+[uretim_sonrasi] ön alarm verilen 982 · hâlâ on 982 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'on': 1133, None: 18707, 'geri_cekildi': 1}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 10:39:04 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+[52.226s][warning][gc,alloc] Executor task launch worker for task 14.0 in stage 152.0 (TID 506): Retried waiting for GCLocker too often allocating 131074 words
+10:54:38 ERROR Executor: Exception in task 14.0 in stage 152.0 (TID 506)
+java.lang.OutOfMemoryError: Java heap space
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeSorterSpillReader.<init>(UnsafeSorterSpillReader.java:53) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeSorterSpillWriter.getReader(UnsafeSorterSpillWriter.java:159) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.getSortedIterator(UnsafeExternalSorter.java:555) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.UnsafeKVExternalSorter.sortedIterator(UnsafeKVExternalSorter.java:206) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.aggregate.HashAggregateExec.finishAggregate(HashAggregateExec.scala:223) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithKeys_0$(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.Task.run(Task.scala:141) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda$3850/0x00007b36451a2fb0.apply(Unknown Source) ~[?:?]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) [?:?]
+	at java.lang.Thread.run(Thread.java:840) [?:?]
+10:54:38 ERROR Executor: Exception in task 12.0 in stage 152.0 (TID 504)
+java.lang.OutOfMemoryError: Java heap space
+	at java.nio.HeapByteBuffer.<init>(HeapByteBuffer.java:64) ~[?:?]
+	at java.nio.ByteBuffer.allocate(ByteBuffer.java:363) ~[?:?]
+	at org.apache.spark.io.ReadAheadInputStream.<init>(ReadAheadInputStream.java:106) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeSorterSpillReader.<init>(UnsafeSorterSpillReader.java:77) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeSorterSpillWriter.getReader(UnsafeSorterSpillWriter.java:159) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.getSortedIterator(UnsafeExternalSorter.java:555) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.UnsafeKVExternalSorter.sortedIterator(UnsafeKVExternalSorter.java:206) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.aggregate.HashAggregateExec.finishAggregate(HashAggregateExec.scala:223) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithKeys_0$(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.Task.run(Task.scala:141) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda$3850/0x00007b36451a2fb0.apply(Unknown Source) ~[?:?]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) [?:?]
+	at java.lang.Thread.run(Thread.java:840) [?:?]
+10:54:38 ERROR SparkUncaughtExceptionHandler: Uncaught exception in thread Thread[Executor task launch worker for task 12.0 in stage 152.0 (TID 504),5,main]
+java.lang.OutOfMemoryError: Java heap space
+	at java.nio.HeapByteBuffer.<init>(HeapByteBuffer.java:64) ~[?:?]
+	at java.nio.ByteBuffer.allocate(ByteBuffer.java:363) ~[?:?]
+	at org.apache.spark.io.ReadAheadInputStream.<init>(ReadAheadInputStream.java:106) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeSorterSpillReader.<init>(UnsafeSorterSpillReader.java:77) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeSorterSpillWriter.getReader(UnsafeSorterSpillWriter.java:159) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.getSortedIterator(UnsafeExternalSorter.java:555) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.UnsafeKVExternalSorter.sortedIterator(UnsafeKVExternalSorter.java:206) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.aggregate.HashAggregateExec.finishAggregate(HashAggregateExec.scala:223) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithKeys_0$(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.Task.run(Task.scala:141) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda$3850/0x00007b36451a2fb0.apply(Unknown Source) ~[?:?]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) [?:?]
+	at java.lang.Thread.run(Thread.java:840) [?:?]
+10:54:38 ERROR SparkUncaughtExceptionHandler: [Container in shutdown] Uncaught exception in thread Thread[Executor task launch worker for task 14.0 in stage 152.0 (TID 506),5,main]
+java.lang.OutOfMemoryError: Java heap space
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeSorterSpillReader.<init>(UnsafeSorterSpillReader.java:53) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeSorterSpillWriter.getReader(UnsafeSorterSpillWriter.java:159) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.getSortedIterator(UnsafeExternalSorter.java:555) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.UnsafeKVExternalSorter.sortedIterator(UnsafeKVExternalSorter.java:206) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.aggregate.HashAggregateExec.finishAggregate(HashAggregateExec.scala:223) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithKeys_0$(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.scheduler.Task.run(Task.scala:141) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda$3850/0x00007b36451a2fb0.apply(Unknown Source) ~[?:?]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) [?:?]
+	at java.lang.Thread.run(Thread.java:840) [?:?]
+10:54:38 ERROR TaskSetManager: Task 14 in stage 152.0 failed 1 times; aborting job
+Traceback (most recent call last):
+  File "/kit/is/akis_kontrol.py", line 404, in <module>
+    main()
+  File "/kit/is/akis_kontrol.py", line 394, in main
+    sonuc["tablolar"] = tablo_kontrol(spark, kayitlar, y, ana)
+  File "/kit/is/akis_kontrol.py", line 283, in tablo_kontrol
+    | ~F.col("hata_5xx").eqNullSafe(F.col("hata_p"))).count())
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/dataframe.py", line 1240, in count
+  File "/opt/spark/python/lib/py4j-0.10.9.0-src.zip/py4j/java_gateway.py", line 1322, in __call__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+  File "/opt/spark/python/lib/py4j-0.10.9.0-src.zip/py4j/protocol.py", line 326, in get_return_value
+py4j.protocol.Py4JJavaError: An error occurred while calling o877.count.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 14 in stage 152.0 failed 1 times, most recent failure: Lost task 14.0 in stage 152.0 (TID 506) (66b0aeeaaabe executor driver): java.lang.OutOfMemoryError: Java heap space
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeSorterSpillReader.<init>(UnsafeSorterSpillReader.java:53)
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeSorterSpillWriter.getReader(UnsafeSorterSpillWriter.java:159)
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.getSortedIterator(UnsafeExternalSorter.java:555)
+	at org.apache.spark.sql.execution.UnsafeKVExternalSorter.sortedIterator(UnsafeKVExternalSorter.java:206)
+	at org.apache.spark.sql.execution.aggregate.HashAggregateExec.finishAggregate(HashAggregateExec.scala:223)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda$3850/0x00007b36451a2fb0.apply(Unknown Source)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2792)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2791)
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2791)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1247)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3060)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2994)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2983)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeSorterSpillReader.<init>(UnsafeSorterSpillReader.java:53)
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeSorterSpillWriter.getReader(UnsafeSorterSpillWriter.java:159)
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.getSortedIterator(UnsafeExternalSorter.java:555)
+	at org.apache.spark.sql.execution.UnsafeKVExternalSorter.sortedIterator(UnsafeKVExternalSorter.java:206)
+	at org.apache.spark.sql.execution.aggregate.HashAggregateExec.finishAggregate(HashAggregateExec.scala:223)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda$3850/0x00007b36451a2fb0.apply(Unknown Source)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+
+csv satiri eklendi: /kit/kanit/kirilma-deneyi-tepe.csv
+
+-- TEMİZ DURUMA DÖNÜŞ (2026-12-09T10:54:39Z):
+NAME             STATUS
+bsm461-araclar   Up About an hour
+bsm461-kafka     Up 18 minutes (healthy)
+bsm461-mongo     Exited (0) 53 minutes ago
+bsm461-s3        Up 2 hours (healthy)
+bsm461-s3-kur    Exited (0) About an hour ago
+bsm461-spark     Up 2 hours
+akış süreci: yok
+================================================================================
+K2 TEPE YÜK · k2-t2 · 3 üretici x --hiz 10000 · 2026-12-09T11:01:19Z
+ortam (başlangıç, yük sonrası): docker compose ps
+NAME             STATUS
+bsm461-araclar   Up About an hour
+bsm461-kafka     Up 25 minutes (healthy)
+bsm461-mongo     Exited (0) About an hour ago
+bsm461-s3        Up 2 hours (healthy)
+bsm461-s3-kur    Exited (0) About an hour ago
+bsm461-spark     Up 2 hours
+üreticiler: python araclar/uretici.py --grup G231210008 --sablon log --hiz 10000 --sure 2000 --tohum 1001..1003 (kill -INT ile 302 s sonra durduruldu; 2026-12-09T10:55:32Z - 2026-12-09T11:00:33Z)
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi k2-t2 --ilerleme-dosya calisma/p8/k2-t2/ilerleme.jsonl (varsayılanlar: W=11, tetik 30 s, minPartitions 32, maxOffsetsPerTrigger 1.440.000)
+başlangıç offset: {"web-loglari":{"0":1156463,"1":1327328,"10":858229,"11":1035611,"12":490506,"13":597304,"14":587043,"15":653793,"2":806668,"3":502979,"4":589928,"5":2186766,"6":991294,"7":658140,"8":1922286,"9":838321}}
+bitiş offset:     {"web-loglari":{"0":1295706,"1":1451723,"10":1211017,"11":1513330,"12":672219,"13":990472,"14":808646,"15":908915,"2":1172187,"3":602457,"4":760771,"5":3435935,"6":1476647,"7":881959,"8":2065504,"9":1540375}}
+toplam offset farkı: 5585204 · üretici toplamı (tekrarlar hariç): 5573971 · yük süresi: 302 s
+gerçekleşen hız (offset farkı / yük süresi): 18494 olay/s
+boşaltma: bosaltildi 33 s · OOMKilled=false · spark.out Traceback/OOM satırı=0 · sorgu sonlanma: 
+üretici çıktı sonları:
+  [1] ✓ toplam 1.860.000 olay
+  [2] ✓ toplam 1.850.000 olay
+  [3] ✓ toplam 1.863.971 olay
+
+-- ölçüm özeti (JSON; kaynak: ilerleme.jsonl, stats.csv, offs.csv):
+{
+ "sorgu": {
+  "akis_alarm": {
+   "yigin_toplam": 12,
+   "yuk_yigin": 9,
+   "ort_yigin_s": 29.643777777777775,
+   "en_cok_yigin_s": 37.723,
+   "ort_girdi": 565875.1111111111,
+   "ort_islem_hizi": 19433.125202295378,
+   "lag_ilk": 0,
+   "lag_en_cok": 0,
+   "lag_son": 0,
+   "lag_kesintisiz_artan_son": 0,
+   "lag_seri": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "gecikme_ust_ort_s": 59.824999999999996,
+   "gecikme_ust_en_cok_s": 73.482,
+   "durum_satir_en_cok": 5595004,
+   "durum_bellek_mb_en_cok": 98.268471,
+   "watermark_dusen": 0,
+   "sure_dokumu_ort_s": {
+    "addBatch": 24.65,
+    "commitOffsets": 0.11,
+    "getBatch": 0.0,
+    "latestOffset": 0.06,
+    "queryPlanning": 0.29,
+    "triggerExecution": 25.77,
+    "walCommit": 0.64
+   }
+  },
+  "akis_yavas_yol": {
+   "yigin_toplam": 12,
+   "yuk_yigin": 9,
+   "ort_yigin_s": 32.379888888888885,
+   "en_cok_yigin_s": 44.7,
+   "ort_girdi": 597869.4444444445,
+   "ort_islem_hizi": 18726.084535719434,
+   "lag_ilk": 0,
+   "lag_en_cok": 0,
+   "lag_son": 0,
+   "lag_kesintisiz_artan_son": 0,
+   "lag_seri": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "gecikme_ust_ort_s": 62.272,
+   "gecikme_ust_en_cok_s": 75.931,
+   "durum_satir_en_cok": 5570740,
+   "durum_bellek_mb_en_cok": 199.49192,
+   "watermark_dusen": 0,
+   "sure_dokumu_ort_s": {
+    "addBatch": 26.95,
+    "commitOffsets": 0.07,
+    "getBatch": 0.0,
+    "latestOffset": 0.02,
+    "queryPlanning": 0.11,
+    "triggerExecution": 27.33,
+    "walCommit": 0.16
+   }
+  },
+  "olaylar": {
+   "yigin_toplam": 12,
+   "yuk_yigin": 10,
+   "ort_yigin_s": 14.0151,
+   "en_cok_yigin_s": 19.813,
+   "ort_girdi": 552340.3,
+   "ort_islem_hizi": 40326.7053185041,
+   "lag_ilk": 0,
+   "lag_en_cok": 0,
+   "lag_son": 0,
+   "lag_kesintisiz_artan_son": 0,
+   "lag_seri": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "gecikme_ust_ort_s": 42.6241,
+   "gecikme_ust_en_cok_s": 45.515,
+   "durum_satir_en_cok": 5562652,
+   "durum_bellek_mb_en_cok": 78.194616,
+   "watermark_dusen": 0,
+   "sure_dokumu_ort_s": {
+    "addBatch": 11.93,
+    "commitOffsets": 0.13,
+    "getBatch": 0.0,
+    "latestOffset": 0.03,
+    "queryPlanning": 0.13,
+    "triggerExecution": 12.53,
+    "walCommit": 0.3
+   }
+  }
+ },
+ "stats": {
+  "bsm461-araclar": {
+   "cpu_en_cok": 262.7,
+   "cpu_ort": 101.7308,
+   "bellek_mib_en_cok": 107.0,
+   "ornek": 25
+  },
+  "bsm461-spark": {
+   "cpu_en_cok": 1301.43,
+   "cpu_ort": 745.0488,
+   "bellek_mib_en_cok": 4133.89,
+   "ornek": 25
+  },
+  "bsm461-kafka": {
+   "cpu_en_cok": 229.74,
+   "cpu_ort": 61.6088,
+   "bellek_mib_en_cok": 717.5,
+   "ornek": 25
+  },
+  "bsm461-s3": {
+   "cpu_en_cok": 168.01,
+   "cpu_ort": 36.2004,
+   "bellek_mib_en_cok": 1327.1,
+   "ornek": 25
+  }
+ },
+ "bitti": [],
+ "offset_ornek": 25,
+ "hiz_ort_offs_s": 16651.590909090908,
+ "yuk_s": 302.0,
+ "kirilma_olcutleri": [
+  "i:yigin>30s"
+ ]
+}
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi k2-t2 --ana-bas 2026-12-09T10:55:32Z --ana-bit 2026-12-09T11:00:33Z (ilk ön alarm gecikmesi)
+
+══ Delta tabloları
+akis_alarm: 19654 satır · 20 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 4044 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/k2-t2/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 5562652
+Parquet dosyası (işlem günlüğündeki): 88 adet · toplam 111671083 bayt · ortalama 1268990 bayt · en küçük 187351 · en büyük 1485818
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 4044 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 1117 · son durumda alarm: 1016 · geçici (sonradan alarm=false): 101 · alarm veren farklı yol: 944
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol           |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-09 11:00:00|2026-12-09 11:05:00|/             |26094|6016    |0.2306|true |on          |2026-12-09 11:00:26.340512|
+|2026-12-09 11:00:00|2026-12-09 11:05:00|/kampanya     |26091|5986    |0.2294|true |on          |2026-12-09 11:00:26.340512|
+|2026-12-09 11:00:00|2026-12-09 11:05:00|/odeme        |26026|5794    |0.2226|true |on          |2026-12-09 11:00:26.340512|
+|2026-12-09 11:00:00|2026-12-09 11:05:00|/urunler      |25998|5933    |0.2282|true |on          |2026-12-09 11:00:26.340512|
+|2026-12-09 11:00:00|2026-12-09 11:05:00|/yardim       |25952|6051    |0.2332|true |on          |2026-12-09 11:00:26.340512|
+|2026-12-09 11:00:00|2026-12-09 11:05:00|/sepet        |25941|6024    |0.2322|true |on          |2026-12-09 11:00:26.340512|
+|2026-12-09 11:00:00|2026-12-09 11:05:00|/static/app.js|25892|5989    |0.2313|true |on          |2026-12-09 11:00:26.340512|
+|2026-12-09 11:00:00|2026-12-09 11:05:00|/giris        |25862|5870    |0.227 |true |on          |2026-12-09 11:00:26.340512|
++-------------------+-------------------+--------------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 1117 · hâlâ on 1116 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 1 (önceki yığında ön alarmlı 1, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %100.0
+[uretim_sonrasi] ön alarm verilen 943 · hâlâ on 943 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'on': 1116, None: 18537, 'geri_cekildi': 1}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 10:49:33 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 3478 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+11:00:00 UTC patlaması → ilk ön alarm yığını 9, Delta yazımı bitti 11:00:43.396000 → 43.4 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 942 · son durumda hâlâ alarm: 942 · geri çekilen: 0
+  bu dakikayı içeren pencerelerden kesinleşen yok
+
+══ ilerleme dosyası · koşu 20261209T105452-c227
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=k2-t2
+ana üretim aralığı (UTC): 10:55:32 – 11:00:33
+
+-- akis_alarm: 12 yığın (10 tanesi girdili)
+girdi satırı toplamı: 5585204 | kirli toplamı: 11334 | tekil toplamı: 5562652 | tekrar olarak düşen: 11218
+mikro-yığın süresi (triggerExecution, girdili): ortalama 28.95 s, en az 22.68 s, en çok 37.72 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 59.82 s, en çok 73.48 s (9 yığın çifti)
+ANA ÜRETİM yığın süresi: 9 yığın, ortalama 29.64 s, en çok 37.72 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 59.75 s, en çok 73.48 s (8 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 5562652, watermark ile düşen toplam 0, en çok durum belleği 78204328 bayt
+operatör stateStoreSave: en çok durum satırı 34374, watermark ile düşen toplam 0, en çok durum belleği 20087607 bayt
+son watermark: 2026-12-09T10:49:33.605Z
+foreachBatch süresi: ortalama 23.25 s, en çok 30.71 s
+kesinleştirme UPDATE: 12 yığında, ortalama 3.40 s, en çok 8.61 s, kesinleşen satır toplamı 3478
+
+-- akis_yavas_yol: 12 yığın (10 tanesi girdili)
+girdi satırı toplamı: 5585204 | kirli toplamı: 11334 | tekil toplamı: 5562652 | tekrar olarak düşen: 11218
+mikro-yığın süresi (triggerExecution, girdili): ortalama 31.37 s, en az 22.30 s, en çok 44.70 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 62.27 s, en çok 75.93 s (9 yığın çifti)
+ANA ÜRETİM yığın süresi: 9 yığın, ortalama 32.38 s, en çok 44.70 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 63.56 s, en çok 75.93 s (8 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 5562652, watermark ile düşen toplam 0, en çok durum belleği 78155756 bayt
+operatör stateStoreSave: en çok durum satırı 8088, watermark ile düşen toplam 0, en çok durum belleği 122103664 bayt
+son watermark: 2026-12-09T10:49:33.605Z
+foreachBatch süresi: ortalama 30.79 s, en çok 42.52 s
+
+-- olaylar: 12 yığın (11 tanesi girdili)
+girdi satırı toplamı: 5585204 | kirli toplamı: 11334 | tekil toplamı: 5562652 | tekrar olarak düşen: 11218
+mikro-yığın süresi (triggerExecution, girdili): ortalama 13.28 s, en az 5.90 s, en çok 19.81 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 42.62 s, en çok 45.52 s (10 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 14.02 s, en çok 19.81 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 43.37 s, en çok 45.52 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 5562652, watermark ile düşen toplam 0, en çok durum belleği 78194616 bayt
+son watermark: 2026-12-09T10:49:30.020Z
+
+JSON özeti: calisma/p8/k2-t2/kontrol.json
+csv satiri eklendi: /kit/kanit/kirilma-deneyi-tepe.csv
+
+-- TEMİZ DURUMA DÖNÜŞ (2026-12-09T11:02:09Z):
+NAME             STATUS
+bsm461-araclar   Up About an hour
+bsm461-kafka     Up 26 minutes (healthy)
+bsm461-mongo     Exited (0) About an hour ago
+bsm461-s3        Up 2 hours (healthy)
+bsm461-s3-kur    Exited (0) About an hour ago
+bsm461-spark     Up 2 hours
+akış süreci: yok
+silindi tablolar/akis_deney/k2-t1/: 87 nesne
+silindi islenmis/akis_deney/k2-t1/: 100 nesne
+silindi islenmis/_checkpoint/akis_deney/k2-t1/: 1294 nesne
+silindi tablolar/akis_deney/k2-t3/: 60 nesne
+silindi islenmis/akis_deney/k2-t3/: 92 nesne
+silindi islenmis/_checkpoint/akis_deney/k2-t3/: 1016 nesne
+silindi tablolar/akis_deney/k2-t2/: 81 nesne
+silindi islenmis/akis_deney/k2-t2/: 100 nesne
+silindi islenmis/_checkpoint/akis_deney/k2-t2/: 1235 nesne
+
+== K2 sonu temiz duruma dönüş (2026-12-09T11:02:18Z)
+NAME             STATUS
+bsm461-araclar   Up About an hour
+bsm461-kafka     Up 26 minutes (healthy)
+bsm461-mongo     Exited (0) About an hour ago
+bsm461-s3        Up 2 hours (healthy)
+bsm461-s3-kur    Exited (0) About an hour ago
+bsm461-spark     Up 2 hours
+NAME             CPU %     MEM USAGE / LIMIT
+bsm461-araclar   0.00%     34.23MiB / 7.637GiB
+bsm461-spark     0.00%     1.512GiB / 7.637GiB
+bsm461-kafka     44.83%    656.7MiB / 7.637GiB
+bsm461-s3        0.41%     1018MiB / 7.637GiB
+
+== k2-t1b: k2-t1 gerçekleşen hızı 6.000'in altında kaldığı için 2 üretici ile yinelendi ==
+================================================================================
+K2 TEPE YÜK · k2-t1b · 2 üretici x --hiz 4300 · 2026-12-09T11:11:25Z
+ortam (başlangıç, yük sonrası): docker compose ps
+NAME             STATUS
+bsm461-araclar   Up 2 hours
+bsm461-kafka     Up 35 minutes (healthy)
+bsm461-mongo     Exited (0) About an hour ago
+bsm461-s3        Up 2 hours (healthy)
+bsm461-s3-kur    Exited (0) 2 hours ago
+bsm461-spark     Up 2 hours
+üreticiler: python araclar/uretici.py --grup G231210008 --sablon log --hiz 4300 --sure 2000 --tohum 1001..1002 (kill -INT ile 301 s sonra durduruldu; 2026-12-09T11:05:32Z - 2026-12-09T11:10:33Z)
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi k2-t1b --ilerleme-dosya calisma/p8/k2-t1b/ilerleme.jsonl (varsayılanlar: W=11, tetik 30 s, minPartitions 32, maxOffsetsPerTrigger 1.440.000)
+başlangıç offset: {"web-loglari":{"0":1295706,"1":1451723,"10":1211017,"11":1513330,"12":672219,"13":990472,"14":808646,"15":908915,"2":1172187,"3":602457,"4":760771,"5":3435935,"6":1476647,"7":881959,"8":2065504,"9":1540375}}
+bitiş offset:     {"web-loglari":{"0":1355188,"1":1499522,"10":1331304,"11":1760320,"12":714507,"13":1082279,"14":909754,"15":1003181,"2":1329017,"3":637265,"4":823995,"5":4132379,"6":1714770,"7":986109,"8":2128745,"9":1594308}}
+toplam offset farkı: 2214780 · üretici toplamı (tekrarlar hariç): 2210263 · yük süresi: 301 s
+gerçekleşen hız (offset farkı / yük süresi): 7358 olay/s
+boşaltma: bosaltildi 36 s · OOMKilled=false · spark.out Traceback/OOM satırı=0 · sorgu sonlanma: 
+üretici çıktı sonları:
+  [1] ✓ toplam 1.105.100 olay
+  [2] ✓ toplam 1.105.163 olay
+
+-- ölçüm özeti (JSON; kaynak: ilerleme.jsonl, stats.csv, offs.csv):
+{
+ "sorgu": {
+  "akis_alarm": {
+   "yigin_toplam": 12,
+   "yuk_yigin": 10,
+   "ort_yigin_s": 17.9837,
+   "en_cok_yigin_s": 20.734,
+   "ort_girdi": 219748.2,
+   "ort_islem_hizi": 12448.625556899991,
+   "lag_ilk": 0,
+   "lag_en_cok": 0,
+   "lag_son": 0,
+   "lag_kesintisiz_artan_son": 0,
+   "lag_seri": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "gecikme_ust_ort_s": 47.0809,
+   "gecikme_ust_en_cok_s": 50.733,
+   "durum_satir_en_cok": 2238207,
+   "durum_bellek_mb_en_cok": 93.822682,
+   "watermark_dusen": 0,
+   "sure_dokumu_ort_s": {
+    "addBatch": 15.56,
+    "commitOffsets": 0.1,
+    "getBatch": 0.0,
+    "latestOffset": 0.06,
+    "queryPlanning": 0.19,
+    "triggerExecution": 16.79,
+    "walCommit": 0.88
+   }
+  },
+  "akis_yavas_yol": {
+   "yigin_toplam": 12,
+   "yuk_yigin": 10,
+   "ort_yigin_s": 18.5535,
+   "en_cok_yigin_s": 24.822,
+   "ort_girdi": 219748.2,
+   "ort_islem_hizi": 12060.173971605882,
+   "lag_ilk": 0,
+   "lag_en_cok": 0,
+   "lag_son": 0,
+   "lag_kesintisiz_artan_son": 0,
+   "lag_seri": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "gecikme_ust_ort_s": 47.4539,
+   "gecikme_ust_en_cok_s": 50.492,
+   "durum_satir_en_cok": 2213943,
+   "durum_bellek_mb_en_cok": 194.057032,
+   "watermark_dusen": 0,
+   "sure_dokumu_ort_s": {
+    "addBatch": 16.04,
+    "commitOffsets": 0.08,
+    "getBatch": 0.01,
+    "latestOffset": 0.11,
+    "queryPlanning": 0.17,
+    "triggerExecution": 17.46,
+    "walCommit": 1.05
+   }
+  },
+  "olaylar": {
+   "yigin_toplam": 12,
+   "yuk_yigin": 10,
+   "ort_yigin_s": 8.4581,
+   "en_cok_yigin_s": 18.493,
+   "ort_girdi": 219748.2,
+   "ort_islem_hizi": 29402.16076611802,
+   "lag_ilk": 0,
+   "lag_en_cok": 0,
+   "lag_son": 0,
+   "lag_kesintisiz_artan_son": 0,
+   "lag_seri": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "gecikme_ust_ort_s": 36.9636,
+   "gecikme_ust_en_cok_s": 39.648,
+   "durum_satir_en_cok": 2205855,
+   "durum_bellek_mb_en_cok": 71.434928,
+   "watermark_dusen": 0,
+   "sure_dokumu_ort_s": {
+    "addBatch": 6.72,
+    "commitOffsets": 0.12,
+    "getBatch": 0.0,
+    "latestOffset": 0.02,
+    "queryPlanning": 0.09,
+    "triggerExecution": 7.73,
+    "walCommit": 0.77
+   }
+  }
+ },
+ "stats": {
+  "bsm461-araclar": {
+   "cpu_en_cok": 67.15,
+   "cpu_ort": 24.592758620689658,
+   "bellek_mib_en_cok": 56.75,
+   "ornek": 29
+  },
+  "bsm461-spark": {
+   "cpu_en_cok": 1350.42,
+   "cpu_ort": 543.4641379310344,
+   "bellek_mib_en_cok": 4409.34,
+   "ornek": 29
+  },
+  "bsm461-kafka": {
+   "cpu_en_cok": 232.77,
+   "cpu_ort": 41.504482758620696,
+   "bellek_mib_en_cok": 745.4,
+   "ornek": 29
+  },
+  "bsm461-s3": {
+   "cpu_en_cok": 210.69,
+   "cpu_ort": 31.861724137931034,
+   "bellek_mib_en_cok": 1042.43,
+   "ornek": 29
+  }
+ },
+ "bitti": [],
+ "offset_ornek": 29,
+ "hiz_ort_offs_s": 6457.008849557522,
+ "yuk_s": 301.0,
+ "kirilma_olcutleri": []
+}
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi k2-t1b --ana-bas 2026-12-09T11:05:32Z --ana-bit 2026-12-09T11:10:33Z (ilk ön alarm gecikmesi)
+
+══ Delta tabloları
+akis_alarm: 19179 satır · 20 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 4044 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/k2-t1b/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 2205855
+Parquet dosyası (işlem günlüğündeki): 88 adet · toplam 45933373 bayt · ortalama 521970 bayt · en küçük 56542 · en büyük 594424
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 4044 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 713 · son durumda alarm: 582 · geçici (sonradan alarm=false): 131 · alarm veren farklı yol: 572
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol             |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-09 11:10:00|2026-12-09 11:15:00|/urunler        |10425|2421    |0.2322|true |on          |2026-12-09 11:10:42.367106|
+|2026-12-09 11:10:00|2026-12-09 11:15:00|/giris          |10407|2336    |0.2245|true |on          |2026-12-09 11:10:42.367106|
+|2026-12-09 11:10:00|2026-12-09 11:15:00|/api/arama      |10380|2469    |0.2379|true |on          |2026-12-09 11:10:42.367106|
+|2026-12-09 11:10:00|2026-12-09 11:15:00|/static/logo.png|10362|2407    |0.2323|true |on          |2026-12-09 11:10:42.367106|
+|2026-12-09 11:10:00|2026-12-09 11:15:00|/yardim         |10344|2287    |0.2211|true |on          |2026-12-09 11:10:42.367106|
+|2026-12-09 11:10:00|2026-12-09 11:15:00|/hesabim        |10338|2368    |0.2291|true |on          |2026-12-09 11:10:42.367106|
+|2026-12-09 11:10:00|2026-12-09 11:15:00|/kampanya       |10272|2311    |0.225 |true |on          |2026-12-09 11:10:42.367106|
+|2026-12-09 11:10:00|2026-12-09 11:15:00|/odeme          |10186|2345    |0.2302|true |on          |2026-12-09 11:10:42.367106|
++-------------------+-------------------+----------------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 713 · hâlâ on 712 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 1 (önceki yığında ön alarmlı 1, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %100.0
+[uretim_sonrasi] ön alarm verilen 579 · hâlâ on 579 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'on': 712, None: 18466, 'geri_cekildi': 1}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 10:59:29 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 3003 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+11:10:00 UTC patlaması → ilk ön alarm yığını 10, Delta yazımı bitti 11:10:49.326000 → 49.3 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 567 · son durumda hâlâ alarm: 563 · geri çekilen: 4
+  bu dakikayı içeren pencerelerden kesinleşen yok
+
+══ ilerleme dosyası · koşu 20261209T110258-f263
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=k2-t1b
+ana üretim aralığı (UTC): 11:05:32 – 11:10:33
+
+-- akis_alarm: 12 yığın (11 tanesi girdili)
+girdi satırı toplamı: 2214780 | kirli toplamı: 4413 | tekil toplamı: 2205855 | tekrar olarak düşen: 4512
+mikro-yığın süresi (triggerExecution, girdili): ortalama 17.41 s, en az 11.67 s, en çok 20.73 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 47.08 s, en çok 50.73 s (10 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 17.98 s, en çok 20.73 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 47.68 s, en çok 50.73 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 2205855, watermark ile düşen toplam 0, en çok durum belleği 71445120 bayt
+operatör stateStoreSave: en çok durum satırı 34358, watermark ile düşen toplam 0, en çok durum belleği 22385770 bayt
+son watermark: 2026-12-09T10:59:29.661Z
+foreachBatch süresi: ortalama 13.51 s, en çok 20.02 s
+kesinleştirme UPDATE: 12 yığında, ortalama 2.04 s, en çok 3.29 s, kesinleşen satır toplamı 3003
+
+-- akis_yavas_yol: 12 yığın (11 tanesi girdili)
+girdi satırı toplamı: 2214780 | kirli toplamı: 4413 | tekil toplamı: 2205855 | tekrar olarak düşen: 4512
+mikro-yığın süresi (triggerExecution, girdili): ortalama 18.12 s, en az 13.83 s, en çok 24.82 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 47.45 s, en çok 50.49 s (10 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 18.55 s, en çok 24.82 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 47.86 s, en çok 50.49 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 2205855, watermark ile düşen toplam 0, en çok durum belleği 71436448 bayt
+operatör stateStoreSave: en çok durum satırı 8088, watermark ile düşen toplam 0, en çok durum belleği 122620584 bayt
+son watermark: 2026-12-09T10:59:29.661Z
+foreachBatch süresi: ortalama 16.41 s, en çok 21.39 s
+
+-- olaylar: 12 yığın (11 tanesi girdili)
+girdi satırı toplamı: 2214780 | kirli toplamı: 4413 | tekil toplamı: 2205855 | tekrar olarak düşen: 4512
+mikro-yığın süresi (triggerExecution, girdili): ortalama 8.01 s, en az 3.55 s, en çok 18.49 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 36.96 s, en çok 39.65 s (10 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 8.46 s, en çok 18.49 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 37.34 s, en çok 39.65 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 2205855, watermark ile düşen toplam 0, en çok durum belleği 71434928 bayt
+son watermark: 2026-12-09T10:59:29.661Z
+
+JSON özeti: calisma/p8/k2-t1b/kontrol.json
+csv satiri eklendi: /kit/kanit/kirilma-deneyi-tepe.csv
+
+-- TEMİZ DURUMA DÖNÜŞ (2026-12-09T11:12:05Z):
+NAME             STATUS
+bsm461-araclar   Up 2 hours
+bsm461-kafka     Up 36 minutes (healthy)
+bsm461-mongo     Exited (0) About an hour ago
+bsm461-s3        Up 2 hours (healthy)
+bsm461-s3-kur    Exited (0) 2 hours ago
+bsm461-spark     Up 2 hours
+akış süreci: yok
+silindi tablolar/akis_deney/k2-t1b/: 87 nesne
+silindi islenmis/akis_deney/k2-t1b/: 100 nesne
+silindi islenmis/_checkpoint/akis_deney/k2-t1b/: 1296 nesne

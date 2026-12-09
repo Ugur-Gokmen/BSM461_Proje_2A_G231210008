@@ -49,6 +49,10 @@ def main():
     ap.add_argument("--bitis-offset", required=True)
     ap.add_argument("--gonderildi", type=int, default=None, help="üreticinin bildirdiği toplam (karşılaştırma)")
     ap.add_argument("--json", default=None)
+    ap.add_argument("--alarm-dogruluk", action="store_true",
+                    help="Kafka yer gerçeğinden 5/1 dk (pencere, yol) alarmı ile akis_alarm.alarm son değerini karşılaştır")
+    ap.add_argument("--esik", type=float, default=0.166667, help="--alarm-dogruluk: 5xx oranı eşiği")
+    ap.add_argument("--min-istek", type=int, default=30, help="--alarm-dogruluk: alarm için en az istek")
     a = ap.parse_args()
     def yukle(deger):    # '@dosya' ya da satır içi JSON
         return json.load(open(deger[1:], encoding="utf-8")) if deger.startswith("@") else json.loads(deger)
@@ -114,6 +118,18 @@ def main():
                          .filter(~F.col("istek").eqNullSafe(F.col("istek_g"))
                                  | ~F.col("hata_5xx").eqNullSafe(F.col("hata_g"))).count())
 
+    alarm_sonuc = {}
+    if a.alarm_dogruluk:
+        # Yer gerçeği alarmı: tekil temiz olaylardan (geç gelenler dahil, watermark'a bakılmadan) hesaplanır.
+        gercek_alarm = gercek.withColumn("g_alarm", (F.col("istek_g") >= a.min_istek) & (F.col("hata_g") / F.col("istek_g") > a.esik))
+        tablo_alarm = (birlestir(lambda y: spark.read.format("delta").load(y["alarm"]).select(*anahtar, "alarm"))
+                       .groupBy(*anahtar).agg(F.max(F.col("alarm").cast("int")).alias("t_alarm")))
+        j = gercek_alarm.join(tablo_alarm, anahtar, "full_outer")
+        g = F.coalesce(F.col("g_alarm"), F.lit(False))
+        t = F.coalesce(F.col("t_alarm") == 1, F.lit(False))
+        alarm_sonuc = {"alarm_gercek": j.filter(g).count(), "alarm_tabloda": j.filter(t).count(),
+                       "alarm_dogru": j.filter(g & t).count(), "alarm_kacan": j.filter(g & ~t).count(),
+                       "alarm_yanlis": j.filter(~g & t).count()}
     sonuc = {"offset_farki": farki, "okunan_mesaj": okunan, "farkli_ham_mesaj": farkli_ham,
              "gonderildi_uretici": a.gonderildi, "kirli": kirli, "temiz": n_temiz, "tekil_temiz": tekil_temiz,
              "akista_yazilan": akista, "kacan": kacan,
@@ -121,6 +137,7 @@ def main():
              "kayip": kayip, "ayni_offset_tekrari": ayni_offset, "uretici_tekrari_sizan": sizan,
              "tekrar_sayisi": ayni_offset + sizan, "aralik_disi": aralik_disi, "diskteki_satir": diskteki,
              "gunluk_disi_satir": diskteki - akista, "s1_gercek_uyumsuz": s1_gercek_uyumsuz}
+    sonuc.update(alarm_sonuc)
     print("══ referans (Kafka toplu okuma, akıştan bağımsız)")
     for k, v in sonuc.items():
         print(f"{k}={v}")

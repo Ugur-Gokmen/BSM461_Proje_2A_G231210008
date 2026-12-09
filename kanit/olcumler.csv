@@ -200,3 +200,84 @@ Z8,restart_deneyi,R5 kayip,0,,,,olay,2026-12-08,Kisi2; uretici 200/s; kesinti ~1
 Z8,restart_deneyi,R5 tekrar_sayisi,0,,,,satir,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9 dosya sink yazarken
 Z8,restart_deneyi,R5 s1_uyumsuz,0,,,,anahtar,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9 dosya sink yazarken
 Z8,restart_deneyi,R5 yetim_dosyadaki_satir,5232,,,,satir,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9 dosya sink yazarken; 7 yetim dosya; kaynak kanit/restart-deneyi.log
+Z11,kirilma_kafka,kafka_erisilemez_sure,146.1,,,,s,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu
+Z11,kirilma_kafka,spark_ilk_hata_gecikmesi,62,,,,s,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu; saniye cozunurluklu log damgasi (yaklasik)
+Z11,kirilma_kafka,kendiliginden_toparlanma,0,,,,evet=1,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu; Kafka donunce akis suruyor ve olu kaldi; elle yeniden baslatma gerekti
+Z11,kirilma_kafka,toparlanma_kafka_donusunden,260.0,,,,s,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu; ayni checkpoint ile yeniden baslatma; hedef offsete ulasan ilk yigin
+Z11,kirilma_kafka,toparlanma_yeniden_baslatmadan,74.7,,,,s,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu; ayni checkpoint ile yeniden baslatma; hedef offsete ulasan ilk yigin
+Z11,kirilma_kafka,ilk_on_alarm_gecikmesi,376.1,,,,s,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu; kart siniri 120 s
+Z11,kirilma_kafka,kayip_olay,0,,,,olay,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu; uretici 76400 ve farkli ham mesaj 76400
+Z11,kirilma_kafka,tekrar_olay,149,,,,olay,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu; ureticinin kendi tekrar orani 0.002
+Z11,kirilma_kafka,k1b_uretici_toplam,4000,4000,4000,4000,olay,2026-12-09,Kisi2; Kafka kapaliyken uretici 200/s 20 s; kaynak kanit/kirilma-deneyi-kafka.log; 3 tekrar
+Z11,kirilma_kafka,k1b_kafkada_gorulen,0,0,0,0,olay,2026-12-09,Kisi2; Kafka kapaliyken uretici 200/s 20 s; kaynak kanit/kirilma-deneyi-kafka.log; 3 tekrar
+Z11,kirilma_kafka,k1b_kaybolan,4000,4000,4000,4000,olay,2026-12-09,Kisi2; Kafka kapaliyken uretici 200/s 20 s; kaynak kanit/kirilma-deneyi-kafka.log; 3 tekrar; cikis kodu 0 ve toplam satiri basildi
+Z11,kirilma_kafka,k1b_cikis_kodu,0,0,0,0,kod,2026-12-09,Kisi2; Kafka kapaliyken uretici 200/s 20 s; kaynak kanit/kirilma-deneyi-kafka.log; 3 tekrar
+Z11,kirilma_gecveri,gonderilen,60000,,,,olay,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,kacan_olay,5496,,,,olay,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,kacan_yuzde,9.1799,,,,%,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,dropped_by_watermark_dedupe,5503,,,,satir,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,s1_uyumsuz_anahtar,5310,,,,anahtar,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu; pencere ve yol sayisi yer gercegine esit degil; kaynak log
+Z11,kirilma_gecveri,alarm_kacan,0,,,,alarm,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu; yer gercegi 12 alarm tabloda 12
+Z11,kirilma_gecveri,alarm_yanlis,0,,,,alarm,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,ilk_on_alarm_gecikmesi,43.2,,,,s,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,s1_ort_yigin_suresi,12.02,,,,s,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,durum_satir_olaylar,54374,,,,satir,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,durum_bellek_olaylar,10.62,,,,MB,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 gerceklesen_hiz,5331,,,,olay/s,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; offset farki / yuk suresi
+Z11,kirilma_tepe,k2-t1 s1_ort_yigin,16.42,,,,s,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 s1_en_cok_yigin,18.75,,,,s,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 s2_ort_yigin,17.24,,,,s,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 olaylar_ort_yigin,7.40,,,,s,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 lag_en_cok,0,,,,offset,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t1 gecikme_ust_en_cok,48.75,,,,s,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t1 ilk_on_alarm_kontrol,48.5,,,,s,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; Delta yazimi bitti tanimi
+Z11,kirilma_tepe,k2-t1 durum_satir_s1,1630447,,,,satir,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 durum_bellek_s1,91.82,,,,MB,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 spark_cpu_en_cok,1033,,,,%,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; 16 cekirdek = 1600
+Z11,kirilma_tepe,k2-t1 spark_bellek_en_cok,3455,,,,MiB,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 kafka_cpu_en_cok,188,,,,%,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 oomkilled,0,,,,evet=1,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 gerceklesen_hiz,36675,,,,olay/s,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; offset farki / yuk suresi
+Z11,kirilma_tepe,k2-t3 s1_ort_yigin,73.21,,,,s,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 s1_en_cok_yigin,77.60,,,,s,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 s2_ort_yigin,80.23,,,,s,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 olaylar_ort_yigin,31.61,,,,s,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 lag_en_cok,3993910,,,,offset,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t3 gecikme_ust_en_cok,151.28,,,,s,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t3 durum_satir_s1,11027177,,,,satir,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 durum_bellek_s1,105.92,,,,MB,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 spark_cpu_en_cok,1462,,,,%,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; 16 cekirdek = 1600
+Z11,kirilma_tepe,k2-t3 spark_bellek_en_cok,4098,,,,MiB,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 kafka_cpu_en_cok,268,,,,%,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 oomkilled,0,,,,evet=1,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 gerceklesen_hiz,18494,,,,olay/s,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; offset farki / yuk suresi
+Z11,kirilma_tepe,k2-t2 s1_ort_yigin,29.64,,,,s,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 s1_en_cok_yigin,37.72,,,,s,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 s2_ort_yigin,32.38,,,,s,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 olaylar_ort_yigin,14.02,,,,s,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 lag_en_cok,0,,,,offset,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t2 gecikme_ust_en_cok,73.48,,,,s,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t2 ilk_on_alarm_kontrol,43.4,,,,s,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; Delta yazimi bitti tanimi
+Z11,kirilma_tepe,k2-t2 durum_satir_s1,5595004,,,,satir,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 durum_bellek_s1,98.27,,,,MB,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 spark_cpu_en_cok,1301,,,,%,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; 16 cekirdek = 1600
+Z11,kirilma_tepe,k2-t2 spark_bellek_en_cok,4134,,,,MiB,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 kafka_cpu_en_cok,230,,,,%,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 oomkilled,0,,,,evet=1,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b gerceklesen_hiz,7358,,,,olay/s,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; offset farki / yuk suresi
+Z11,kirilma_tepe,k2-t1b s1_ort_yigin,17.98,,,,s,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b s1_en_cok_yigin,20.73,,,,s,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b s2_ort_yigin,18.55,,,,s,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b olaylar_ort_yigin,8.46,,,,s,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b lag_en_cok,0,,,,offset,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t1b gecikme_ust_en_cok,50.73,,,,s,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t1b ilk_on_alarm_kontrol,49.3,,,,s,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; Delta yazimi bitti tanimi
+Z11,kirilma_tepe,k2-t1b durum_satir_s1,2238207,,,,satir,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b durum_bellek_s1,93.82,,,,MB,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b spark_cpu_en_cok,1350,,,,%,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; 16 cekirdek = 1600
+Z11,kirilma_tepe,k2-t1b spark_bellek_en_cok,4409,,,,MiB,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b kafka_cpu_en_cok,233,,,,%,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b oomkilled,0,,,,evet=1,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 ilk_on_alarm_damga,37.8,,,,s,2026-12-09,Kisi2; ilk_alarm.py ile Delta kopyasi; alarm satirina damgalanan ilk_alarm_zamani; patlama dakikasi basindan; kaynak kanit/kirilma-deneyi-tepe-ilk-alarm.txt; tek kosu
+Z11,kirilma_tepe,k2-t2 ilk_on_alarm_damga,26.3,,,,s,2026-12-09,Kisi2; ilk_alarm.py ile Delta kopyasi; alarm satirina damgalanan ilk_alarm_zamani; patlama dakikasi basindan; kaynak kanit/kirilma-deneyi-tepe-ilk-alarm.txt; tek kosu
+Z11,kirilma_tepe,k2-t3 ilk_on_alarm_damga,166.1,,,,s,2026-12-09,Kisi2; ilk_alarm.py ile Delta kopyasi; alarm satirina damgalanan ilk_alarm_zamani; patlama dakikasi basindan; kaynak kanit/kirilma-deneyi-tepe-ilk-alarm.txt; tek kosu
