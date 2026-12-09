@@ -1,0 +1,15 @@
+=== Z2 Parquet Projection & Predicate Pushdown Giriş Baytı Ölçümü ===
+Hedef tablo : s3a://islenmis/log_parquet/ (112 zstd dosya, toplam 45.27 MB, is/toplu_is.py çıktısı)
+Toplam kayıt: 2,988,046 (14 günlük temiz veri)
+İlgili plan : kanit/explain-1.txt ((1) Scan parquet: ReadSchema & PushedFilters)
+
+1) Tek sütun budamalı sayım (pq.select("*").filter(col("ajan").isNotNull()).count()):
+[SELECT *] count=2,988,046 sure=9.051s inputMB=1.852 inputRec=2,988,046
+
+2) Tablo 5.1 referans sorgusu — 3 sütun (durum >= 400, yol, sure_ms):
+   pq.filter(col("durum") >= 400).groupBy("yol").agg(count("*"), avg("sure_ms")).collect()
+[PUSHDOWN 3-sutun] grup=1011 sure=6.362s inputMB=14.001 inputRec=2,988,046
+
+Özet:
+- 45.27 MB toplam Parquet boyutunun yalnızca 14.001 MB (%30.9) kadarı okunmuştur (%69.1 ReadSchema I/O kazancı).
+- inputRec=2,988,046 değeri, durum >= 400 filtresinin rastgele dağılımlı veride tüm satır gruplarında eşleşmesi nedeniyle row-group skipping yerine sütun budamasının (projection pushdown) baskın kazanç sağladığını doğrulamaktadır.

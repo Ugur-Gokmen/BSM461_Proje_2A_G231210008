@@ -93,3 +93,4 @@ Z11,es_bellek,4x5000_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 256 MB; 100
 Z11,es_bellek,8x10000_belge_s,13366.2,15069.5,14019.8,14151.8,belge/s,2026-12-06,heap 256 MB; 1000000 belge/tur
 Z11,es_bellek,8x10000_sorgu_p99,408.342,357.689,375.680,380.571,ms,2026-12-06,heap 256 MB; 1000000 belge/tur; yazarken servis sorgusu
 Z11,es_bellek,8x10000_basarisiz_yazim,310000,250000,280000,280000.0,belge,2026-12-06,heap 256 MB; 1000000 belge/tur; 429 ApiError x840000
+Z2,pushdown_giris_bayt,uc_sutun_durum_ge_400,14.001,,,14.001,MB,2026-12-08,"45.27 MB (112 dosya) log_parquet uzerinde 2988046 kayit tarandi; ReadSchema kazanci %69.1"
