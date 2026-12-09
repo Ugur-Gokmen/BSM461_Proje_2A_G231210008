@@ -281,3 +281,10 @@ Z11,kirilma_tepe,k2-t1b oomkilled,0,,,,evet=1,2026-12-09,Kisi2; 2 uretici x 4300
 Z11,kirilma_tepe,k2-t1 ilk_on_alarm_damga,37.8,,,,s,2026-12-09,Kisi2; ilk_alarm.py ile Delta kopyasi; alarm satirina damgalanan ilk_alarm_zamani; patlama dakikasi basindan; kaynak kanit/kirilma-deneyi-tepe-ilk-alarm.txt; tek kosu
 Z11,kirilma_tepe,k2-t2 ilk_on_alarm_damga,26.3,,,,s,2026-12-09,Kisi2; ilk_alarm.py ile Delta kopyasi; alarm satirina damgalanan ilk_alarm_zamani; patlama dakikasi basindan; kaynak kanit/kirilma-deneyi-tepe-ilk-alarm.txt; tek kosu
 Z11,kirilma_tepe,k2-t3 ilk_on_alarm_damga,166.1,,,,s,2026-12-09,Kisi2; ilk_alarm.py ile Delta kopyasi; alarm satirina damgalanan ilk_alarm_zamani; patlama dakikasi basindan; kaynak kanit/kirilma-deneyi-tepe-ilk-alarm.txt; tek kosu
+Z8,buyuk_patlama,ilk_on_alarm_yazim_sonu,42.4,,,,s,2026-12-09,Kisi2; patlama TR 20:00 (UTC 17:00:00) baslangicindan ilk on alarmli yiginin Delta yazimi bitene kadar; 200 olay/s; kaynak kanit/akis-buyuk-patlama.log; tek kosu
+Z8,buyuk_patlama,ilk_on_alarm_damga,35.5,,,,s,2026-12-09,Kisi2; alarm satirina damgalanan ilk_alarm_zamani; patlama baslangicindan; kaynak kanit/akis-buyuk-patlama.log; tek kosu
+Z8,buyuk_patlama,alarm_veren_yol,511,,,,adet,2026-12-09,Kisi2; patlama icinde (pencere baslangici 17:00-17:15 UTC) on alarm veren farkli yol; kaynak kanit/akis-buyuk-patlama.log; tek kosu
+Z8,buyuk_patlama,on_alarm_pencere_yol,7540,,,,adet,2026-12-09,Kisi2; patlama icinde on alarm veren (pencere yol) satiri; kaynak kanit/akis-buyuk-patlama.log; tek kosu
+Z8,buyuk_patlama,on_alarm_kesin,7456,,,,adet,2026-12-09,Kisi2; on alarmin kesin alarma donusen kismi; hepsi once on alarm olarak gorundu; kaynak kanit/akis-buyuk-patlama.log; tek kosu
+Z8,buyuk_patlama,on_alarm_geri_cekilen,84,,,,adet,2026-12-09,Kisi2; on alarmin geri cekilen kismi (83 tanesi 17:14 penceresi: bes dakikalik pencerede tek patlama dakikasi); kaynak kanit/akis-buyuk-patlama.log; tek kosu
+Z8,buyuk_patlama,kesinlesme_gecikmesi,728.6,,,,s,2026-12-09,Kisi2; kesinlesme_zamani eksi pencere_bitis; en az 727 en cok 731; W=11 dk; kaynak kanit/akis-buyuk-patlama.log; tek kosu

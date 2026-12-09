@@ -273,6 +273,28 @@ Soru (yönerge Adım 11.5–11.6): iş yarıda durup yeniden başlayınca olay k
 
 Docker'da OOM yok (`OOMKilled=false`). `bsm461-spark` için örneklenen en yüksek kullanım 3,325 GiB (sınır 7,637 GiB). s3 koşusunda bir kez Parquet yazıcısının heap payı uyarısı (`MemoryManager`) çıktı. `--driver-memory` değiştirilmedi.
 
+## Büyük patlama testi
+
+Amaç: günde bir kez gelen büyük 5xx patlamasının (TR 20:00–20:15, UTC 17:00–17:15; durum 500/503 olayların %80'i) akışta canlı yakalanması. Koşu: 9 Aralık 2026, tek koşu, 200 olay/s (UTC 16:54:45–17:30:01), ardından 10 olay/s kuyruk (17:37:42'ye kadar), W=11 dk, eşik 0,166667, tetik 30 s, etiket `buyuk-patlama`. Ham çıktı: `kanit/akis-buyuk-patlama.log`; ölçüm betiği `is/akis_patlama_olcum.py`; ekran görüntüleri `kanit/akis-buyuk-patlama-1.png` (TR ~20:03) ve `-2.png` (TR ~20:10).
+
+| ölçüt | değer |
+|---|---|
+| Patlama başlangıcından ilk ön alarmın damgasına (`ilk_alarm_zamani`) | 35,5 s |
+| Patlama başlangıcından ilk ön alarmlı yığının Delta yazımının bitişine | 42,4 s (yığın 12) |
+| Patlama içinde ön alarm veren (pencere, yol) | 7.540 |
+| Alarm veren farklı yol | 511 |
+| Kesin alarma dönüşen | 7.456 |
+| Geri çekilen | 84 (83'ü 17:14 penceresi, 1'i 17:13 penceresi) |
+| Kesinleşme gecikmesi (`kesinlesme_zamani − pencere_bitis`) | ortalama 728,6 s; en az 727, en çok 731 |
+
+Yorum:
+- Senaryo kartındaki uyarı süresi en geç 120 s; ön alarm 42,4 s içinde tabloya yazıldı (tek koşu). Bu süre bir tetik aralığı (30 s) ile yığın süresini (bu koşuda ortalama 11,8 s) içerir. Ön alarm kesin değildir: kesinleşme W=11 dk beklemesi nedeniyle pencere bitişinden yaklaşık 12 dk sonra olur.
+- Ön alarmların hepsi (7.456) kesinleşmeden önce görüldü; aynı yığında doğrudan kesinleşen yok.
+- Geri çekilmeler büyük çoğunlukla patlamanın son dakikasındaki pencerede: 5 dakikalık kayan pencere 17:14–17:19, yalnızca bir patlama dakikası içerir; ilk yığında oran yüksek, sonraki dakikaların normal trafiği oranı düşürür. Aynı pencerede /sepet (0,2043) ve /urunler (0,1951) eşik üstünde kalıp kesinleşti.
+- Patlama dışı (17:15 sonrası başlayan pencereler; 17:20 ve 17:30 küçük patlamaları dahil) 2.104 ön alarmlı satırın 154'ü geri çekildi, 13'ü akış durduğunda hâlâ "ön" idi (kesinleşmemiş pencereler).
+- Açık nokta: son kontrolde "kesinleşmiş ama bitişi > watermark" 1.010 çıktı (0 beklenir). Yığın 85'in ilerleme kaydı yok ve tablodaki en büyük kesinleşmiş bitiş 17:25:00; olası neden SIGTERM'in yığın 85'in kesinleştirme UPDATE'i ile commit'i arasına düşmesi (doğrulanmadı). Patlama pencerelerini etkilemez.
+- Sınır: tek koşu; 200 olay/s'de ölçüldü, 6.000 / 48.000 olay/s'de değil.
+
 ## Açık noktalar
 
 - P5 tamamlandı: W=11 ile 200 olay/s'de kayıp 0, W=2 ile %9,4 (kart) ve %18,6 (0,30); `numRowsDroppedByWatermark` operatör düzeyinde ölçüldü. Kalanlar: W için ara değerler (2 ile 11 arası, 51 s altı) ve W=2 için tekrarlı koşular ölçülmedi.
