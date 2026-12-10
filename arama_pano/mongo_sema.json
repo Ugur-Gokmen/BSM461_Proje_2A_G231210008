@@ -25,6 +25,8 @@
             "hata_orani":        {"bsonType": ["double", "int"], "minimum": 0, "maximum": 1},
             "esik":              {"bsonType": ["double", "int"], "minimum": 0, "maximum": 1},
             "alarm_durumu":      {"enum": ["ALARM", "NORMAL"]},
+            "alarm_asamasi":     {"enum": ["on", "kesin", "geri_cekildi", null]},
+            "kesinlesme_zamani": {"bsonType": ["date", "null"]},
             "parti_id":          {"bsonType": ["int", "long", "null"]},
             "yazilma_zamani":    {"bsonType": "date"}
           }
