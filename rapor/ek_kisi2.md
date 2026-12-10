@@ -31,7 +31,7 @@ Doğrudan ölçüm: 14:50:00 patlamasını içeren pencerelerde ilk alarm 41,4 s
 
 ## EK.3 W=2 dk koşularında durum ve düşen satır — Bölüm 8.3'e ek
 
-W büyüdükçe tekilleştirme durumu büyüdü: en çok 46.797 satır / 19.206.496 bayt (W=2) ve 65.282 satır / 54.773.648 bayt (W=11). `numRowsDroppedByWatermark` tekilleştirme operatöründe W=2'de 5.921 ve 11.697, toplulaştırma operatöründe 8 koşuda da 0. Düşen sayı ham satırı sayar ve kaçan olaydan 13 ve 21 fazladır (geç olayların tekrar gönderimleriyle uyumlu, doğrulanmadı).
+W büyüdükçe tekilleştirme durumu büyüdü: en çok 46.797 satır / 19.206.496 bayt (W=2) ve 65.282 satır / 54.773.648 bayt (W=11). `numRowsDroppedByWatermark` tekilleştirme operatöründe W=2'de 5.921 ve 11.697, toplulaştırma operatöründe ilk 8 koşuda 0 (W=2 için 3'er tekrar koşuldu; ek 4 koşuda bu operatör sayısı ayrıca çıkarılmadı). Düşen sayılar ilk W=2 koşularına aittir (3 tekrarda 5.921–5.925 ve 11.697–11.713). Düşen sayı ham satırı sayar ve kaçan olaydan 13 ve 21 fazladır (ilk koşular) (geç olayların tekrar gönderimleriyle uyumlu, doğrulanmadı).
 
 ## EK.4 Küçük dosya sorunu (Z4)
 
@@ -55,7 +55,7 @@ Kaynak: `kanit/akis-esik-hesabi.log`. Olay saati pencerelerinin %29,651'i, norma
 
 ## EK.7 Z11 K2 kademeleri — Bölüm 11'e ek
 
-Tablo EK.4 — Tepe yük koşuları (tek koşu; `kanit/kirilma-deneyi-tepe.csv`)
+Tablo EK.4 — Tepe yük koşuları (`k2-t1` ve `k2-t2` tek koşu; `k2-t1b` ve `k2-t3` için ilk koşu gösterilir, 3 tekrar aşağıdadır; `kanit/kirilma-deneyi-tepe.csv`)
 
 | koşu | gerçekleşen hız | S1 yığın ort. | S2 yığın ort. | gecikme üst sınırı en çok | lag en çok |
 |---|---|---|---|---|---|
@@ -63,5 +63,16 @@ Tablo EK.4 — Tepe yük koşuları (tek koşu; `kanit/kirilma-deneyi-tepe.csv`)
 | k2-t1b | 7.358 olay/s | 17,98 s | 18,55 s | 50,73 s | 0 |
 | k2-t2 | 18.494 olay/s | 29,64 s | 32,38 s | 73,48 s | 0 |
 | k2-t3 | 36.675 olay/s | 73,21 s | 80,23 s | 151,28 s | 3.993.910 |
+
+Tablo EK.4b — `k2-t1b` ve `k2-t3`, 3 tekrar (ilk / -2 / -3; tohumlar 1001+n / 2001+n / 3001+n)
+
+| ölçü | `k2-t1b` | ort. | `k2-t3` | ort. |
+|---|---|---|---|---|
+| gerçekleşen hız (olay/s) | 7.358 / 7.555 / 7.562 | 7.492 | 36.675 / 41.556 / 41.393 | 39.875 |
+| S1 yığın ort. (s) | 17,98 / 15,01 / 15,39 | 16,13 | 73,21 / 58,27 / 59,03 | 63,50 |
+| lag en çok (offset) | 0 / 0 / 0 | 0 | 3.993.910 / 3.910.893 / 3.889.779 | 3.931.527 |
+| gecikme üst sınırı en çok (s) | 50,73 / 49,27 / 47,85 | 49,28 | 151,28 / 131,38 / 127,32 | 136,66 |
+
+`minPartitions` 0 ↔ 32 (aynı yük ve tohumlar, sıra mp0 → mp32): S1 ortalama yığın 60,53 s ↔ 61,90 s, gerçekleşen hız 40.729 ↔ 40.438 olay/s; ayırt edilebilir fark yok (kaynak: `kanit/kirilma-deneyi-tepe.csv`).
 
 Durum boyutu yük süresince yalnızca büyüdü (`k2-t3`: 10.994.825 satır, 88,8 MB tekilleştirme); kırılma durum belleğinden değil işlem hızından geldi.
