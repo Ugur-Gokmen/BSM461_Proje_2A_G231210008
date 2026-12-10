@@ -315,3 +315,529 @@ bsm461-spark     Up About an hour
 Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
 Topic: web-loglari	TopicId: CYyj-ks7RVC3GZDCvsoOWw	PartitionCount: 16	ReplicationFactor: 1	Configs: 
 	Topic: web-loglari	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+
+================================================================================
+# EK ÖLÇÜMLER (feat/kisi2-ek-olcumler) · aktarım tarihi 2026-12-11
+# Önceki bölümler değişmedi; aşağıdakiler ek koşuların ham günlüğüdür.
+================================================================================
+================================================================================
+K1 KAFKA DÜĞÜM KAYBI · k1-2 · başlangıç 2026-12-10T19:34:25Z · ortam: docker compose ps (başlangıç):
+NAME             STATUS
+bsm461-araclar   Up 4 hours
+bsm461-es        Exited (143) 2 hours ago
+bsm461-kafka     Up 2 hours (healthy)
+bsm461-kibana    Exited (0) 2 hours ago
+bsm461-mongo     Exited (0) 2 hours ago
+bsm461-s3        Up 5 hours (healthy)
+bsm461-s3-kur    Exited (0) 5 hours ago
+bsm461-spark     Up 5 hours
+komut (akış): spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi k1-2 --ilerleme-dosya deney_cikti/p8/k1-2/ilerleme.jsonl
+ev: kesinti_bas=2026-12-10T19:39:30.462Z kesinti_bit=2026-12-10T19:39:33.392Z start=2026-12-10T19:41:33.686Z tcp=2026-12-10T19:41:49.450Z offset_yaniti=2026-12-10T19:41:51.376Z restart=2026-12-10T19:44:58.085Z
+uretici başlangıç=2026-12-10T19:36:32.650Z bitiş=2026-12-10T19:42:51.890Z çıkış_kodu=0 gönderilen=75400
+başlangıç offset: {"web-loglari":{"0":3595417,"1":2851534,"10":2771239,"11":3606649,"12":1656750,"13":2210369,"14":1843299,"15":2182872,"2":2637526,"3":1593593,"4":1916911,"5":7857640,"6":3141520,"7":1998330,"8":5515168,"9":3296207}}
+bitiş offset:     {"web-loglari":{"0":3599294,"1":2876141,"10":2776112,"11":3610618,"12":1658182,"13":2212931,"14":1846993,"15":2184547,"2":2638302,"3":1595127,"4":1919646,"5":7858832,"6":3144067,"7":2004928,"8":5527728,"9":3297122}}
+toplam offset farkı: 75546
+kendiliğinden toparlanma: hayir · akış süreci ölü (izleme sonu): evet · OOMKilled: false
+
+-- üretici çıktısı (ilk 12 ve son 12 satır, IP maskeli):
+%4|1796931571.404|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 178057ms in state UP)
+%3|1796931571.406|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.20.0.0:29092 failed: Connection refused (after 1ms in state CONNECT)
+%3|1796931571.638|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.20.0.0:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+%3|1796931582.974|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 7841ms in state CONNECT)
+%3|1796931605.612|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3965ms in state CONNECT, 3 identical error(s) suppressed)
+%3|1796931635.613|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3968ms in state CONNECT, 3 identical error(s) suppressed)
+%3|1796931671.659|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3973ms in state CONNECT, 4 identical error(s) suppressed)
+%3|1796931695.714|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.20.0.0:29092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796931704.924|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.20.0.0:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~200 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+  2.000 olay gönderildi
+...
+  54.000 olay gönderildi
+  56.000 olay gönderildi
+  58.000 olay gönderildi
+  60.000 olay gönderildi
+  62.000 olay gönderildi
+  64.000 olay gönderildi
+  66.000 olay gönderildi
+  68.000 olay gönderildi
+  70.000 olay gönderildi
+  72.000 olay gönderildi
+  74.000 olay gönderildi
+✓ toplam 75.400 olay
+
+-- üretici stderr satır sayıları: toplam 49 · hata/uyarı (%3| %4| %5|): 9 · en sık türler:
+      9 FAIL
+
+-- Spark kesinti anı çıktısı 1 (durdurmadan ~55 s sonra, son 25 satır):
+koşu 20261210T193431-9589 · çıktı=s3 · watermark=11 dk · tetik=30 s · eşik=0.166667 · min_istek=30 · minPartitions=32 · maxOffsetsPerTrigger=1440000
+yollar: {'alarm': 's3a://tablolar/akis_deney/k1-2/akis_alarm', 'yol': 's3a://tablolar/akis_deney/k1-2/akis_yol_gecikme', 'yavas': 's3a://tablolar/akis_deney/k1-2/akis_yavas_yol', 'olay': 's3a://islenmis/akis_deney/k1-2/log/', 'kok': 's3a://islenmis/_checkpoint/akis_deney/k1-2/'}
+19:34:38 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+19:34:39 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+19:34:39 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+
+-- Spark kesinti anı çıktısı 2 (başlatmadan hemen önce, son 40 satır):
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:729) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:729) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) [scala-library-2.12.18.jar:?]
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211) [spark-sql_2.12-3.5.3.jar:3.5.3]
+Caused by: py4j.Py4JNetworkException: Error while sending a command: c
+p1
+call
+ro2294
+L6
+e
+
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:253) ~[py4j-0.10.9.0.jar:?]
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384) ~[py4j-0.10.9.0.jar:?]
+	... 33 more
+Caused by: py4j.Py4JException: Received empty command
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:236) ~[py4j-0.10.9.0.jar:?]
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384) ~[py4j-0.10.9.0.jar:?]
+	... 33 more
+
+-- Spark spark-1.out: ERROR/WARN/Exception satır sayıları ve ilk/son örnekler:
+18
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: describeTopics
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: describeTopics
+org.apache.kafka.common.KafkaException: Failed to create new KafkaAdminClient
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+org.apache.kafka.common.KafkaException: Failed to create new KafkaAdminClient
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+19:41:06 ERROR MicroBatchExecution: Query olaylar [id = 6c0a51be-e82d-4d69-a1a1-bad5d583de35, runId = 91dab5af-6df6-4238-95b7-b1766c94b56f] terminated with error
+org.apache.kafka.common.KafkaException: Failed to create new KafkaAdminClient
+...
+19:41:06 ERROR MicroBatchExecution: Query akis_alarm [id = 146ad598-02ca-40d3-8df6-c56dbad27818, runId = aaabae21-baa8-4e22-9731-02d4707a7565] terminated with error
+py4j.Py4JException: Error while sending a command.
+Caused by: py4j.Py4JNetworkException: Error while sending a command: c
+Caused by: py4j.Py4JException: Received empty command
+
+-- spark-2.out (yeniden başlatma) Traceback/OOM: 0
+
+-- zaman çizelgesi (JSONL):
+akis_alarm: yigin toplam=9 kesinti oncesi=6 kesinti icinde=0 sonrasi=3 en uzun yigin arasi bosluk=355.0 s
+  kesinti oncesi son yigin: batch=5 bitis=2026-12-10T19:39:12.445000+00:00 girdi=6010
+  kesinti sonrasi ilk yigin: batch=6 baslangic=2026-12-10T19:45:07.436Z girdi=6014
+akis_yavas_yol: yigin toplam=9 kesinti oncesi=6 kesinti icinde=0 sonrasi=3 en uzun yigin arasi bosluk=354.8 s
+  kesinti oncesi son yigin: batch=5 bitis=2026-12-10T19:39:12.921000+00:00 girdi=6010
+  kesinti sonrasi ilk yigin: batch=6 baslangic=2026-12-10T19:45:07.733Z girdi=6014
+olaylar: yigin toplam=9 kesinti oncesi=7 kesinti icinde=0 sonrasi=2 en uzun yigin arasi bosluk=335.9 s
+  kesinti oncesi son yigin: batch=6 bitis=2026-12-10T19:39:32.307000+00:00 girdi=6014
+  kesinti sonrasi ilk yigin: batch=7 baslangic=2026-12-10T19:45:08.240Z girdi=40282
+sorgu sonlandi: yazildi=2026-12-10T19:41:06.455Z hata=org.apache.kafka.common.KafkaException: Failed to create new KafkaAdminClient
+	at org.apache.kafka.clients.admin.KafkaAdminClient.createInternal(KafkaAdminClient.java:551)
+	at org.apache.kafka.clients.admin.Admin.create(Admin.java:144)
+	at org.apache.spark.sql.kafka010.ConsumerStrategy.createAdmin(C
+-- toparlanma (P6 tanımı: referans an → Kafka başına (BIT) ulaşan ilk S1 yığını bitişi):
+referans: Kafka offset yanıtı 2026-12-10T19:41:51.376Z
+ilk_yigin_hedefe_ulasti batch=7 bitis=2026-12-10T19:45:43.475000+00:00 sure_s=232.1
+referans: yeniden başlatma komutu 2026-12-10T19:44:58.085Z
+ilk_yigin_hedefe_ulasti batch=7 bitis=2026-12-10T19:45:43.475000+00:00 sure_s=45.4
+
+-- referans (yer gerçeği): spark-submit is/akis_referans.py --deney-etiketi k1-2 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 75400
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=75546
+okunan_mesaj=75546
+farkli_ham_mesaj=75400
+gonderildi_uretici=75400
+kirli=148
+temiz=75398
+tekil_temiz=75252
+akista_yazilan=75252
+kacan=0
+kacan_yuzde=0.0
+kayip=0
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=75252
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=0
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi k1-2 --ana-bas 2026-12-10T19:36:32.650Z --ana-bit 2026-12-10T19:42:51.890Z
+
+══ Delta tabloları
+akis_alarm: 15055 satır · 21 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 3055 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/k1-2/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 75252
+Parquet dosyası (işlem günlüğündeki): 56 adet · toplam 1971561 bayt · ortalama 35206 bayt · en küçük 19443 · en büyük 117967
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 3055 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 56 · son durumda alarm: 55 · geçici (sonradan alarm=false): 1 · alarm veren farklı yol: 31
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-10 19:37:00|2026-12-10 19:42:00|/urun/85 |50   |9       |0.18  |true |on          |2026-12-10 19:45:38.644655|
+|2026-12-10 19:38:00|2026-12-10 19:43:00|/urun/391|49   |9       |0.1837|true |on          |2026-12-10 19:45:38.644655|
+|2026-12-10 19:36:00|2026-12-10 19:41:00|/urun/85 |48   |9       |0.1875|true |on          |2026-12-10 19:45:38.644655|
+|2026-12-10 19:38:00|2026-12-10 19:43:00|/urun/36 |46   |8       |0.1739|true |on          |2026-12-10 19:45:38.644655|
+|2026-12-10 19:36:00|2026-12-10 19:41:00|/urun/8  |45   |8       |0.1778|true |on          |2026-12-10 19:45:38.644655|
+|2026-12-10 19:38:00|2026-12-10 19:43:00|/urun/281|45   |8       |0.1778|true |on          |2026-12-10 19:45:38.644655|
+|2026-12-10 19:39:00|2026-12-10 19:44:00|/urun/391|42   |8       |0.1905|true |on          |2026-12-10 19:45:38.644655|
+|2026-12-10 19:39:00|2026-12-10 19:44:00|/urun/472|41   |7       |0.1707|true |on          |2026-12-10 19:45:38.644655|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 56 · hâlâ on 56 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+[uretim_sonrasi] ön alarm verilen 56 · hâlâ on 56 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'on': 56, None: 14999}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 19:31:51 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 1151 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+19:40:00 UTC patlaması → ilk ön alarm yığını 7, Delta yazımı bitti 19:45:43.414000 → 343.4 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 54 · son durumda hâlâ alarm: 54 · geri çekilen: 0
+  bu dakikayı içeren pencerelerden kesinleşen yok
+
+══ ilerleme dosyası · koşu 20261210T194503-8061
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=k1-2
+ana üretim aralığı (UTC): 19:36:32 – 19:42:51
+
+-- akis_alarm: 3 yığın (2 tanesi girdili)
+girdi satırı toplamı: 46296 | kirli toplamı: 83 | tekil toplamı: 46117 | tekrar olarak düşen: 96
+mikro-yığın süresi (triggerExecution, girdili): ortalama 18.02 s, en az 10.87 s, en çok 25.16 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 36.04 s, en çok 36.04 s (1 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 75252, watermark ile düşen toplam 0, en çok durum belleği 7425016 bayt
+operatör stateStoreSave: en çok durum satırı 29926, watermark ile düşen toplam 0, en çok durum belleği 3894344 bayt
+son watermark: 2026-12-10T19:31:51.235Z
+foreachBatch süresi: ortalama 14.09 s, en çok 20.22 s
+kesinleştirme UPDATE: 3 yığında, ortalama 2.76 s, en çok 3.16 s, kesinleşen satır toplamı 1139
+
+-- akis_yavas_yol: 3 yığın (2 tanesi girdili)
+girdi satırı toplamı: 46296 | kirli toplamı: 83 | tekil toplamı: 46117 | tekrar olarak düşen: 96
+mikro-yığın süresi (triggerExecution, girdili): ortalama 18.06 s, en az 9.62 s, en çok 26.50 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 36.12 s, en çok 36.12 s (1 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 75252, watermark ile düşen toplam 0, en çok durum belleği 7425304 bayt
+operatör stateStoreSave: en çok durum satırı 6110, watermark ile düşen toplam 0, en çok durum belleği 5484336 bayt
+son watermark: 2026-12-10T19:31:51.235Z
+foreachBatch süresi: ortalama 16.96 s, en çok 24.72 s
+
+-- olaylar: 2 yığın (1 tanesi girdili)
+girdi satırı toplamı: 40282 | kirli toplamı: 75 | tekil toplamı: 40125 | tekrar olarak düşen: 82
+mikro-yığın süresi (triggerExecution, girdili): ortalama 16.16 s, en az 16.16 s, en çok 16.16 s
+operatör dedupeWithinWatermark: en çok durum satırı 75252, watermark ile düşen toplam 0, en çok durum belleği 7424984 bayt
+son watermark: 2026-12-10T19:31:51.235Z
+
+JSON özeti: deney_cikti/p8/k1-2/kontrol.json
+
+-- TEMİZ DURUMA DÖNÜŞ (2026-12-10T19:47:29Z):
+NAME             STATUS
+bsm461-araclar   Up 5 hours
+bsm461-es        Exited (143) 2 hours ago
+bsm461-kafka     Up 5 minutes (healthy)
+bsm461-kibana    Exited (0) 2 hours ago
+bsm461-mongo     Exited (0) 2 hours ago
+bsm461-s3        Up 5 hours (healthy)
+bsm461-s3-kur    Exited (0) 5 hours ago
+bsm461-spark     Up 5 hours
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
+Topic: web-loglari	TopicId: CYyj-ks7RVC3GZDCvsoOWw	PartitionCount: 16	ReplicationFactor: 1	Configs: 
+	Topic: web-loglari	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+akış süreci: yok · üretici süreci: 
+S3 deney öneki (temizlik öncesi):
+ham/akis_deney/k1-2: 0 nesne
+islenmis/akis_deney/k1-2: 65 nesne
+tablolar/akis_deney/k1-2: 56 nesne
+silindi tablolar/akis_deney/k1-2/: 56 nesne
+silindi islenmis/akis_deney/k1-2/: 65 nesne
+silindi islenmis/_checkpoint/akis_deney/k1-2/: 892 nesne
+temizlik sonrası: ham/akis_deney/k1-2: 0 nesne
+temizlik sonrası: islenmis/akis_deney/k1-2: 0 nesne
+temizlik sonrası: tablolar/akis_deney/k1-2: 0 nesne
+================================================================================
+K1 KAFKA DÜĞÜM KAYBI · k1-3 · başlangıç 2026-12-10T19:47:46Z · ortam: docker compose ps (başlangıç):
+NAME             STATUS
+bsm461-araclar   Up 5 hours
+bsm461-es        Exited (143) 2 hours ago
+bsm461-kafka     Up 6 minutes (healthy)
+bsm461-kibana    Exited (0) 2 hours ago
+bsm461-mongo     Exited (0) 2 hours ago
+bsm461-s3        Up 5 hours (healthy)
+bsm461-s3-kur    Exited (0) 5 hours ago
+bsm461-spark     Up 5 hours
+komut (akış): spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi k1-3 --ilerleme-dosya deney_cikti/p8/k1-3/ilerleme.jsonl
+ev: kesinti_bas=2026-12-10T19:49:30.068Z kesinti_bit=2026-12-10T19:49:31.709Z start=2026-12-10T19:51:32.016Z tcp=2026-12-10T19:51:46.900Z offset_yaniti=2026-12-10T19:51:48.771Z restart=2026-12-10T19:54:55.347Z
+uretici başlangıç=2026-12-10T19:48:19.505Z bitiş=2026-12-10T19:52:48.794Z çıkış_kodu=0 gönderilen=53600
+başlangıç offset: {"web-loglari":{"0":3599294,"1":2876141,"10":2776112,"11":3610618,"12":1658182,"13":2212931,"14":1846993,"15":2184547,"2":2638302,"3":1595127,"4":1919646,"5":7858832,"6":3144067,"7":2004928,"8":5527728,"9":3297122}}
+bitiş offset:     {"web-loglari":{"0":3602044,"1":2893732,"10":2779615,"11":3613459,"12":1659169,"13":2214708,"14":1849603,"15":2185756,"2":2638865,"3":1596216,"4":1921461,"5":7859660,"6":3145896,"7":2009699,"8":5536598,"9":3297787}}
+toplam offset farkı: 53698
+kendiliğinden toparlanma: hayir · akış süreci ölü (izleme sonu): evet · OOMKilled: false
+
+-- üretici çıktısı (ilk 12 ve son 12 satır, IP maskeli):
+%4|1796932100.222|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+%6|1796932170.590|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 70374ms in state UP)
+%3|1796932170.617|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.20.0.0:29092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796932170.912|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.20.0.0:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+%4|1796932201.582|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connection setup timed out in state CONNECT (after 30033ms in state CONNECT)
+%3|1796932205.418|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3836ms in state CONNECT)
+%3|1796932210.253|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3835ms in state CONNECT, 1 identical error(s) suppressed)
+%3|1796932242.603|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3944ms in state CONNECT, 6 identical error(s) suppressed)
+%3|1796932275.893|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3973ms in state CONNECT, 4 identical error(s) suppressed)
+%3|1796932301.917|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.20.0.0:29092 failed: Connection refused (after 0ms in state CONNECT)
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~200 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+...
+  32.000 olay gönderildi
+  34.000 olay gönderildi
+  36.000 olay gönderildi
+  38.000 olay gönderildi
+  40.000 olay gönderildi
+  42.000 olay gönderildi
+  44.000 olay gönderildi
+  46.000 olay gönderildi
+  48.000 olay gönderildi
+  50.000 olay gönderildi
+  52.000 olay gönderildi
+✓ toplam 53.600 olay
+
+-- üretici stderr satır sayıları: toplam 39 · hata/uyarı (%3| %4| %5|): 9 · en sık türler:
+      8 FAIL
+      1 GETPID
+
+-- Spark kesinti anı çıktısı 1 (durdurmadan ~55 s sonra, son 25 satır):
+koşu 20261210T194752-8ef3 · çıktı=s3 · watermark=11 dk · tetik=30 s · eşik=0.166667 · min_istek=30 · minPartitions=32 · maxOffsetsPerTrigger=1440000
+yollar: {'alarm': 's3a://tablolar/akis_deney/k1-3/akis_alarm', 'yol': 's3a://tablolar/akis_deney/k1-3/akis_yol_gecikme', 'yavas': 's3a://tablolar/akis_deney/k1-3/akis_yavas_yol', 'olay': 's3a://islenmis/akis_deney/k1-3/log/', 'kok': 's3a://islenmis/_checkpoint/akis_deney/k1-3/'}
+19:47:59 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+19:48:00 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+19:48:00 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+
+-- Spark kesinti anı çıktısı 2 (başlatmadan hemen önce, son 40 satır):
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:729) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:729) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) [scala-library-2.12.18.jar:?]
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211) [spark-sql_2.12-3.5.3.jar:3.5.3]
+Caused by: py4j.Py4JNetworkException: Error while sending a command: c
+p1
+call
+ro1385
+L3
+e
+
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:253) ~[py4j-0.10.9.0.jar:?]
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384) ~[py4j-0.10.9.0.jar:?]
+	... 33 more
+Caused by: py4j.Py4JException: Received empty command
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:236) ~[py4j-0.10.9.0.jar:?]
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384) ~[py4j-0.10.9.0.jar:?]
+	... 33 more
+
+-- Spark spark-1.out: ERROR/WARN/Exception satır sayıları ve ilk/son örnekler:
+87
+19:50:31 ERROR Executor: Exception in task 18.0 in stage 162.0 (TID 1462)
+org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition web-loglari-5 could be determined
+19:50:31 ERROR Executor: Exception in task 26.0 in stage 162.0 (TID 1470)
+org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition web-loglari-11 could be determined
+19:50:31 ERROR Executor: Exception in task 12.0 in stage 162.0 (TID 1456)
+org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition web-loglari-1 could be determined
+19:50:31 ERROR Executor: Exception in task 13.0 in stage 162.0 (TID 1457)
+org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition web-loglari-1 could be determined
+...
+19:50:31 ERROR MicroBatchExecution: Query akis_alarm [id = e1539789-faeb-425c-a29d-50b0e5ce0fe1, runId = 00343e28-e511-484a-8ab9-838f2870fdda] terminated with error
+py4j.Py4JException: Error while sending a command.
+Caused by: py4j.Py4JNetworkException: Error while sending a command: c
+Caused by: py4j.Py4JException: Received empty command
+
+-- spark-2.out (yeniden başlatma) Traceback/OOM: 0
+
+-- zaman çizelgesi (JSONL):
+akis_alarm: yigin toplam=6 kesinti oncesi=3 kesinti icinde=0 sonrasi=3 en uzun yigin arasi bosluk=354.0 s
+  kesinti oncesi son yigin: batch=2 bitis=2026-12-10T19:49:10.393000+00:00 girdi=6007
+  kesinti sonrasi ilk yigin: batch=3 baslangic=2026-12-10T19:55:04.347Z girdi=6009
+akis_yavas_yol: yigin toplam=6 kesinti oncesi=3 kesinti icinde=0 sonrasi=3 en uzun yigin arasi bosluk=352.7 s
+  kesinti oncesi son yigin: batch=2 bitis=2026-12-10T19:49:11.886000+00:00 girdi=6007
+  kesinti sonrasi ilk yigin: batch=3 baslangic=2026-12-10T19:55:04.623Z girdi=6009
+olaylar: yigin toplam=6 kesinti oncesi=3 kesinti icinde=0 sonrasi=3 en uzun yigin arasi bosluk=361.6 s
+  kesinti oncesi son yigin: batch=2 bitis=2026-12-10T19:49:03.429000+00:00 girdi=6007
+  kesinti sonrasi ilk yigin: batch=3 baslangic=2026-12-10T19:55:05.078Z girdi=6009
+sorgu sonlandi: yazildi=2026-12-10T19:50:31.811Z hata=org.apache.spark.SparkException: Job aborted due to stage failure: Task 14 in stage 162.0 failed 1 times, most recent failure: Lost task 14.0 in stage 162.0 (TID 1458) (66b0aeeaaabe executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for 
+-- toparlanma (P6 tanımı: referans an → Kafka başına (BIT) ulaşan ilk S1 yığını bitişi):
+referans: Kafka offset yanıtı 2026-12-10T19:51:48.771Z
+ilk_yigin_hedefe_ulasti batch=4 bitis=2026-12-10T19:55:41.504000+00:00 sure_s=232.7
+referans: yeniden başlatma komutu 2026-12-10T19:54:55.347Z
+ilk_yigin_hedefe_ulasti batch=4 bitis=2026-12-10T19:55:41.504000+00:00 sure_s=46.2
+
+-- referans (yer gerçeği): spark-submit is/akis_referans.py --deney-etiketi k1-3 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 53600
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=53698
+okunan_mesaj=53698
+farkli_ham_mesaj=53600
+gonderildi_uretici=53600
+kirli=115
+temiz=53583
+tekil_temiz=53485
+akista_yazilan=53485
+kacan=0
+kacan_yuzde=0.0
+kayip=0
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=53485
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=0
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi k1-3 --ana-bas 2026-12-10T19:48:19.505Z --ana-bit 2026-12-10T19:52:48.794Z
+
+══ Delta tabloları
+akis_alarm: 13053 satır · 19 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 2686 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 30 satır · 3 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/k1-3/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 53485
+Parquet dosyası (işlem günlüğündeki): 32 adet · toplam 1345445 bayt · ortalama 42045 bayt · en küçük 9658 · en büyük 114180
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 2686 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 56 · son durumda alarm: 56 · geçici (sonradan alarm=false): 0 · alarm veren farklı yol: 35
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-10 19:48:00|2026-12-10 19:53:00|/urun/35 |47   |8       |0.1702|true |on          |2026-12-10 19:55:36.965315|
+|2026-12-10 19:49:00|2026-12-10 19:54:00|/urun/434|41   |7       |0.1707|true |on          |2026-12-10 19:55:36.965315|
+|2026-12-10 19:48:00|2026-12-10 19:53:00|/urun/303|40   |8       |0.2   |true |on          |2026-12-10 19:55:36.965315|
+|2026-12-10 19:47:00|2026-12-10 19:52:00|/urun/434|40   |7       |0.175 |true |on          |2026-12-10 19:55:36.965315|
+|2026-12-10 19:49:00|2026-12-10 19:54:00|/urun/35 |39   |8       |0.2051|true |on          |2026-12-10 19:55:36.965315|
+|2026-12-10 19:47:00|2026-12-10 19:52:00|/urun/442|39   |8       |0.2051|true |on          |2026-12-10 19:55:36.965315|
+|2026-12-10 19:47:00|2026-12-10 19:52:00|/urun/201|38   |7       |0.1842|true |on          |2026-12-10 19:55:36.965315|
+|2026-12-10 19:47:00|2026-12-10 19:52:00|/urun/35 |38   |7       |0.1842|true |on          |2026-12-10 19:55:36.965315|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 56 · hâlâ on 54 · kesin 2 (önceki yığında ön alarmlı 2, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %0.0
+[uretim_sonrasi] ön alarm verilen 54 · hâlâ on 54 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 2, 'on': 54, None: 12997}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 19:41:48 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 374 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+19:50:00 UTC patlaması → ilk ön alarm yığını 4, Delta yazımı bitti 19:55:41.414000 → 341.4 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 54 · son durumda hâlâ alarm: 54 · geri çekilen: 0
+  bu dakikayı içeren pencerelerden kesinleşen yok
+
+══ ilerleme dosyası · koşu 20261210T195501-2d43
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=k1-3
+ana üretim aralığı (UTC): 19:48:19 – 19:52:48
+
+-- akis_alarm: 3 yığın (2 tanesi girdili)
+girdi satırı toplamı: 45690 | kirli toplamı: 96 | tekil toplamı: 45504 | tekrar olarak düşen: 90
+mikro-yığın süresi (triggerExecution, girdili): ortalama 18.19 s, en az 11.50 s, en çok 24.87 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 37.16 s, en çok 37.16 s (1 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 53485, watermark ile düşen toplam 0, en çok durum belleği 6588016 bayt
+operatör stateStoreSave: en çok durum satırı 26106, watermark ile düşen toplam 0, en çok durum belleği 1705792 bayt
+son watermark: 2026-12-10T19:41:48.482Z
+foreachBatch süresi: ortalama 14.38 s, en çok 20.29 s
+kesinleştirme UPDATE: 3 yığında, ortalama 1.42 s, en çok 2.35 s, kesinleşen satır toplamı 374
+
+-- akis_yavas_yol: 3 yığın (2 tanesi girdili)
+girdi satırı toplamı: 45690 | kirli toplamı: 96 | tekil toplamı: 45504 | tekrar olarak düşen: 90
+mikro-yığın süresi (triggerExecution, girdili): ortalama 18.26 s, en az 10.68 s, en çok 25.84 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 36.53 s, en çok 36.53 s (1 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 53485, watermark ile düşen toplam 0, en çok durum belleği 6587552 bayt
+operatör stateStoreSave: en çok durum satırı 5372, watermark ile düşen toplam 0, en çok durum belleği 2257988 bayt
+son watermark: 2026-12-10T19:41:48.482Z
+foreachBatch süresi: ortalama 17.06 s, en çok 24.10 s
+
+-- olaylar: 3 yığın (2 tanesi girdili)
+girdi satırı toplamı: 45690 | kirli toplamı: 96 | tekil toplamı: 45504 | tekrar olarak düşen: 90
+mikro-yığın süresi (triggerExecution, girdili): ortalama 6.05 s, en az 3.22 s, en çok 8.88 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 28.14 s, en çok 28.14 s (1 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 53485, watermark ile düşen toplam 0, en çok durum belleği 6587024 bayt
+son watermark: 2026-12-10T19:41:48.482Z
+
+JSON özeti: deney_cikti/p8/k1-3/kontrol.json
+
+-- TEMİZ DURUMA DÖNÜŞ (2026-12-10T19:57:27Z):
+NAME             STATUS
+bsm461-araclar   Up 5 hours
+bsm461-es        Exited (143) 3 hours ago
+bsm461-kafka     Up 5 minutes (healthy)
+bsm461-kibana    Exited (0) 3 hours ago
+bsm461-mongo     Exited (0) 3 hours ago
+bsm461-s3        Up 5 hours (healthy)
+bsm461-s3-kur    Exited (0) 5 hours ago
+bsm461-spark     Up 5 hours
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
+Topic: web-loglari	TopicId: CYyj-ks7RVC3GZDCvsoOWw	PartitionCount: 16	ReplicationFactor: 1	Configs: 
+	Topic: web-loglari	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+akış süreci: yok · üretici süreci: 
+S3 deney öneki (temizlik öncesi):
+ham/akis_deney/k1-3: 0 nesne
+islenmis/akis_deney/k1-3: 38 nesne
+tablolar/akis_deney/k1-3: 32 nesne
+silindi tablolar/akis_deney/k1-3/: 32 nesne
+silindi islenmis/akis_deney/k1-3/: 38 nesne
+silindi islenmis/_checkpoint/akis_deney/k1-3/: 562 nesne
+temizlik sonrası: ham/akis_deney/k1-3: 0 nesne
+temizlik sonrası: islenmis/akis_deney/k1-3: 0 nesne
+temizlik sonrası: tablolar/akis_deney/k1-3: 0 nesne
