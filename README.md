@@ -271,7 +271,53 @@ docker compose exec araclar python araclar/dogrula.py   # Kafka ✅, S3/DuckDB �
 docker compose up -d                                    # S3 servisini sağlıklı duruma geri döndürün
 ```
 
-*(Kişi 2 `Z3/Z8` akış adımları ile Kişi 3 `Z6/Z9/Z10` MongoDB/Elasticsearch/Kibana/grafik adımları ilgili modüller `main` dalına eklendiğinde bu bölüme eklenecektir.)*
+*(Kişi 2'nin Z3/Z8 akış adımları §5.2'de, Kişi 3'ün Z1/Z6/Z9/Z10 adımları `arama_pano/CALISTIRMA.md` dosyasındadır.)*
+
+### 5.2. Akış hattı (Kişi 2): Kafka → Spark akış → S3 → ES / MongoDB
+
+Komutlar repo kökünden, **PowerShell'de tek satır** olarak çalıştırılır (satır sonu `\` çalışmaz). Çıktıyı dosyaya yönlendirirken `>` PowerShell'de UTF-16 yazabilir; bunun yerine konteyner içinde `docker compose exec -T araclar sh -c "komut > kanit/x.txt 2>&1"` kullanın. Kafka ve S3 çalışıyor olmalı (`docker compose up -d`).
+
+**1) `web-loglari` konusunu 16 bölümle oluşturun.** `docker compose down -v` sonrası konu kendiliğinden **3 bölümle** açılır; bu projedeki ölçümler 16 bölümle alındı (gerekçe: `rapor/kisi2_z8_kafka_notlar.md`, `kanit/kafka-topic.txt`). Konu boşsa silip yeniden oluşturun:
+
+```powershell
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --delete --topic web-loglari
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --topic web-loglari --partitions 16 --replication-factor 1
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --describe --topic web-loglari
+```
+
+**2) Akış işi** (S1: 5xx oranı alarmı, kayan 5 dk / 1 dk; S2: en yavaş 10 yol, sabit 5 dk; olay akışı: maskeli, tekilleştirilmiş Parquet). Bir terminalde:
+
+```powershell
+docker compose exec spark spark-submit is/akis_iskelet.py --sablon log --cikti s3
+```
+
+`--cikti konsol` (varsayılan) yalnızca deneme içindir; kalıcı checkpoint yoktur. `--cikti s3` çıktıları `s3a://tablolar/akis_alarm`, `akis_yol_gecikme`, `akis_yavas_yol` (Delta) ve `s3a://islenmis/akis/log/` (Parquet) altına, checkpoint'leri `s3a://islenmis/_checkpoint/log/` altına yazar. Önemli parametreler:
+
+| parametre | varsayılan | anlamı |
+|---|---|---|
+| `--watermark-dk` | 11 | en fazla 10 dk geç olay + 1 dk pay |
+| `--tetik-sn` | 30 | mikro-yığın aralığı |
+| `--esik` | 0.166667 | S1: 5xx oranı bu değeri aşarsa alarm (`kanit/akis-esik-hesabi.log`) |
+| `--min-istek` | 30 | alarm ve sıralama için en az istek sayısı |
+| `--min-bolum` | 32 | Kafka `minPartitions` (0: kapalı) |
+| `--max-offset` | 1440000 | yığın başına en çok offset (`maxOffsetsPerTrigger`) |
+| `--deney-etiketi` | yok | verilirse tüm yollar `akis_deney/<etiket>/` altına gider (üretim yollarına dokunmaz) |
+
+İş yeniden başlatılırsa checkpoint'teki offset'ten devam eder (`startingOffsets=latest` yalnızca ilk başlangıçta geçerlidir). Aynı yollara yeni bir iş başlatmak istiyorsanız `--deney-etiketi` kullanın ya da `s3a://islenmis/_checkpoint/log/` ile `akis_*` tablolarını silin. İlerleme kaydı varsayılan olarak `deney_cikti/akis_ilerleme.jsonl` dosyasına yazılır (git'e girmez).
+
+**3) Olay üretimi** (ikinci terminal): `docker compose exec araclar python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 180`. Gerçek hız `--hiz`'in altında kalır, ölçün. Çıktı kontrolü (tablolar, tekrar, dosya sayısı): `docker compose exec spark spark-submit is/akis_kontrol.py`.
+
+**4) ES ve MongoDB'ye aktarım.** Önce profilleri açıp şablonları kurun (`arama_pano/CALISTIRMA.md`): `docker compose --profile arama --profile pano --profile servis up -d`, `docker compose exec araclar python arama_pano/kur_es_mongo.py`. Sonra yükleyici (15 sn aralıkla döngü; bir tur için `--tek-sefer`, sayım karşılaştırması için `--say`):
+
+```powershell
+docker compose exec araclar python is/akis_es_mongo_yukleyici.py
+docker compose exec araclar python is/akis_es_mongo_yukleyici.py --tek-sefer
+docker compose exec araclar python is/akis_es_mongo_yukleyici.py --say
+```
+
+Yükleyici alan adlarını `arama_pano/SOZLESME.md` sözleşmesinden alır; yazımlar `_id` ile idempotenttir (`--tam` ile tekrar yükleme sayıları değiştirmez). Kibana panosu 6. panel (akış alarmları) için `arama_pano/kibana_kur.py` ile kurulur. Not: `log-alarmlar-*` indeksi bu projede bir kez oluşmuşsa şablon güncellemesi onu değiştirmez; indeksi silin ya da `alarm_asamasi` (keyword) ve `kesinlesme_zamani` (date) alanlarını `put_mapping` ile ekleyin.
+
+**5) Deneyleri yeniden üretmek.** Kişi 2'nin watermark, yeniden başlatma, ES/Mongo ve kırılma deneylerinin orkestrasyon betikleri `is/deney/` altındadır; kullanım, süre ve çıktı klasörleri için `is/deney/README.md`'ye bakın. Çıktılar `deney_cikti/` altına yazılır (git'e girmez) ve `kanit/` altındaki kanıt dosyalarının üzerine yazılmaz.
 
 ---
 

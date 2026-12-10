@@ -55,6 +55,14 @@ ES_YAVAS_ALANLAR = (
 ALARM_VAR = "ALARM"
 ALARM_YOK = "NORMAL"
 
+# Kişi 2 eki (akış işi ön / kesin alarm ayrımı): isteğe bağlı iki alan; zorunlu değildir, mevcut belgeler geçerli kalır.
+#   alarm_asamasi      "on"  = pencere henüz kesinleşmedi (geçici) · "kesin" = kesinleşti, koşul sürüyor ·
+#                      "geri_cekildi" = kesinleşti, ön alarm vardı ama koşul artık yok
+#   kesinlesme_zamani  pencerenin kesinleştiği an (aşama "on" iken yoktur)
+# alarm_durumu ("ALARM"/"NORMAL") aynen kalır: "ALARM" ⇔ aşama "on" ya da "kesin".
+ES_ALARM_ISTEGE_BAGLI = ("alarm_asamasi", "kesinlesme_zamani")
+ALARM_ASAMALARI = ("on", "kesin", "geri_cekildi")
+
 # ─────────────────────────────────────────────────────────── MongoDB
 MONGO_DB = "bsm461"
 MONGO_CANLI_ALARMLAR = "canli_alarmlar"      # Akış Sorusu 1 (Kişi 2 yazar)

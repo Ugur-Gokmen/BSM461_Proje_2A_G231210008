@@ -163,3 +163,31 @@ Yani kimliği Spark'ta da Python'da da hesaplasanız aynı belgeye yazarsınız.
 Yeni alan ya da ad değişikliği gerekirse önce `sozlesme.py` + ilgili JSON güncellenir,
 `kur_es_mongo.py` yeniden çalıştırılır, `testler/test_sozlesme.py` geçmelidir. Strict mapping
 yüzünden, şablonda olmayan alanı ES'e göndermek belgeyi reddettirir.
+
+## 5. Ek (Kişi 2): ön / kesin alarm alanları
+
+Akış işi (`is/akis_iskelet.py`) update modunda çalıştığı için bir (yol, pencere) önce geçici ("ön"),
+pencere kesinleşince "kesin" sonuç verir. Bunu göstermek için `log-alarmlar-*` ve `canli_alarmlar`
+belgelerine **isteğe bağlı** iki alan eklendi (mevcut belgeler ve `S.alarm_belgesi()` değişmez):
+
+| Alan | Tip | Anlamı |
+|---|---|---|
+| `alarm_asamasi` | keyword · Mongo enum `on`, `kesin`, `geri_cekildi`, `null` | `on`: pencere henüz kesinleşmedi · `kesin`: kesinleşti, koşul sürüyor · `geri_cekildi`: kesinleşti, ön alarm vardı, koşul artık yok |
+| `kesinlesme_zamani` | date · Mongo `date` ya da `null` | Pencerenin kesinleştiği an; `on` iken yok |
+
+`alarm_durumu` aynen kalır: `"ALARM"` ⇔ aşama `on` ya da `kesin`; diğer her şey `"NORMAL"`.
+Sabitler: `S.ES_ALARM_ISTEGE_BAGLI`, `S.ALARM_ASAMALARI`. Şablon güncellemesi **var olan** bir
+`log-alarmlar-*` indeksinin mapping'ini değiştirmez; indeks önceden açıldıysa silinmeli ya da
+`put_mapping` ile iki alan eklenmelidir.
+
+
+## 6. Kişi 2 yükleyicisi (akış çıktıları → ES + MongoDB)
+
+```bash
+docker compose exec araclar python is/akis_es_mongo_yukleyici.py --aralik-sn 15          # döngü, Ctrl+C
+docker compose exec araclar python is/akis_es_mongo_yukleyici.py --tek-sefer             # bir tur
+docker compose exec araclar python is/akis_es_mongo_yukleyici.py --say                   # yazmaz; kaynak / ES / Mongo sayımı
+```
+
+Kaynaklar: `s3a://tablolar/akis_alarm`, `s3a://tablolar/akis_yavas_yol` (Delta), `s3a://islenmis/akis/log/`
+(Parquet, `_spark_metadata`). Her yazım `_id` ile idempotenttir; `--tam` her şeyi yeniden yükler.

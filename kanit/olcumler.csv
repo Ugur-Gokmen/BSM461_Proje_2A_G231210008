@@ -93,4 +93,218 @@ Z11,es_bellek,4x5000_basarisiz_yazim,0,0,0,0.0,belge,2026-12-06,heap 256 MB; 100
 Z11,es_bellek,8x10000_belge_s,13366.2,15069.5,14019.8,14151.8,belge/s,2026-12-06,heap 256 MB; 1000000 belge/tur
 Z11,es_bellek,8x10000_sorgu_p99,408.342,357.689,375.680,380.571,ms,2026-12-06,heap 256 MB; 1000000 belge/tur; yazarken servis sorgusu
 Z11,es_bellek,8x10000_basarisiz_yazim,310000,250000,280000,280000.0,belge,2026-12-06,heap 256 MB; 1000000 belge/tur; 429 ApiError x840000
+Z3,anahtar_en_dolu_bolum_orani,ip,2.698,,,2.698,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; farkli 1999; en buyuk anahtar %27.842; kaynak kanit/bolumleme-olcum.log
+Z3,anahtar_en_dolu_bolum_orani,yol,1.663,,,1.663,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; farkli 1011; en buyuk anahtar %5.155; kaynak kanit/bolumleme-olcum.log
+Z3,anahtar_en_dolu_bolum_orani,tarih,2.286,,,2.286,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; farkli 14; en buyuk anahtar %7.144; kaynak kanit/bolumleme-olcum.log
+Z3,anahtar_en_dolu_bolum_orani,ip+yol,1.253,,,1.253,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; farkli 242777; en buyuk anahtar %1.439; kaynak kanit/bolumleme-olcum.log
+Z3,anahtar_en_dolu_bolum_orani,ip+salt(N=9),1.926,,,1.926,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; farkli 17975; en buyuk anahtar %3.112; kaynak kanit/bolumleme-olcum.log
+Z3,en_yogun_ip_payi,ip,27.842,,,27.842,%,2026-12-05,Kisi2; gecerli satirlar icinde; kaynak kanit/bolumleme-olcum.log
+Z3,tuz_sayisi_duyarlilik,ip+salt(N=18),1.307,,,1.307,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; kaynak kanit/bolumleme-olcum.log
+Z3,tuz_sayisi_duyarlilik,ip+salt(N=36),1.273,,,1.273,oran,2026-12-05,Kisi2; en dolu/ortalama 8 bolum; kaynak kanit/bolumleme-olcum.log
+Z3,groupby_ip_sure,duz_once,5.088,4.464,4.482,4.678,s,2026-12-05,Kisi2; groupBy(ip) count+ort sure_ms; S3 JSON okuma dahil; kaynak kanit/bolumleme-olcum.log
+Z3,groupby_ip_sure,tuzlu_sonra(N=9),6.011,5.499,6.941,6.15,s,2026-12-05,Kisi2; iki asamali toplulastirma; S3 JSON okuma dahil; kaynak kanit/bolumleme-olcum.log
+Z3,repartition_bolum_orani,duz_once,2.698,,,2.698,oran,2026-12-05,"Kisi2; ham satir; repartition(8,ip); kaynak kanit/bolumleme-olcum.log"
+Z3,repartition_bolum_orani,tuzlu_sonra(N=9),1.926,,,1.926,oran,2026-12-05,"Kisi2; ham satir; repartition(8,ip,salt); kaynak kanit/bolumleme-olcum.log"
+Z3,repartition_toplulastirma_sure,duz_once,5.04,11.979,8.518,8.512,s,2026-12-05,Kisi2; ham satir shuffle; S3 JSON okuma dahil; kaynak kanit/bolumleme-olcum.log
+Z3,repartition_toplulastirma_sure,tuzlu_sonra(N=9),7.455,11.424,6.26,8.379,s,2026-12-05,Kisi2; ham satir shuffle; S3 JSON okuma dahil; kaynak kanit/bolumleme-olcum.log
+Z3,repartition_en_uzun_gorev,duz_once,0.858,1.827,0.956,1.214,s,2026-12-05,Kisi2; en cok shuffle okuyan asama; executorRunTime; kaynak kanit/bolumleme-olcum.log
+Z3,repartition_en_uzun_gorev,tuzlu_sonra(N=9),1.449,1.59,0.673,1.237,s,2026-12-05,Kisi2; en cok shuffle okuyan asama; executorRunTime; kaynak kanit/bolumleme-olcum.log
+Z3,tekrar_idempotentlik,toplam,3000000,,,3000000,satir,2026-12-05,Kisi2; ham satir; kaynak kanit/bolumleme-olcum.log
+Z3,tekrar_idempotentlik,kirli,5949,,,5949,satir,2026-12-05,Kisi2; temizlik kuralindan gecmeyen; kaynak kanit/bolumleme-olcum.log
+Z3,tekrar_idempotentlik,gecerli,2994051,,,2994051,satir,2026-12-05,Kisi2; tekrarlar dahil; kaynak kanit/bolumleme-olcum.log
+Z3,tekrar_idempotentlik,tekrar,5989,,,5989,satir,2026-12-05,Kisi2; gecerli satirlarda tam satir tekrari; kaynak kanit/bolumleme-olcum.log
+Z3,tekrar_idempotentlik,tekil,2988062,,,2988062,satir,2026-12-05,Kisi2; tekillestirme sonrasi; iki kez teslimde degismedi; kaynak kanit/bolumleme-olcum.log
+Z8,olay_boyutu,json_deger,178.579,178.544,178.403,178.509,bayt,2026-12-05,Kisi2; uretici.py 200/s x 10 s; sikistirmasiz; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_hiz,acks=all idem=acik,233535.7,244858.0,250878.1,243090.6,kayit/s,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_hacim,acks=all idem=acik,39.87,41.8,42.83,41.5,MB/s,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_ort_gecikme,acks=all idem=acik,438.32,411.67,366.31,405.433,ms,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_p99_gecikme,acks=all idem=acik,649.0,677.0,554.0,626.667,ms,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_hiz,acks=1 idem=kapali,245218.2,297973.8,258531.5,267241.167,kayit/s,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_hacim,acks=1 idem=kapali,41.86,50.87,44.13,45.62,MB/s,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_ort_gecikme,acks=1 idem=kapali,409.94,301.71,339.91,350.52,ms,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_p99_gecikme,acks=1 idem=kapali,686.0,436.0,524.0,548.667,ms,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_hiz,acks=all idem=kapali,254582.5,266382.5,195160.0,238708.333,kayit/s,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_hacim,acks=all idem=kapali,43.46,45.47,33.32,40.75,MB/s,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_ort_gecikme,acks=all idem=kapali,345.1,350.25,546.62,413.99,ms,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_azami_p99_gecikme,acks=all idem=kapali,551.0,582.0,908.0,680.333,ms,2026-12-05,Kisi2; azami hiz 500000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_hiz,acks=all idem=acik,5997.6,5998.4,5997.8,5997.933,kayit/s,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_hacim,acks=all idem=acik,1.02,1.02,1.02,1.02,MB/s,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_ort_gecikme,acks=all idem=acik,8.57,8.34,8.44,8.45,ms,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_p99_gecikme,acks=all idem=acik,17.0,17.0,22.0,18.667,ms,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_hiz,acks=1 idem=kapali,5997.6,5998.2,5998.4,5998.067,kayit/s,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_hacim,acks=1 idem=kapali,1.02,1.02,1.02,1.02,MB/s,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_ort_gecikme,acks=1 idem=kapali,8.39,8.22,8.26,8.29,ms,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_p99_gecikme,acks=1 idem=kapali,19.0,17.0,17.0,17.667,ms,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_hiz,acks=all idem=kapali,5997.8,5998.4,5998.6,5998.267,kayit/s,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_hacim,acks=all idem=kapali,1.02,1.02,1.02,1.02,MB/s,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_ort_gecikme,acks=all idem=kapali,8.2,8.21,8.36,8.257,ms,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,uretici_perf_sabit6000_p99_gecikme,acks=all idem=kapali,17.0,17.0,17.0,17.0,ms,2026-12-05,Kisi2; sabit 6000/s 180000 kayit; 1 bolum; linger.ms=20; kaynak kanit/kafka-olcum.log
+Z8,tuketici_perf,fetch.nMsg.sec,687307.692,784263.323,726211.901,732594.306,kayit/s,2026-12-05,Kisi2; grup katilma suresi haric; 1 bolum; kaynak kanit/kafka-olcum.log
+Z8,tuketici_perf,nMsg.sec,124066.452,127642.857,125529.353,125746.221,kayit/s,2026-12-05,Kisi2; grup katilma suresi dahil; 1 bolum; kaynak kanit/kafka-olcum.log
+Z8,bolum_sayisi,web-loglari,16,,,16.0,bolum,2026-12-05,"Kisi2; max(P_hiz=1, cekirdek=16); RF=1; kaynak kanit/kafka-olcum.log"
+Z8,kafka_en_dolu_bolum_orani,3 bolum 200/s,1.511,1.547,1.519,1.526,oran,2026-12-05,Kisi2; anahtar ip; crc32 bolumleyici; offset farki; kaynak kanit/kafka-olcum.log
+Z8,kafka_en_dolu_bolum_orani,16 bolum 200/s,5.233,5.231,5.251,5.238,oran,2026-12-05,Kisi2; anahtar ip; crc32 bolumleyici; offset farki; kaynak kanit/kafka-olcum.log
+Z8,kafka_en_dolu_bolum_orani,16 bolum 2000/s,5.261,5.264,5.253,5.259,oran,2026-12-05,Kisi2; anahtar ip; crc32 bolumleyici; offset farki; kaynak kanit/kafka-olcum.log
+Z8,gerceklesen_hiz_duvar,hiz=200,202.064,202.102,202.03,202.066,olay/s,2026-12-05,Kisi2; gonderildi / duvar saati; kaynak kanit/kafka-olcum.log
+Z8,gerceklesen_hiz_damga,hiz=200,202.715,202.715,202.688,202.706,mesaj/s,2026-12-05,Kisi2; offset toplami / ilk-son zaman damgasi; kaynak kanit/kafka-olcum.log
+Z8,tekrar_mesaj,hiz=200,20,20,21,20.333,mesaj,2026-12-05,Kisi2; offset toplami - gonderildi; kaynak kanit/kafka-olcum.log
+Z8,gerceklesen_hiz_duvar,hiz=2000,1980.656,1977.783,1976.219,1978.219,olay/s,2026-12-05,Kisi2; gonderildi / duvar saati; kaynak kanit/kafka-olcum.log
+Z8,gerceklesen_hiz_damga,hiz=2000,1989.739,1987.437,1985.598,1987.591,mesaj/s,2026-12-05,Kisi2; offset toplami / ilk-son zaman damgasi; kaynak kanit/kafka-olcum.log
+Z8,tekrar_mesaj,hiz=2000,112,116,112,113.333,mesaj,2026-12-05,Kisi2; offset toplami - gonderildi; kaynak kanit/kafka-olcum.log
+Z8,gerceklesen_hiz_duvar,hiz=48000,25369.979,,,25369.979,olay/s,2026-12-05,Kisi2; tek deneme; sure=10; kaynak kanit/kafka-olcum.log
+Z8,saklama_disk,ortalama 6000/s,92.794,,,92.794,GB/gun,2026-12-05,Kisi2; hesap: 6000 x 179 x 86400; kopya 1; kaynak kanit/kafka-olcum.log
+Z8,saklama_disk,tepe 48000/s,742.349,,,742.349,GB/gun,2026-12-05,Kisi2; hesap: 48000 x 179 x 86400; kopya 1; kaynak kanit/kafka-olcum.log
+Z8,watermark_deneyi,W11-kart kacan_olay,0,0,0,0,olay,2026-12-06,Kisi2; W=11 dk; gec orani 0.15; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-kart kacan_yuzde,0.0000,0.0000,0.0000,0.0000,%,2026-12-06,Kisi2; W=11 dk; gec orani 0.15; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-kart dropped_by_watermark_olaylar_dedupe,0,0,0,0,satir,2026-12-06,Kisi2; W=11 dk; gec orani 0.15; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-kart ilk_on_alarm,39.3,36.7,38.2,38.1,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.15; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-kart kesinlesme_gecikmesi,729.3,728.5,728.7,728.8,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.15; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-kart ort_yigin_s1,10.81,13.18,11.48,11.82,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.15; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-kart gecikme_ust_sinir_s1_en_cok,42.08,53.08,42.50,45.89,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.15; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-g30 kacan_olay,0,0,0,0,olay,2026-12-06,Kisi2; W=11 dk; gec orani 0.30; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-g30 kacan_yuzde,0.0000,0.0000,0.0000,0.0000,%,2026-12-06,Kisi2; W=11 dk; gec orani 0.30; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-g30 dropped_by_watermark_olaylar_dedupe,0,0,0,0,satir,2026-12-06,Kisi2; W=11 dk; gec orani 0.30; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-g30 ilk_on_alarm,38.8,40.4,39.5,39.6,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.30; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-g30 kesinlesme_gecikmesi,728.8,728.5,728.0,728.4,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.30; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-g30 ort_yigin_s1,11.09,11.05,11.07,11.07,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.30; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,watermark_deneyi,W11-g30 gecikme_ust_sinir_s1_en_cok,44.96,42.31,43.53,43.60,s,2026-12-06,Kisi2; W=11 dk; gec orani 0.30; ana 200/s x 300 s + kuyruk 10/s; kaynak kanit/watermark-deneyi.csv
+Z8,restart_deneyi,R1 birikme,27663,28463,26644,27590,mesaj,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; SIGTERM tetikler arasinda; ayni checkpoint
+Z8,restart_deneyi,R1 toparlanma_s,31.2,31.2,31.7,31.4,s,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; SIGTERM tetikler arasinda; ayni checkpoint
+Z8,restart_deneyi,R1 kayip,0,0,0,0,olay,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; SIGTERM tetikler arasinda; ayni checkpoint
+Z8,restart_deneyi,R1 tekrar_sayisi,0,0,0,0,satir,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; SIGTERM tetikler arasinda; ayni checkpoint
+Z8,restart_deneyi,R1 s1_uyumsuz,0,0,0,0,anahtar,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; SIGTERM tetikler arasinda; ayni checkpoint
+Z8,restart_deneyi,R2 birikme,32269,32266,32464,32333,mesaj,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; kill -9 S1 MERGE sonrasi commit oncesi; ayni checkpoint
+Z8,restart_deneyi,R2 toparlanma_s,44.4,40.2,40.0,41.5,s,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; kill -9 S1 MERGE sonrasi commit oncesi; ayni checkpoint
+Z8,restart_deneyi,R2 kayip,0,0,0,0,olay,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; kill -9 S1 MERGE sonrasi commit oncesi; ayni checkpoint
+Z8,restart_deneyi,R2 tekrar_sayisi,0,0,0,0,satir,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; kill -9 S1 MERGE sonrasi commit oncesi; ayni checkpoint
+Z8,restart_deneyi,R2 s1_uyumsuz,0,0,0,0,anahtar,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; kill -9 S1 MERGE sonrasi commit oncesi; ayni checkpoint
+Z8,restart_deneyi,R3 birikme,26658,,,,mesaj,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; SIGTERM sonrasi bos checkpoint (latest)
+Z8,restart_deneyi,R3 kayip,29135,,,,olay,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; SIGTERM sonrasi bos checkpoint (latest)
+Z8,restart_deneyi,R3 tekrar_sayisi,0,,,,satir,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; SIGTERM sonrasi bos checkpoint (latest)
+Z8,restart_deneyi,R3 s1_uyumsuz,0,,,,anahtar,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; SIGTERM sonrasi bos checkpoint (latest)
+Z8,restart_deneyi,R3 s1_gercek_uyumsuz,10128,,,,anahtar,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; SIGTERM sonrasi bos checkpoint (latest)
+Z8,restart_deneyi,R1-sinir birikme,28865,,,,mesaj,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; SIGTERM; yeniden baslatmada max-offset 12000
+Z8,restart_deneyi,R1-sinir toparlanma_s,76.9,,,,s,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; SIGTERM; yeniden baslatmada max-offset 12000
+Z8,restart_deneyi,R1-sinir kayip,0,,,,olay,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; SIGTERM; yeniden baslatmada max-offset 12000
+Z8,restart_deneyi,R1-sinir tekrar_sayisi,0,,,,satir,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; SIGTERM; yeniden baslatmada max-offset 12000
+Z8,restart_deneyi,R1-sinir s1_uyumsuz,0,,,,anahtar,2026-12-07,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; SIGTERM; yeniden baslatmada max-offset 12000
+Z8,restart_deneyi,R4 birikme,26859,,,,mesaj,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9; olaylar idempotent olmayan duz-ekleme (karsitlik)
+Z8,restart_deneyi,R4 toparlanma_s,31.5,,,,s,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9; olaylar idempotent olmayan duz-ekleme (karsitlik)
+Z8,restart_deneyi,R4 kayip,0,,,,olay,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9; olaylar idempotent olmayan duz-ekleme (karsitlik)
+Z8,restart_deneyi,R4 tekrar_sayisi,5990,,,,satir,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9; olaylar idempotent olmayan duz-ekleme (karsitlik)
+Z8,restart_deneyi,R4 s1_uyumsuz,5205,,,,anahtar,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9; olaylar idempotent olmayan duz-ekleme (karsitlik)
+Z8,restart_deneyi,R4 s1_gercek_uyumsuz,0,,,,anahtar,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9; olaylar idempotent olmayan duz-ekleme (karsitlik)
+Z8,restart_deneyi,R5 birikme,32070,,,,mesaj,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9 dosya sink yazarken
+Z8,restart_deneyi,R5 toparlanma_s,55.1,,,,s,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9 dosya sink yazarken
+Z8,restart_deneyi,R5 kayip,0,,,,olay,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9 dosya sink yazarken
+Z8,restart_deneyi,R5 tekrar_sayisi,0,,,,satir,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9 dosya sink yazarken
+Z8,restart_deneyi,R5 s1_uyumsuz,0,,,,anahtar,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9 dosya sink yazarken
+Z8,restart_deneyi,R5 yetim_dosyadaki_satir,5232,,,,satir,2026-12-08,Kisi2; uretici 200/s; kesinti ~120 s; W=11 dk; tetik 30 s; kaynak kanit/restart-deneyi.csv; tek kosu; kill -9 dosya sink yazarken; 7 yetim dosya; kaynak kanit/restart-deneyi.log
+Z11,kirilma_kafka,kafka_erisilemez_sure,146.1,,,,s,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu
+Z11,kirilma_kafka,spark_ilk_hata_gecikmesi,62,,,,s,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu; saniye cozunurluklu log damgasi (yaklasik)
+Z11,kirilma_kafka,kendiliginden_toparlanma,0,,,,evet=1,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu; Kafka donunce akis suruyor ve olu kaldi; elle yeniden baslatma gerekti
+Z11,kirilma_kafka,toparlanma_kafka_donusunden,260.0,,,,s,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu; ayni checkpoint ile yeniden baslatma; hedef offsete ulasan ilk yigin
+Z11,kirilma_kafka,toparlanma_yeniden_baslatmadan,74.7,,,,s,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu; ayni checkpoint ile yeniden baslatma; hedef offsete ulasan ilk yigin
+Z11,kirilma_kafka,ilk_on_alarm_gecikmesi,376.1,,,,s,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu; kart siniri 120 s
+Z11,kirilma_kafka,kayip_olay,0,,,,olay,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu; uretici 76400 ve farkli ham mesaj 76400
+Z11,kirilma_kafka,tekrar_olay,149,,,,olay,2026-12-09,Kisi2; uretici 200/s; Kafka durduruldu ~120 s; W=11 dk; tetik 30 s; kaynak kanit/kirilma-deneyi-kafka.log; tek kosu; ureticinin kendi tekrar orani 0.002
+Z11,kirilma_kafka,k1b_uretici_toplam,4000,4000,4000,4000,olay,2026-12-09,Kisi2; Kafka kapaliyken uretici 200/s 20 s; kaynak kanit/kirilma-deneyi-kafka.log; 3 tekrar
+Z11,kirilma_kafka,k1b_kafkada_gorulen,0,0,0,0,olay,2026-12-09,Kisi2; Kafka kapaliyken uretici 200/s 20 s; kaynak kanit/kirilma-deneyi-kafka.log; 3 tekrar
+Z11,kirilma_kafka,k1b_kaybolan,4000,4000,4000,4000,olay,2026-12-09,Kisi2; Kafka kapaliyken uretici 200/s 20 s; kaynak kanit/kirilma-deneyi-kafka.log; 3 tekrar; cikis kodu 0 ve toplam satiri basildi
+Z11,kirilma_kafka,k1b_cikis_kodu,0,0,0,0,kod,2026-12-09,Kisi2; Kafka kapaliyken uretici 200/s 20 s; kaynak kanit/kirilma-deneyi-kafka.log; 3 tekrar
+Z11,kirilma_gecveri,gonderilen,60000,,,,olay,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,kacan_olay,5496,,,,olay,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,kacan_yuzde,9.1799,,,,%,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,dropped_by_watermark_dedupe,5503,,,,satir,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,s1_uyumsuz_anahtar,5310,,,,anahtar,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu; pencere ve yol sayisi yer gercegine esit degil; kaynak log
+Z11,kirilma_gecveri,alarm_kacan,0,,,,alarm,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu; yer gercegi 12 alarm tabloda 12
+Z11,kirilma_gecveri,alarm_yanlis,0,,,,alarm,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,ilk_on_alarm_gecikmesi,43.2,,,,s,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,s1_ort_yigin_suresi,12.02,,,,s,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,durum_satir_olaylar,54374,,,,satir,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_gecveri,durum_bellek_olaylar,10.62,,,,MB,2026-12-09,Kisi2; uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla 15 dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 gerceklesen_hiz,5331,,,,olay/s,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; offset farki / yuk suresi
+Z11,kirilma_tepe,k2-t1 s1_ort_yigin,16.42,,,,s,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 s1_en_cok_yigin,18.75,,,,s,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 s2_ort_yigin,17.24,,,,s,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 olaylar_ort_yigin,7.40,,,,s,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 lag_en_cok,0,,,,offset,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t1 gecikme_ust_en_cok,48.75,,,,s,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t1 ilk_on_alarm_kontrol,48.5,,,,s,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; Delta yazimi bitti tanimi
+Z11,kirilma_tepe,k2-t1 durum_satir_s1,1630447,,,,satir,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 durum_bellek_s1,91.82,,,,MB,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 spark_cpu_en_cok,1033,,,,%,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; 16 cekirdek = 1600
+Z11,kirilma_tepe,k2-t1 spark_bellek_en_cok,3455,,,,MiB,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 kafka_cpu_en_cok,188,,,,%,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 oomkilled,0,,,,evet=1,2026-12-09,Kisi2; 1 uretici x 6700 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 gerceklesen_hiz,36675,,,,olay/s,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; offset farki / yuk suresi
+Z11,kirilma_tepe,k2-t3 s1_ort_yigin,73.21,,,,s,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 s1_en_cok_yigin,77.60,,,,s,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 s2_ort_yigin,80.23,,,,s,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 olaylar_ort_yigin,31.61,,,,s,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 lag_en_cok,3993910,,,,offset,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t3 gecikme_ust_en_cok,151.28,,,,s,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t3 durum_satir_s1,11027177,,,,satir,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 durum_bellek_s1,105.92,,,,MB,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 spark_cpu_en_cok,1462,,,,%,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; 16 cekirdek = 1600
+Z11,kirilma_tepe,k2-t3 spark_bellek_en_cok,4098,,,,MiB,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 kafka_cpu_en_cok,268,,,,%,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t3 oomkilled,0,,,,evet=1,2026-12-09,Kisi2; 6 uretici x 11000 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 gerceklesen_hiz,18494,,,,olay/s,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; offset farki / yuk suresi
+Z11,kirilma_tepe,k2-t2 s1_ort_yigin,29.64,,,,s,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 s1_en_cok_yigin,37.72,,,,s,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 s2_ort_yigin,32.38,,,,s,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 olaylar_ort_yigin,14.02,,,,s,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 lag_en_cok,0,,,,offset,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t2 gecikme_ust_en_cok,73.48,,,,s,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t2 ilk_on_alarm_kontrol,43.4,,,,s,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; Delta yazimi bitti tanimi
+Z11,kirilma_tepe,k2-t2 durum_satir_s1,5595004,,,,satir,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 durum_bellek_s1,98.27,,,,MB,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 spark_cpu_en_cok,1301,,,,%,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; 16 cekirdek = 1600
+Z11,kirilma_tepe,k2-t2 spark_bellek_en_cok,4134,,,,MiB,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 kafka_cpu_en_cok,230,,,,%,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t2 oomkilled,0,,,,evet=1,2026-12-09,Kisi2; 3 uretici x 10000 hedef; yuk 302 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b gerceklesen_hiz,7358,,,,olay/s,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; offset farki / yuk suresi
+Z11,kirilma_tepe,k2-t1b s1_ort_yigin,17.98,,,,s,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b s1_en_cok_yigin,20.73,,,,s,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b s2_ort_yigin,18.55,,,,s,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b olaylar_ort_yigin,8.46,,,,s,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b lag_en_cok,0,,,,offset,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t1b gecikme_ust_en_cok,50.73,,,,s,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; S1
+Z11,kirilma_tepe,k2-t1b ilk_on_alarm_kontrol,49.3,,,,s,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; Delta yazimi bitti tanimi
+Z11,kirilma_tepe,k2-t1b durum_satir_s1,2238207,,,,satir,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b durum_bellek_s1,93.82,,,,MB,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b spark_cpu_en_cok,1350,,,,%,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu; 16 cekirdek = 1600
+Z11,kirilma_tepe,k2-t1b spark_bellek_en_cok,4409,,,,MiB,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b kafka_cpu_en_cok,233,,,,%,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1b oomkilled,0,,,,evet=1,2026-12-09,Kisi2; 2 uretici x 4300 hedef; yuk 301 s; W=11 dk; tetik 30 s; minPartitions 32; kaynak kanit/kirilma-deneyi-tepe.csv; tek kosu
+Z11,kirilma_tepe,k2-t1 ilk_on_alarm_damga,37.8,,,,s,2026-12-09,Kisi2; ilk_alarm.py ile Delta kopyasi; alarm satirina damgalanan ilk_alarm_zamani; patlama dakikasi basindan; kaynak kanit/kirilma-deneyi-tepe-ilk-alarm.txt; tek kosu
+Z11,kirilma_tepe,k2-t2 ilk_on_alarm_damga,26.3,,,,s,2026-12-09,Kisi2; ilk_alarm.py ile Delta kopyasi; alarm satirina damgalanan ilk_alarm_zamani; patlama dakikasi basindan; kaynak kanit/kirilma-deneyi-tepe-ilk-alarm.txt; tek kosu
+Z11,kirilma_tepe,k2-t3 ilk_on_alarm_damga,166.1,,,,s,2026-12-09,Kisi2; ilk_alarm.py ile Delta kopyasi; alarm satirina damgalanan ilk_alarm_zamani; patlama dakikasi basindan; kaynak kanit/kirilma-deneyi-tepe-ilk-alarm.txt; tek kosu
+Z8,buyuk_patlama,ilk_on_alarm_yazim_sonu,42.4,,,,s,2026-12-09,Kisi2; patlama TR 20:00 (UTC 17:00:00) baslangicindan ilk on alarmli yiginin Delta yazimi bitene kadar; 200 olay/s; kaynak kanit/akis-buyuk-patlama.log; tek kosu
+Z8,buyuk_patlama,ilk_on_alarm_damga,35.5,,,,s,2026-12-09,Kisi2; alarm satirina damgalanan ilk_alarm_zamani; patlama baslangicindan; kaynak kanit/akis-buyuk-patlama.log; tek kosu
+Z8,buyuk_patlama,alarm_veren_yol,511,,,,adet,2026-12-09,Kisi2; patlama icinde (pencere baslangici 17:00-17:15 UTC) on alarm veren farkli yol; kaynak kanit/akis-buyuk-patlama.log; tek kosu
+Z8,buyuk_patlama,on_alarm_pencere_yol,7540,,,,adet,2026-12-09,Kisi2; patlama icinde on alarm veren (pencere yol) satiri; kaynak kanit/akis-buyuk-patlama.log; tek kosu
+Z8,buyuk_patlama,on_alarm_kesin,7456,,,,adet,2026-12-09,Kisi2; on alarmin kesin alarma donusen kismi; hepsi once on alarm olarak gorundu; kaynak kanit/akis-buyuk-patlama.log; tek kosu
+Z8,buyuk_patlama,on_alarm_geri_cekilen,84,,,,adet,2026-12-09,Kisi2; on alarmin geri cekilen kismi (83 tanesi 17:14 penceresi: bes dakikalik pencerede tek patlama dakikasi); kaynak kanit/akis-buyuk-patlama.log; tek kosu
+Z8,buyuk_patlama,kesinlesme_gecikmesi,728.6,,,,s,2026-12-09,Kisi2; kesinlesme_zamani eksi pencere_bitis; en az 727 en cok 731; W=11 dk; kaynak kanit/akis-buyuk-patlama.log; tek kosu
+Z8,es_mongo_entegrasyon,olay_es_belge_sayisi,103511,,,,adet,2026-12-10,Kisi2; etiket p7; Kafka 103939 = kirli 229 + tekrar 199 + tekil 103511; Parquet (_spark_metadata) 103511 = ES; fark 0; olay_id cakismasi 0; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,alarm_es_belge_sayisi,23873,,,,adet,2026-12-10,Kisi2; etiket p7; Delta akis_alarm 23873 = ES log-alarmlar; fark 0; alan alan karsilastirma (istek 5xx asama durum) uyusmayan 0; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,alarm_mongo_belge_sayisi,23873,,,,adet,2026-12-10,Kisi2; etiket p7; Delta akis_alarm 23873 = Mongo canli_alarmlar; fark 0; eksik 0 uyusmayan 0; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,yavas_yol_es_belge_sayisi,60,,,,adet,2026-12-10,Kisi2; etiket p7; Delta akis_yavas_yol 60 satir = ES log-yavas-yollar; 6 pencere; toplam_bayt dogrulamasi 60/60; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,yavas_yollar_mongo_belge_sayisi,6,,,,adet,2026-12-10,Kisi2; etiket p7; pencere basina 1 belge; kaynakla sirali yol listesi uyusmayan 0; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,hatali_web_loglari_belge,0,,,,adet,2026-12-10,Kisi2; etiket p7; hatali-web-loglari sayimi; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,ip_veya_olay_kimligi_alanli_belge,0,,,,adet,2026-12-10,Kisi2; etiket p7; ES web-loglari ip alanli 0 olay_kimligi alanli 0 ip_maskeli /24 olmayan 0; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,kesin_asama_alarm_belgesi,59,,,,adet,2026-12-10,Kisi2; etiket p7; kesinlesme asamasi ES ve Mongoda goruldu; on 11 geri_cekildi 70; kuyruk --hiz 10 yaklasik 13 dk; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,geri_cekildi_asama_alarm_belgesi,70,,,,adet,2026-12-10,Kisi2; etiket p7; on alarm verip kesinlesince kosulu saglamayan pencere-yol; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,tam_yukleme_sure,23.36,22.58,,22.97,s,2026-12-10,Kisi2; iki tekrar (uc yerine); --tam --tek-sefer; 103511 olay + 23873 alarm + 6 pencere; araclar kapsayicisi; kaynak kanit/es-mongo-entegrasyon.log
+Z8,es_mongo_entegrasyon,tam_yukleme_es_olay_belge_sonrasi,103511,103511,,,adet,2026-12-10,Kisi2; iki tam yuklemeden sonra ES olay sayisi; oncesi 103511; degismedi; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,tam_yukleme_alarm_belge_sonrasi,23873,23873,,,adet,2026-12-10,Kisi2; iki tam yuklemeden sonra ES ve Mongo alarm sayisi; oncesi 23873; degismedi; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,on_alarm_merge_es_gecikme_ort,10.03,,,,s,2026-12-10,Kisi2; etiket p7g; tek kosu; n=59 on alarm; medyan 11.70 p95 12.16 en az 4.71 en cok 12.16; MERGE bitisi sonrasi ES de ilk gorulme; yukleyici araligi 15 s; yoklayici 1 s; kaynak kanit/es-mongo-entegrasyon.log
+Z8,es_mongo_entegrasyon,olay_kafka_es_gecikme_ort,27.05,,,,s,2026-12-10,Kisi2; etiket p7g; tek kosu; n=47895; p50 27.11 p95 44.03 p99 47.86 en cok 49.31; es_alinma_zamani eksi Kafka zamani; tetik 30 s + yukleyici araligi 15 s icerir; kaynak kanit/es-mongo-entegrasyon.log
+Z8,es_mongo_entegrasyon,yetim_dosya_satiri_R5,5232,,,,adet,2026-12-10,Kisi2; etiket R5 (P6 verisi); yalniz sayim; gunlukte 104 dosya 95793 satir klasorde 111 yetim 7; P6 olcumuyle ayni; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,bes_servis_bellek_toplam_en_cok,5690.2,,,5421.7,MiB,2026-12-10,Kisi2; etiket p7; docker stats 30 s aralik 49 ornek; kafka s3 spark es mongo birlikte; ortalama 5421.7; sinir 7820.3; OOMKilled false; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,spark_bellek_en_cok,2669.6,,,2441.0,MiB,2026-12-10,Kisi2; etiket p7; docker stats 49 ornek; ortalama 2441.0; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,es_bellek_en_cok,1754.1,,,1630.1,MiB,2026-12-10,Kisi2; etiket p7; docker stats 49 ornek; ortalama 1630.1; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z8,es_mongo_entegrasyon,kibana_bellek_anlik,740,,,,MiB,2026-12-10,Kisi2; tek anlik docker stats; Spark bosta; yalniz ekran goruntusu icin acildi; kaynak kanit/es-mongo-entegrasyon.log; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
 Z2,pushdown_giris_bayt,uc_sutun_durum_ge_400,14.001,,,14.001,MB,2026-12-08,"45.27 MB (112 dosya) log_parquet uzerinde 2988046 kayit tarandi; ReadSchema kazanci %69.1"

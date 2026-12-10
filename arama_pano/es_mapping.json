@@ -139,6 +139,8 @@
             "hata_orani":        {"type": "float"},
             "esik":              {"type": "float"},
             "alarm_durumu":      {"type": "keyword"},
+            "alarm_asamasi":     {"type": "keyword"},
+            "kesinlesme_zamani": {"type": "date"},
             "parti_id":          {"type": "long"},
             "yazilma_zamani":    {"type": "date"}
           }

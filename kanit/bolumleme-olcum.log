@@ -1,0 +1,259 @@
+=== 0b) Toplu veri uretimi (araclar konteyneri) ===
+komut: python araclar/uretici.py --grup G231210008 --sablon log --toplu 3000000 --gun 14
+baslangic (UTC): 2026-12-05T11:36:44Z
+  s3://ham/boyut/log/ip_bilgisi.csv  (2000 satır · boyut tablosu)
+  s3://ham/log/tarih=2026-11-21/parca-c18dc2a0.jsonl  (214.285 olay)
+  s3://ham/log/tarih=2026-11-22/parca-5dbcaacf.jsonl  (214.285 olay)
+  s3://ham/log/tarih=2026-11-23/parca-6770c186.jsonl  (214.285 olay)
+  s3://ham/log/tarih=2026-11-24/parca-e60a9876.jsonl  (214.285 olay)
+  s3://ham/log/tarih=2026-11-25/parca-a3758460.jsonl  (214.285 olay)
+  s3://ham/log/tarih=2026-11-26/parca-508d57b0.jsonl  (214.285 olay)
+  s3://ham/log/tarih=2026-11-27/parca-f2395f66.jsonl  (214.285 olay)
+  s3://ham/log/tarih=2026-11-28/parca-caabf883.jsonl  (214.285 olay)
+  s3://ham/log/tarih=2026-11-29/parca-c3d221c6.jsonl  (214.285 olay)
+  s3://ham/log/tarih=2026-11-30/parca-53240bb5.jsonl  (214.285 olay)
+  s3://ham/log/tarih=2026-12-01/parca-23a1c2ff.jsonl  (214.285 olay)
+  s3://ham/log/tarih=2026-12-02/parca-e134f66f.jsonl  (214.285 olay)
+  s3://ham/log/tarih=2026-12-03/parca-10ea235e.jsonl  (214.285 olay)
+  s3://ham/log/tarih=2026-12-04/parca-b76e65e8.jsonl  (214.295 olay)
+✓ toplam 3.000.000 satır S3'e yazıldı (içinde 5.999 tekrar) · grup G231210008
+bitis (UTC): 2026-12-05T11:37:52Z
+cikis kodu: 0
+sure (s): 67.3
+
+=== 1-4) Z3 olcum kosusu (spark konteyneri) ===
+komut: spark-submit is/bolumleme_olcum.py --olcum-kaydet
+baslangic (UTC): 2026-12-05T11:44:41Z
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /opt/ivy/cache
+The jars for the packages stored in: /opt/ivy/jars
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-676416d3-50f1-4fa6-9c21-9bf8f28030fa;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 in central
+	found org.apache.kafka#kafka-clients;3.4.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.5 in central
+	found org.slf4j#slf4j-api;2.0.7 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+	found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+	found commons-logging#commons-logging;1.1.3 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.apache.commons#commons-pool2;2.11.1 in central
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+	found io.delta#delta-spark_2.12;3.2.1 in central
+	found io.delta#delta-storage;3.2.1 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 801ms :: artifacts dl 43ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	io.delta#delta-spark_2.12;3.2.1 from central in [default]
+	io.delta#delta-storage;3.2.1 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   17  |   0   |   0   |   0   ||   17  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-676416d3-50f1-4fa6-9c21-9bf8f28030fa
+	confs: [default]
+	0 artifacts copied, 17 already retrieved (0kB/20ms)
+
+=== Z3 bölümleme ölçümü · 2026-12-05 · olcum_kaydet=True
+ayarlar: master=local[*] defaultParallelism=16 shuffle.partitions=8 adaptive=false driver.memory=1g
+girdi: s3a://ham/log/
+
+=== 1) Aday bölüm anahtarları (geçerli satırlar, tekrarlar dahil)
+geçerli satır: 2994051 · UTC gün aralığı: 2026-11-21 .. 2026-12-04
+
+--- aday: ip
+farklı değer sayısı: 1999
+en büyük anahtarın payı: %27.842
+ilk 5 anahtar (anahtar | satır | pay):
+  1. ip_maskeli=10.5.250.0/24 | 833594 | %27.842
+  2. ip_maskeli=10.112.25.0/24 | 338240 | %11.297
+  3. ip_maskeli=10.65.8.0/24 | 200382 | %6.693
+  4. ip_maskeli=10.97.15.0/24 | 137840 | %4.604
+  5. ip_maskeli=10.234.186.0/24 | 102255 | %3.415
+bölüm satırları (0..7): [124260, 154524, 191587, 262855, 368346, 493723, 389097, 1009659]
+en dolu ÷ ortalama: 2.698
+
+--- aday: yol
+farklı değer sayısı: 1011
+en büyük anahtarın payı: %5.155
+ilk 5 anahtar (anahtar | satır | pay):
+  1. yol=/kampanya | 154356 | %5.155
+  2. yol=/urunler | 154317 | %5.154
+  3. yol=/static/logo.png | 154076 | %5.146
+  4. yol=/odeme | 154063 | %5.146
+  5. yol=/static/app.js | 153782 | %5.136
+bölüm satırları (0..7): [176300, 468470, 309242, 601940, 311681, 622334, 175154, 328930]
+en dolu ÷ ortalama: 1.663
+
+--- aday: tarih
+farklı değer sayısı: 14
+en büyük anahtarın payı: %7.144
+ilk 5 anahtar (anahtar | satır | pay):
+  1. tarih=2026-11-23 | 213891 | %7.144
+  2. tarih=2026-11-28 | 213886 | %7.144
+  3. tarih=2026-11-29 | 213880 | %7.143
+  4. tarih=2026-11-22 | 213871 | %7.143
+  5. tarih=2026-12-02 | 213870 | %7.143
+bölüm satırları (0..7): [855513, 641571, 0, 213867, 213861, 427709, 427663, 213867]
+en dolu ÷ ortalama: 2.286
+
+--- aday: ip+yol
+farklı değer sayısı: 242777
+en büyük anahtarın payı: %1.439
+ilk 5 anahtar (anahtar | satır | pay):
+  1. ip_maskeli=10.5.250.0/24, yol=/static/logo.png | 43074 | %1.439
+  2. ip_maskeli=10.5.250.0/24, yol=/urunler | 43063 | %1.438
+  3. ip_maskeli=10.5.250.0/24, yol=/kampanya | 43009 | %1.436
+  4. ip_maskeli=10.5.250.0/24, yol=/api/arama | 42993 | %1.436
+  5. ip_maskeli=10.5.250.0/24, yol=/static/app.js | 42899 | %1.433
+bölüm satırları (0..7): [397344, 309465, 391647, 289854, 468935, 398371, 359386, 379049]
+en dolu ÷ ortalama: 1.253
+
+tuz sayısı kuralı: her parça ortalama bölüm yükünün en fazla 1/4'ü olsun → N = max(2, ceil(p*8*4)), p = 0.27842 → N = 9
+salt = pmod(xxhash64(olay_zamani, ip, yontem, yol, durum, bayt, sure_ms, ajan), N)
+
+--- aday: ip+salt(N=9)
+farklı değer sayısı: 17975
+en büyük anahtarın payı: %3.112
+ilk 5 anahtar (anahtar | satır | pay):
+  1. ip_maskeli=10.5.250.0/24, salt=0 | 93181 | %3.112
+  2. ip_maskeli=10.5.250.0/24, salt=2 | 92743 | %3.098
+  3. ip_maskeli=10.5.250.0/24, salt=7 | 92694 | %3.096
+  4. ip_maskeli=10.5.250.0/24, salt=1 | 92671 | %3.095
+  5. ip_maskeli=10.5.250.0/24, salt=8 | 92593 | %3.093
+bölüm satırları (0..7): [388713, 308041, 321194, 244006, 720937, 440513, 344380, 226267]
+en dolu ÷ ortalama: 1.926
+
+tuz sayısına duyarlılık (ip+salt, en dolu ÷ ortalama):
+  N=9: 1.926
+  N=18: 1.307
+  N=36: 1.273
+not: bölüm numarası Spark hash'i (murmur3) ile bulundu; Kafka'nın varsayılan bölümleyicisi (murmur2) farklı dağıtır.
+
+=== 2) groupBy(ip) süresi: düz (a) ve tuzlanmış iki aşamalı (b), N=9
+önbellek yok; her koşu S3'ten okur; 1 ısınma turu sayılmaz; sıra turdan tura değişir
+
+fiziksel plan (a):
+== Physical Plan ==
+* Project (7)
++- * HashAggregate (6)
+   +- Exchange (5)
+      +- * HashAggregate (4)
+         +- * Project (3)
+            +- * Filter (2)
+               +- Scan json  (1)
+
+
+(1) Scan json 
+Output [9]: [olay_zamani#3594, ip#3595, yontem#3596, yol#3597, durum#3598, bayt#3599L, sure_ms#3600, ajan#3601, tarih#3602]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/log]
+PushedFilters: [IsNotNull(olay_zamani), IsNotNull(ip), IsNotNull(yontem), IsNotNull(yol), IsNotNull(ajan), IsNotNull(durum), GreaterThanOrEqual(durum,100), LessThanOrEqual(durum,599), IsNotNull(bayt), GreaterThanOrEqual(bayt,0), IsNotNull(sure_ms), GreaterThanOrEqual(sure_ms,0.0)]
+ReadSchema: struct<olay_zamani:string,ip:string,yontem:string,yol:string,durum:int,bayt:bigint,sure_ms:double,ajan:string>
+
+(2) Filter [codegen id : 1]
+Input [9]: [olay_zamani#3594, ip#3595, yontem#3596, yol#3597, durum#3598, bayt#3599L, sure_ms#3600, ajan#3601, tarih#3602]
+Condition : ((((((((((((((((isnotnull(olay_zamani#3594) AND isnotnull(cast(olay_zamani#3594 as timestamp))) AND isnotnull(ip#3595)) AND RLIKE(ip#3595, ^\d{1,3}(\.\d{1,3}){3}$)) AND isnotnull(yontem#3596)) AND (length(trim(yontem#3596, None)) > 0)) AND isnotnull(yol#3597)) AND (length(trim(yol#3597, None)) > 0)) AND isnotnull(ajan#3601)) AND (length(trim(ajan#3601, None)) > 0)) AND isnotnull(durum#3598)) AND (durum#3598 >= 100)) AND (durum#3598 <= 599)) AND isnotnull(bayt#3599L)) AND (bayt#3599L >= 0)) AND isnotnull(sure_ms#3600)) AND (sure_ms#3600 >= 0.0))
+
+(3) Project [codegen id : 1]
+Output [2]: [ip#3595, sure_ms#3600]
+Input [9]: [olay_zamani#3594, ip#3595, yontem#3596, yol#3597, durum#3598, bayt#3599L, sure_ms#3600, ajan#3601, tarih#3602]
+
+(4) HashAggregate [codegen id : 1]
+Input [2]: [ip#3595, sure_ms#3600]
+Keys [1]: [ip#3595]
+Functions [2]: [partial_count(1), partial_sum(cast(sure_ms#3600 as decimal(18,1)))]
+Aggregate Attributes [3]: [count#3643L, sum#3644, isEmpty#3645]
+Results [4]: [ip#3595, count#3646L, sum#3647, isEmpty#3648]
+
+(5) Exchange
+Input [4]: [ip#3595, count#3646L, sum#3647, isEmpty#3648]
+Arguments: hashpartitioning(ip#3595, 8), ENSURE_REQUIREMENTS, [plan_id=717]
+
+(6) HashAggregate [codegen id : 2]
+Input [4]: [ip#3595, count#3646L, sum#3647, isEmpty#3648]
+Keys [1]: [ip#3595]
+Functions [2]: [count(1), sum(cast(sure_ms#3600 as decimal(18,1)))]
+Aggregate Attributes [2]: [count(1)#3632L, sum(cast(sure_ms#3600 as decimal(18,1)))#3634]
+Results [3]: [ip#3595, count(1)#3632L AS n#3633L, sum(cast(sure_ms#3600 as decimal(18,1)))#3634 AS toplam#3635]
+
+(7) Project [codegen id : 2]
+Output [3]: [ip#3595, n#3633L, (cast(toplam#3635 as double) / cast(n#3633L as double)) AS ort_sure_ms#3639]
+Input [3]: [ip#3595, n#3633L, toplam#3635]
+
+
+  tur 1 a_duz: 5.088 s (1999 grup)
+  tur 1 b_tuzlu: 6.011 s (1999 grup)
+  tur 2 b_tuzlu: 5.499 s (1999 grup)
+  tur 2 a_duz: 4.464 s (1999 grup)
+  tur 3 a_duz: 4.482 s (1999 grup)
+  tur 3 b_tuzlu: 6.941 s (1999 grup)
+  sonuç eşitliği (a_duz = b_tuzlu): geçti
+  ortalama a_duz: 4.678 s
+  ortalama b_tuzlu: 6.150 s
+
+=== 3) Ham satırlar anahtara göre 8 bölüme dağıtılınca denge
+duz_ip: [124260, 154524, 191587, 262855, 368346, 493723, 389097, 1009659] → en dolu ÷ ortalama 2.698
+tuzlu_ip_salt: [388713, 308041, 321194, 244006, 720937, 440513, 344380, 226267] → en dolu ÷ ortalama 1.926
+repartition oranı = pmod(hash) oranı: geçti
+
+ham satır shuffle edilip toplulaştırma: (a') repartition(ip), (b') repartition(ip, salt)
+görev süresi: en çok shuffle okuyan aşamanın executorRunTime özeti (Spark REST API)
+  tur 1 a2_duz: 5.040 s (1999 grup) | en uzun görev 0.858 s, ortanca görev 0.447 s
+  tur 1 b2_tuzlu: 7.455 s (1999 grup) | en uzun görev 1.449 s, ortanca görev 0.968 s
+  tur 2 b2_tuzlu: 11.424 s (1999 grup) | en uzun görev 1.590 s, ortanca görev 0.835 s
+  tur 2 a2_duz: 11.979 s (1999 grup) | en uzun görev 1.827 s, ortanca görev 0.821 s
+  tur 3 a2_duz: 8.518 s (1999 grup) | en uzun görev 0.956 s, ortanca görev 0.497 s
+  tur 3 b2_tuzlu: 6.260 s (1999 grup) | en uzun görev 0.673 s, ortanca görev 0.410 s
+  sonuç eşitliği (a2_duz = b2_tuzlu): geçti
+  ortalama a2_duz: 8.512 s
+  ortalama en uzun görev a2_duz: 1.214 s
+  ortalama b2_tuzlu: 8.379 s
+  ortalama en uzun görev b2_tuzlu: 1.237 s
+
+=== 4) Tekrar gönderilen olaylar ve idempotent tekilleştirme
+bu adımda shuffle.partitions=64, önbellek DISK_ONLY
+toplam satır: 3000000
+kirli satır: 5949
+geçerli satır: 2994051
+geçerli satırlarda tam satır tekrarı: 5989
+tekil geçerli olay: 2988062
+farklı olay_kimligi sayısı = tekil satır sayısı (2988062): geçti
+farkı en büyük 5 yol (yol | tekrarlı sayım | tekil sayım | fark):
+  /static/app.js | 153782 | 153455 | 327
+  /odeme | 154063 | 153739 | 324
+  /yardim | 153002 | 152686 | 316
+  /urunler | 154317 | 154004 | 313
+  /kampanya | 154356 | 154053 | 303
+iki kez teslim: girdi 5988102 satır → dropDuplicates(olay_kimligi) 2988062
+olay sayısı ve 1011 yolun toplamı ilk hâliyle aynı: geçti
+sınır: bu toplu bir benzetimdir; sink'e idempotent yazma ayrıca denenecek.
+
+✓ 21 Z3 ölçüm satırı kanit/olcumler.csv dosyasına eklendi.
+bitis (UTC): 2026-12-05T11:48:13Z · cikis kodu: 0

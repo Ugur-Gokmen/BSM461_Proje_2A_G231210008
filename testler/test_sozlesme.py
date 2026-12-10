@@ -114,6 +114,19 @@ class TestSozlesmeBirim(unittest.TestCase):
         self.assertEqual(belge["yollar"][0]["sira"], 1)
         self.assertEqual(set(es_e[0]["_source"]), set(S.ES_YAVAS_ALANLAR))
 
+    def test_alarm_asamasi_alanlari_mapping_ve_semada_zorunlu_degil(self):
+        """Kişi 2 eki: alarm_asamasi ve kesinlesme_zamani iki tarafta tanımlı, Mongo'da zorunlu değil."""
+        with open(os.path.join(KOK, "arama_pano", "es_mapping.json"), encoding="utf-8") as f:
+            es_ozellik = json.load(f)["indeks_sablonlari"]["log-alarmlar"]["template"]["mappings"]["properties"]
+        with open(os.path.join(KOK, "arama_pano", "mongo_sema.json"), encoding="utf-8") as f:
+            sema = json.load(f)["koleksiyonlar"][S.MONGO_CANLI_ALARMLAR]["validator"]["$jsonSchema"]
+        for alan in S.ES_ALARM_ISTEGE_BAGLI:
+            self.assertIn(alan, es_ozellik)
+            self.assertIn(alan, sema["properties"])
+            self.assertNotIn(alan, sema["required"])
+            self.assertNotIn(alan, S.ES_ALARM_ALANLAR)
+        self.assertEqual(set(sema["properties"]["alarm_asamasi"]["enum"]) - {None}, set(S.ALARM_ASAMALARI))
+
 
 @unittest.skipIf(_es() is None, "Elasticsearch yok ya da şablonlar kurulmamış (kur_es_mongo.py)")
 class TestElasticsearchCanli(unittest.TestCase):
@@ -131,6 +144,18 @@ class TestElasticsearchCanli(unittest.TestCase):
     def _yaz(self, kaynak, _id):
         self.es.index(index=self.INDEKS, id=_id, document=kaynak, refresh=True)
         return self.es.get(index=self.INDEKS, id=_id)["_source"]
+
+    def test_alarm_indeksi_iki_alanli_belgeyi_kabul_eder(self):
+        indeks = "log-alarmlar-1999.01"
+        self.es.indices.delete(index=indeks, ignore_unavailable=True)
+        try:
+            _, _, e = S.alarm_belgesi({"pencere_baslangic": "1999-01-01T10:00:00Z", "pencere_bitis": "1999-01-01T10:05:00Z",
+                                       "yol": "/odeme", "toplam_istek": 100, "hata_5xx_sayisi": 30}, esik=0.05)
+            kaynak = dict(e["_source"], alarm_asamasi="kesin", kesinlesme_zamani="1999-01-01T10:20:00.000Z")
+            self.es.index(index=indeks, id=e["_id"], document=kaynak, refresh=True)
+            self.assertEqual(self.es.get(index=indeks, id=e["_id"])["_source"]["alarm_asamasi"], "kesin")
+        finally:
+            self.es.indices.delete(index=indeks, ignore_unavailable=True)
 
     def test_pipeline_turetilmis_alanlar_ve_kvkk(self):
         e = S.es_log_belgesi({**ORNEK, "olay_zamani": "1999-01-01T10:00:00Z"})
@@ -198,6 +223,19 @@ class TestMongoCanli(unittest.TestCase):
         belge = dict(belge, _id="hatali", pencere_baslangic="1999-01-01T10:00:00Z")
         with self.assertRaises(WriteError):
             self.db[S.MONGO_CANLI_ALARMLAR].insert_one(belge)
+
+    def test_alarm_asamasi_iki_alanli_belge_kabul_edilir(self):
+        """Ön → kesin: aynı _id üzerine yazılır; geçersiz aşama doğrulayıcıda reddedilir."""
+        kol = self.db[S.MONGO_CANLI_ALARMLAR]
+        filtre, belge, _ = S.alarm_belgesi(self._satir(30), esik=0.05, parti_id=1)
+        kol.replace_one(filtre, dict(belge, alarm_asamasi="on", kesinlesme_zamani=None), upsert=True)
+        kol.replace_one(filtre, dict(belge, alarm_asamasi="kesin", kesinlesme_zamani=self.pencere), upsert=True)
+        belgeler = list(kol.find({"pencere_baslangic": self.pencere}))
+        self.assertEqual(len(belgeler), 1)
+        self.assertEqual(belgeler[0]["alarm_asamasi"], "kesin")
+        from pymongo.errors import WriteError
+        with self.assertRaises(WriteError):
+            kol.replace_one(filtre, dict(belge, alarm_asamasi="belirsiz"), upsert=True)
 
     def test_yavas_yollar_gomulu(self):
         satirlar = [{"yol": f"/y{i}", "istek_sayisi": 5, "ort_sure_ms": 50.0, "p95_sure_ms": 90.0,

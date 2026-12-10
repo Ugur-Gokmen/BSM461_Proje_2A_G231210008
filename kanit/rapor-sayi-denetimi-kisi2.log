@@ -1,0 +1,44 @@
+# Kişi 2 rapor sayı denetimi — kaynak: kanit/*.log|csv|txt|json (11196 farklı sayı değeri)
+
+## bolum6_bolumleme.md: sayı 92 · kanıtta bulundu 92 · yuvarlama ile 0 · hesap 0 · yapısal 0 · kaynaksız 0
+
+## bolum8_akis.md: sayı 207 · kanıtta bulundu 201 · yuvarlama ile 6 · hesap 0 · yapısal 0 · kaynaksız 0
+
+## z0_kisi2_satirlari.md: sayı 39 · kanıtta bulundu 39 · yuvarlama ile 0 · hesap 0 · yapısal 0 · kaynaksız 0
+
+## z11_kisi2_satirlari.md: sayı 65 · kanıtta bulundu 62 · yuvarlama ile 3 · hesap 0 · yapısal 0 · kaynaksız 0
+
+## ek_kisi2.md: sayı 100 · kanıtta bulundu 100 · yuvarlama ile 0 · hesap 0 · yapısal 0 · kaynaksız 0
+
+## sunum_kisi2.md: sayı 183 · kanıtta bulundu 177 · yuvarlama ile 6 · hesap 0 · yapısal 0 · kaynaksız 0
+
+## HESAP listesi (doğrulayıcı formüller)
+  1,1: geri çekilme %: 84 / 7.540 x 100 -> 1.1
+  1,9: giriş / işlem hızı: 36.675 / 19.156 -> 1.9
+  51: W üst sınırı s: 120 - 69 -> 51
+  69: kesin sonuç gecikmesi - W: 728,8 - 660 -> 69
+  0,74: ölçülen / beklenen kayıp (kanit notu) -> kanıt notundan
+  78: p99 farkı ms: 626,67 - 548,67 -> 78
+  9: azami hız farkı %: (267.241-243.091)/267.241 -> 9
+  33: en sıcak bölüm payı % (kaynak: dağılım koşuları) -> kanıt notundan
+  1,5: sıcak nokta eşiği (ders notu ölçütü) -> kanıt notundan
+
+## Kritik iddialar (belirli kanıt dosyasında aranır)
+  bolumleme-olcum.log: Bölüm 6 ana sayılar: tamam
+  watermark-deneyi.csv: W=2 kayıp: tamam
+  akis-buyuk-patlama.log: büyük patlama: ön alarm, geri çekilen, gecikme: tamam
+  restart-deneyi.csv: R3, R4, R5: tamam
+  es-mongo-entegrasyon.log: ES/Mongo eşleşme ve gecikme: tamam
+  kirilma-deneyi-tepe.csv: K2: tamam
+  kirilma-deneyi-gecveri.csv: K3b: tamam
+  kirilma-deneyi-gecveri.log: K3b uyumsuz anahtar: tamam
+  olcumler.csv: K1/K1b ve Kafka acks p99 (3 tur ort.), bölüm oranları: tamam
+  akis-esik-hesabi.log: eşik: tamam
+  kafka-olcum.log: bölüm başına kapasite ve olay boyutu: tamam
+
+## Ek taramalar (rapor/ ve kanit/ metin dosyaları)
+  taranan dosya: 50 · araç adı eşleşmesi: 0 · son oktet ≠ 0 IPv4 benzeri: 0
+
+yöntem: her sayı kanit/ metin havuzunda aranır (TR/EN biçim, yuvarlama yalnızca kanıttaki daha hassas değerden); havuz eşleşmesi bağlam doğrulamaz, bu yüzden 'Kritik iddialar' bölümü ana sayıları belirli dosyada ayrıca arar. Hesap sayılar formülle yeniden hesaplanır.
+
+kaynaksız = 0

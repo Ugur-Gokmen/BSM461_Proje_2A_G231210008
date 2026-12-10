@@ -1,0 +1,171 @@
+# Büyük 5xx patlaması akışta yakalama testi (P4b) · 2026-12-09 · tek koşu
+Grup G231210008 · şablon log · patlama saati TR 20:00–20:15 (UTC 17:00–17:15; kaynak: KISI2_ILERLEME.md "P4b", araclar/grup.py + uretici.py salt okuma; patlama_dakika=15, crc32 sonucu 20 yeniden doğrulandı)
+Akış: --cikti s3 --deney-etiketi buyuk-patlama · watermark 11 dk · tetik 30 s · eşik 0,166667 · min_istek 30 · pencere 5 dk kayan / 1 dk adım (pencere_bitis = başlangıç + 5 dk)
+Üretici: --hiz 200 UTC 16:54:45 – 17:30:01 (TR 19:54:45 – 20:30:01), ardından --hiz 10 kuyruğu 17:30:01 – 17:37:42; kuyrukta 4.600 olay (kuyruk üreticisinin çıktısı)
+Akış işi UTC 16:54:19'da başladı; ilk yığın 16:54:45'te geldi. İzleme: calisma/buyuk-patlama/izleme.log (her dakika akis_kontrol --sadece-ilerleme; git dışı).
+Akış işi UTC 17:37 civarında SIGTERM ile durduruldu (ölçümler durdurulduktan sonra alındı). Üreticinin 200/s kısmında gönderilen sayısı kayda geçmedi (timeout ile kesildi); bu dosyada gönderilen sayısı verilmiyor.
+
+## Özet (kaynak: aşağıdaki is/akis_patlama_olcum.py ve is/akis_kontrol.py çıktıları)
+- Patlama başlangıcı (17:00:00 UTC) → ilk ön alarm: ilk_alarm_zamani damgası 35,5 s; ilk ön alarmlı yığının (yığın 12) Delta yazımının bittiği an 42,4 s.
+- Patlama içi (pencere başlangıcı 17:00–17:15) ön alarm veren (pencere, yol): 7.540; farklı yol: 511.
+- Bunların kesin alarma dönüşeni 7.456; geri çekileni 84; hâlâ ön olan 0.
+- Kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis): en az 727 s, medyan 729 s, en çok 731 s, ortalama 728,6 s.
+- Geri çekilmeler: 17:13 penceresinde 1, 17:14 penceresinde 83 (pencere 17:14–17:19 beş dakikalık: yalnızca bir patlama dakikası içeriyor, oran sonradan eşiğin altına iniyor; geri çekilmeyen iki örnek: 17:14 penceresinde /sepet nihai oran 0,2043 ve /urunler 0,1951, ikisi de eşik üstünde kalıp kesinleşti).
+- Hiçbir ön alarm aynı yığında doğrudan kesinleşmedi (patlama içi: önceden ön alarmlı kesin 7.456, aynı yığında 0).
+- Patlama dışı (17:15 sonrası başlayan pencereler; 17:20 ve 17:30 küçük patlamaları dahil) ön alarm veren satır: 2.104 (kesin 1.937, geri çekilen 154); 13 satır hâlâ "ön" (akış durduğunda kesinleşmemiş pencereler).
+
+## Açık nokta (denetim)
+akis_kontrol "kesinleşmiş ama bitişi > watermark" denetimi 1.010 verdi (0 olmalı). Bakılan: ilerleme dosyasında yığın 85'in alarm "cikti" kaydı yok (alarm için 85 kayıt, yığın 0–84); tablodaki en büyük kesinleşmiş pencere_bitis 17:25:00, denetimin okuduğu son watermark 17:24:59. Büyük olasılıkla SIGTERM, yığın 85'in kesinleştirme UPDATE'i ile yığın commit'i arasına düştü (ilerleme dosyası yalnız yığın sonunda yazılıyor); doğrulanmadı. Patlama pencerelerini (17:00–17:15 başlangıçlı) etkilemez.
+
+## is/akis_patlama_olcum.py çıktısı
+```
+patlama aralığı (UTC): 17:00:00–17:15:00 · tablodaki toplam satır: 47558 · aralıktaki (pencere,yol): 15147
+
+[patlama içi] en az bir kez ön alarm veren (pencere, yol): 7540 · farklı yol: 511
+  alarm_durumu=geri_cekildi: 84
+  alarm_durumu=kesin: 7456
+  kesin: 7456 · geri çekildi: 84 · hâlâ ön: 0 · alarm_durumu boş: 0
+  kesinleşmeden önce ön alarmlı görünen kesin (ilk_alarm_batch < kesinlesme_batch): 7456 · aynı yığında doğrudan kesin: 0
+
+ilk ön alarm: yığın 12 · ilk_alarm_zamani 17:00:35.468116 UTC → patlama başlangıcından 35.5 s
++-------------------+----------------+-----+--------+------+
+|pencere_baslangic  |yol             |istek|hata_5xx|oran  |
++-------------------+----------------+-----+--------+------+
+|2026-12-09 17:00:00|/               |2957 |2347    |0.7937|
+|2026-12-09 17:00:00|/api/arama      |3023 |2387    |0.7896|
+|2026-12-09 17:00:00|/giris          |3088 |2485    |0.8047|
+|2026-12-09 17:00:00|/hesabim        |3017 |2414    |0.8001|
+|2026-12-09 17:00:00|/kampanya       |3078 |2472    |0.8031|
+|2026-12-09 17:00:00|/odeme          |3016 |2396    |0.7944|
+|2026-12-09 17:00:00|/sepet          |3029 |2413    |0.7966|
+|2026-12-09 17:00:00|/static/app.js  |2963 |2360    |0.7965|
+|2026-12-09 17:00:00|/static/logo.png|3091 |2473    |0.8001|
+|2026-12-09 17:00:00|/urunler        |3070 |2458    |0.8007|
+|2026-12-09 17:00:00|/yardim         |3052 |2466    |0.808 |
++-------------------+----------------+-----+--------+------+
+
+ilk ön alarm yığınının (yığın 12) yazımı bitti: 17:00:42.370000 UTC → patlama başlangıcından 42.4 s
+
+kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis, s; yalnızca ön alarm vermiş ve kesinleşmiş satırlar):
+  n=7540 min=727 medyan=729.0 max=731 ort=728.5960212201592
+  [aralıktaki tüm kesinleşen satırlar] n=15147 min=727 max=731 ort=728.5998547567175
+  aralıktaki kesinleşmemiş satır: 0
+
+pencere başına: alarm veren yol sayısı, kesin, geri çekilen, ilk ön alarm (UTC)
++-------------------+---------------+-----+----+------------+--------------+
+|pencere_baslangic  |alarm_veren_yol|kesin|geri|ilk_on_alarm|son_kesinlesme|
++-------------------+---------------+-----+----+------------+--------------+
+|2026-12-09 17:00:00|507            |507  |0   |17:00:35    |17:17:07      |
+|2026-12-09 17:01:00|509            |509  |0   |17:01:35    |17:18:07      |
+|2026-12-09 17:02:00|511            |511  |0   |17:02:33    |17:19:11      |
+|2026-12-09 17:03:00|507            |507  |0   |17:03:36    |17:20:10      |
+|2026-12-09 17:04:00|509            |509  |0   |17:04:35    |17:21:10      |
+|2026-12-09 17:05:00|510            |510  |0   |17:05:35    |17:22:09      |
+|2026-12-09 17:06:00|507            |507  |0   |17:06:35    |17:23:09      |
+|2026-12-09 17:07:00|509            |509  |0   |17:07:34    |17:24:08      |
+|2026-12-09 17:08:00|509            |509  |0   |17:08:33    |17:25:10      |
+|2026-12-09 17:09:00|508            |508  |0   |17:09:35    |17:26:07      |
+|2026-12-09 17:10:00|507            |507  |0   |17:10:33    |17:27:09      |
+|2026-12-09 17:11:00|508            |508  |0   |17:11:35    |17:28:09      |
+|2026-12-09 17:12:00|508            |508  |0   |17:12:34    |17:29:07      |
+|2026-12-09 17:13:00|510            |509  |1   |17:13:35    |17:30:07      |
+|2026-12-09 17:14:00|421            |338  |83  |17:14:35    |17:31:09      |
++-------------------+---------------+-----+----+------------+--------------+
+
+[patlama dışı] ön alarm vermiş satır: 2104 (kesin: 1937, geri çekildi: 154)
+```
+
+## is/akis_kontrol.py çıktısı (tam)
+```
+
+══ Delta tabloları
+akis_alarm: 47558 satır · 57 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 9389 satır · 12 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 110 satır · 11 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/buyuk-patlama/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 423754
+Parquet dosyası (işlem günlüğündeki): 680 adet · toplam 13122319 bayt · ortalama 19298 bayt · en küçük 4430 · en büyük 24808
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 9389 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 9644 · son durumda alarm: 9398 · geçici (sonradan alarm=false): 246 · alarm veren farklı yol: 511
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-09 17:12:00|2026-12-09 17:17:00|/sepet   |3202 |1593    |0.4975|true |kesin       |2026-12-09 17:12:34.281702|
+|2026-12-09 17:13:00|2026-12-09 17:18:00|/sepet   |3186 |1119    |0.3512|true |kesin       |2026-12-09 17:13:35.410633|
+|2026-12-09 17:08:00|2026-12-09 17:13:00|/        |3175 |2558    |0.8057|true |kesin       |2026-12-09 17:08:33.117886|
+|2026-12-09 17:14:00|2026-12-09 17:19:00|/sepet   |3167 |647     |0.2043|true |kesin       |2026-12-09 17:14:35.378311|
+|2026-12-09 17:07:00|2026-12-09 17:12:00|/        |3155 |2543    |0.806 |true |kesin       |2026-12-09 17:07:34.389969|
+|2026-12-09 17:14:00|2026-12-09 17:19:00|/urunler |3152 |615     |0.1951|true |kesin       |2026-12-09 17:14:35.378311|
+|2026-12-09 17:08:00|2026-12-09 17:13:00|/kampanya|3145 |2521    |0.8016|true |kesin       |2026-12-09 17:08:33.117886|
+|2026-12-09 17:01:00|2026-12-09 17:06:00|/urunler |3141 |2514    |0.8004|true |kesin       |2026-12-09 17:01:35.119008|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 9644 · hâlâ on 13 · kesin 9393 (önceki yığında ön alarmlı 9393, aynı yığında doğrudan 0) · geri çekildi 238 (önceki yığında ön alarmlı 238, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %2.5
+[uretim_sonrasi] ön alarm verilen 9644 · hâlâ on 13 · kesin 9393 (önceki yığında ön alarmlı 9393, aynı yığında doğrudan 0) · geri çekildi 238 (önceki yığında ön alarmlı 238, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %2.5
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 9393, 'on': 13, None: 37914, 'geri_cekildi': 238}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 17:24:59 UTC · kesinleşmiş ama bitişi > watermark: 1010 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 34459 · yalnız tabloda 1010 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+17:00:00 UTC patlaması → ilk ön alarm yığını 12, Delta yazımı bitti 17:00:42.370000 → 42.4 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 2403 · son durumda hâlâ alarm: 2377 · geri çekilen: 26
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 728.8 s, en az 727.3 s, en çok 729.8 s
+17:10:00 UTC patlaması → ilk ön alarm yığını 31, Delta yazımı bitti 17:10:09.178000 → 9.2 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 2286 · son durumda hâlâ alarm: 2286 · geri çekilen: 0
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 729.3 s, en az 727.6 s, en çok 730.9 s
+17:20:00 UTC patlaması → ilk ön alarm yığını 52, Delta yazımı bitti 17:20:42.144000 → 42.1 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 189 · son durumda hâlâ alarm: 65 · geri çekilen: 124
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 728.2 s, en az 726.0 s, en çok 730.2 s
+17:30:00 UTC patlaması → ilk ön alarm yığını 71, Delta yazımı bitti 17:30:10.107000 → 10.1 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 9 · son durumda hâlâ alarm: 2 · geri çekilen: 7
+  bu dakikayı içeren pencerelerden kesinleşen yok
+
+══ ilerleme dosyası · koşu 20261209T165419-4fa6
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=buyuk-patlama
+ana üretim aralığı (UTC): 16:54:45 – 17:30:00
+
+-- akis_alarm: 85 yığın (84 tanesi girdili)
+girdi satırı toplamı: 425128 | kirli toplamı: 827 | tekil toplamı: 423454 | tekrar olarak düşen: 847
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.73 s, en az 8.33 s, en çok 19.24 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.64 s, en çok 45.29 s (83 yığın çifti)
+ANA ÜRETİM yığın süresi: 71 yığın, ortalama 11.80 s, en çok 19.24 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 41.70 s, en çok 45.29 s (70 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 258781, watermark ile düşen toplam 0, en çok durum belleği 67572248 bayt
+operatör stateStoreSave: en çok durum satırı 33498, watermark ile düşen toplam 0, en çok durum belleği 87318004 bayt
+son watermark: 2026-12-09T17:24:59.684Z
+foreachBatch süresi: ortalama 8.23 s, en çok 18.28 s
+kesinleştirme UPDATE: 85 yığında, ortalama 2.34 s, en çok 5.02 s, kesinleşen satır toplamı 34459
+
+-- akis_yavas_yol: 86 yığın (85 tanesi girdili)
+girdi satırı toplamı: 425429 | kirli toplamı: 827 | tekil toplamı: 423754 | tekrar olarak düşen: 848
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.44 s, en az 8.38 s, en çok 24.57 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 42.30 s, en çok 46.68 s (84 yığın çifti)
+ANA ÜRETİM yığın süresi: 71 yığın, ortalama 12.50 s, en çok 24.57 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 42.32 s, en çok 46.68 s (70 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 258781, watermark ile düşen toplam 0, en çok durum belleği 67561120 bayt
+operatör stateStoreSave: en çok durum satırı 7882, watermark ile düşen toplam 0, en çok durum belleği 132841768 bayt
+son watermark: 2026-12-09T17:25:29.773Z
+foreachBatch süresi: ortalama 11.20 s, en çok 21.37 s
+
+-- olaylar: 86 yığın (85 tanesi girdili)
+girdi satırı toplamı: 425429 | kirli toplamı: 827 | tekil toplamı: 423754 | tekrar olarak düşen: 848
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.10 s, en az 1.34 s, en çok 11.77 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 34.01 s, en çok 37.08 s (84 yığın çifti)
+ANA ÜRETİM yığın süresi: 71 yığın, ortalama 3.99 s, en çok 11.77 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 33.88 s, en çok 37.08 s (70 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 258781, watermark ile düşen toplam 0, en çok durum belleği 67576352 bayt
+son watermark: 2026-12-09T17:25:29.773Z
+```

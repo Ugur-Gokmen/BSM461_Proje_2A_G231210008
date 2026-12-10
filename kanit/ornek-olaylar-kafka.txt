@@ -1,0 +1,40 @@
+# KVKK: IP adresleri /24 olarak maskelenmistir (son oktet 0).
+$ docker compose exec araclar python araclar/uretici.py --grup G231210008 --sablon log --hiz 5 --sure 10
+%4|1796398256.241|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~5 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+✓ toplam 50 olay
+
+$ docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --describe --topic web-loglari
+Topic: web-loglari	TopicId: P1opl1sNT7m35eMLgtn_jg	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: web-loglari	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: web-loglari	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+
+$ docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:29092 --topic web-loglari --from-beginning --max-messages 20 --timeout-ms 30000 --property print.partition=true --property print.key=true
+Partition:0	10.200.118.0	{"olay_zamani": "2026-12-04T15:23:33.235Z", "ip": "10.200.118.0", "yontem": "GET", "yol": "/urun/36", "durum": 200, "bayt": 1631, "sure_ms": 26.1, "ajan": "Googlebot/2.1"}
+Partition:0	10.216.58.0	{"olay_zamani": "2026-12-04T15:31:02.230Z", "ip": "10.216.58.0", "yontem": "GET", "yol": "/static/logo.png", "durum": 200, "bayt": 11337, "sure_ms": 27.4, "ajan": "Mozilla/5.0 (Windows NT 10.0)"}
+Partition:0	10.97.15.0	{"olay_zamani": "2026-12-04T15:31:02.230Z", "ip": "10.97.15.0", "yontem": "GET", "yol": "/static/logo.png", "durum": 200, "bayt": 533, "sure_ms": 25.1, "ajan": "Mozilla/5.0 (Android 14)"}
+Partition:0	10.216.58.0	{"olay_zamani": "2026-12-04T15:31:03.231Z", "ip": "10.216.58.0", "yontem": "GET", "yol": "/static/logo.png", "durum": 200, "bayt": 494, "sure_ms": 19.8, "ajan": "Mozilla/5.0 (Android 14)"}
+Partition:0	10.16.24.0	{"olay_zamani": "2026-12-04T15:21:47.822Z", "ip": "10.16.24.0", "yontem": "POST", "yol": "/api/stok/222", "durum": 200, "bayt": 565, "sure_ms": 16.2, "ajan": "Mozilla/5.0 (iPhone)"}
+Partition:0	10.216.58.0	{"olay_zamani": "2026-12-04T15:31:04.232Z", "ip": "10.216.58.0", "yontem": "GET", "yol": "/urun/372", "durum": 200, "bayt": 1061, "sure_ms": 444.5, "ajan": "Googlebot/2.1"}
+Partition:1	10.243.78.0	{"olay_zamani": "2026-12-04T15:30:56.227Z", "ip": "10.243.78.0", "yontem": "GET", "yol": "/urun/436", "durum": 500, "bayt": 3516, "sure_ms": 56.5, "ajan": "Googlebot/2.1"}
+Partition:1	10.7.63.0	{"olay_zamani": "2026-12-04T15:30:56.227Z", "ip": "10.7.63.0", "yontem": "GET", "yol": "/yardim", "durum": 200, "bayt": 1525, "sure_ms": 29.9, "ajan": "Mozilla/5.0 (iPhone)"}
+Partition:1	10.112.25.0	{"olay_zamani": "2026-12-04T15:30:57.228Z", "ip": "10.112.25.0", "yontem": "GET", "yol": "/api/stok/457", "durum": 500, "bayt": 2986, "sure_ms": 720.2, "ajan": "Mozilla/5.0 (iPhone)"}
+Partition:1	10.145.118.0	{"olay_zamani": "2026-12-04T15:30:59.229Z", "ip": "10.145.118.0", "yontem": "GET", "yol": "/urunler", "durum": 200, "bayt": 1753, "sure_ms": 119.9, "ajan": "Mozilla/5.0 (Macintosh)"}
+Partition:1	10.58.61.0	{"olay_zamani": "2026-12-04T15:30:59.229Z", "ip": "10.58.61.0", "yontem": "GET", "yol": "/static/logo.png", "durum": 500, "bayt": 5606, "sure_ms": 529.6, "ajan": "Mozilla/5.0 (Android 14)"}
+Partition:1	10.112.25.0	{"olay_zamani": "2026-12-04T15:30:59.229Z", "ip": "10.112.25.0", "yontem": "GET", "yol": "/urunler", "durum": 304, "bayt": 9364, "sure_ms": 108.9, "ajan": "Mozilla/5.0 (Macintosh)"}
+Partition:1	10.213.109.0	{"olay_zamani": "2026-12-04T15:30:04.520Z", "ip": "10.213.109.0", "yontem": "GET", "yol": "/urun/410", "durum": 200, "bayt": 6036, "sure_ms": 15.8, "ajan": "curl/8.4"}
+Partition:1	10.112.25.0	{"olay_zamani": "2026-12-04T15:31:01.230Z", "ip": "10.112.25.0", "yontem": "POST", "yol": "/api/stok/165", "durum": 200, "bayt": 2818, "sure_ms": 44.2, "ajan": "Mozilla/5.0 (Macintosh)"}
+Partition:1	10.138.228.0	{"olay_zamani": "2026-12-04T15:31:03.231Z", "ip": "10.138.228.0", "yontem": "POST", "yol": "/api/stok/455", "durum": 200, "bayt": 2221, "sure_ms": 6.0, "ajan": "Mozilla/5.0 (Android 14)"}
+Partition:1	10.112.25.0	{"olay_zamani": "2026-12-04T15:31:04.232Z", "ip": "10.112.25.0", "yontem": "GET", "yol": "/api/stok/158", "durum": 200, "bayt": 910, "sure_ms": 16.1, "ajan": "Mozilla/5.0 (Macintosh)"}
+Partition:1	10.138.228.0	{"olay_zamani": "2026-12-04T15:31:05.232Z", "ip": "10.138.228.0", "yontem": "GET", "yol": "/urun/495", "durum": 200, "bayt": 6428, "sure_ms": 113.7, "ajan": "curl/8.4"}
+Partition:1	10.213.109.0	{"olay_zamani": "2026-12-04T15:31:05.232Z", "ip": "10.213.109.0", "yontem": "GET", "yol": "/hesabim", "durum": 200, "bayt": 542, "sure_ms": 43.6, "ajan": "Mozilla/5.0 (Android 14)"}
+Partition:2	10.5.250.0	{"olay_zamani": "2026-12-04T15:30:56.227Z", "ip": "10.5.250.0", "yontem": "GET", "yol": "/api/stok/66", "durum": 500, "bayt": 4434, "sure_ms": 97.7, "ajan": "Mozilla/5.0 (Android 14)"}
+Partition:2	10.5.250.0	{"olay_zamani": "2026-12-04T15:30:56.227Z", "ip": "10.5.250.0", "yontem": "GET", "yol": "/", "durum": 200, "bayt": 2888, "sure_ms": 2.3, "ajan": "Mozilla/5.0 (Windows NT 10.0)"}
+Processed a total of 20 messages
+
+$ docker compose exec kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server kafka:29092 --topic web-loglari
+web-loglari:0:6
+web-loglari:1:12
+web-loglari:2:32

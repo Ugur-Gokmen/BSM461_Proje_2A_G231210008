@@ -1,0 +1,2 @@
+etiket,W,gec_orani,gec_en_fazla_dk,gonderildi,offset_farki,tekil_temiz,akista_yazilan,kacan,kacan_yuzde,dropped_by_watermark_dedupe,dropped_by_watermark_toplulastirma,ilk_on_alarm_s,ort_yigin_s_s1,gecikme_ust_sinir_s_s1,on_alarm,alarm_gercek,alarm_tabloda,alarm_dogru,alarm_kacan,alarm_yanlis,durum_satir_en_cok_olaylar,durum_bellek_mb_olaylar,durum_satir_en_cok_s1,durum_bellek_mb_s1,hiz_gercek
+k3b,11,0.5,15,60000,60117,59870,54374,5496,9.1799,5503,0,43.2,12.02,43.58,17,12,12,12,0,0,54374,10.62,83842,22.25,198.7

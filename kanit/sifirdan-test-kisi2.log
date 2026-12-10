@@ -1,0 +1,159 @@
+# Sıfırdan çalıştırma denemesi — Kişi 2 (yalnızca akış hattı kısmı)
+# başlangıç (UTC): 2026-12-10T16:30:40Z
+# yöntem: yerel depodan temiz klon + dal checkout; README 5.2 adımları mevcut konteynerlerde, --deney-etiketi sifirdan ile ayrı S3 yollarında; down -v YOK
+
+$ git clone <yerel depo> <geçici klasör>; git checkout feat/kisi2-akis-kafka
+klon HEAD : 6ff00ed
+depo HEAD : 6ff00ed
+
+== klon izlenen dosya sayısı ve çalışma-klasörü bağımlılığı
+izlenen dosya: 134
+klonda calisma/ klasörü var mı: hayır
+klonda yerel not dosyaları (ILERLEME, proje notu) var mı: hayır
+is/ ve araclar/ içinde 'calisma/' geçen satır sayısı (toplu_is.py hariç): 0
+
+== is/ ve araclar/ içinde izlenen dosyalar: klon ile çalışan konteynerlerin bağlı olduğu depo karşılaştırması
+farklı dosya sayısı: 0
+
+== sözdizimi: bash -n ve py_compile (klon)
+bash -n tamam: is/deney/buyuk_patlama/kos.sh
+bash -n tamam: is/deney/p7/olcum.sh
+bash -n tamam: is/deney/p7/p7_kos.sh
+bash -n tamam: is/deney/p8/gecveri_kos.sh
+bash -n tamam: is/deney/p8/kafka_kos.sh
+bash -n tamam: is/deney/p8/ortak.sh
+bash -n tamam: is/deney/p8/tepe_kos.sh
+bash -n tamam: is/deney/p8/tepe_t1b.sh
+bash -n tamam: is/deney/restart/restart_kos.sh
+bash -n tamam: is/deney/watermark/watermark_kos.sh
+py_compile tamam: is/akis_es_mongo_yukleyici.py
+py_compile tamam: is/akis_esik_hesapla.py
+py_compile tamam: is/akis_iskelet.py
+py_compile tamam: is/akis_kontrol.py
+py_compile tamam: is/akis_patlama_olcum.py
+py_compile tamam: is/akis_referans.py
+py_compile tamam: is/deney/p7/gecikme.py
+py_compile tamam: is/deney/p7/oldur.py
+py_compile tamam: is/deney/p7/sayim_kisa.py
+py_compile tamam: is/deney/p7/temizle.py
+py_compile tamam: is/deney/p7/yoklayici.py
+py_compile tamam: is/deney/p8/ilk_alarm.py
+py_compile tamam: is/deney/p8/p8yard.py
+py_compile tamam: is/deney/restart/yardimci.py
+py_compile tamam: is/deney/watermark/yardimci.py
+
+== README 5.2 adım 1: konu
+$ kafka-topics.sh --describe --topic web-loglari (silip yeniden oluşturma çalıştırılmadı: veri silinmez)
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
+
+== adım 2: akış işi (arka planda)
+$ spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi sifirdan
+başlatıldı: 16:30:54Z
+koşu 20261210T163101-307b · çıktı=s3 · watermark=11 dk · tetik=30 s · eşik=0.166667 · min_istek=30 · minPartitions=32 · maxOffsetsPerTrigger=1440000
+
+== adım 3: üretici (60 s, 50 olay/s)
+$ uretici.py --grup G231210008 --sablon log --hiz 50 --sure 60
+  2.000 olay gönderildi
+  2.500 olay gönderildi
+✓ toplam 3.000 olay
+üretici bitti: 16:32:50Z
+
+== akış çıktısı: hata taraması (iş durdurulmadan önce)
+Traceback/ERROR/OutOfMemory satırı: 0
+sorgu durum satırları:
+akis_ilerleme.jsonl
+{"tur": "yigin", "kosu_id": "20261210T163101-307b", "yazildi": "2026-12-10T16:33:42.121Z", "sorgu": "akis_alarm", "batch": 4, "baslangic": "2026-12-10T16:33:30.000Z", "girdi": 0, "islem_hizi": 0.0, "s
+{"tur": "cikti", "kosu_id": "20261210T163101-307b", "yazildi": "2026-12-10T16:33:42.503Z", "sorgu": "akis_yavas_yol", "batch": 4, "satir": 0, "ilk10_satir": 0, "yazma_ms": 12325, "bitis": "2026-12-10T
+{"tur": "yigin", "kosu_id": "20261210T163101-307b", "yazildi": "2026-12-10T16:33:42.683Z", "sorgu": "akis_yavas_yol", "batch": 4, "baslangic": "2026-12-10T16:33:30.000Z", "girdi": 0, "islem_hizi": 0.0
+== adım: işi durdur
+1
+$ spark-submit is/akis_kontrol.py --deney-etiketi sifirdan
+
+══ Delta tabloları
+akis_alarm: 3738 satır · 15 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 736 satır · 3 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 10 satır · 1 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/sifirdan/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 2989
+Parquet dosyası (işlem günlüğündeki): 24 adet · toplam 171431 bayt · ortalama 7143 bayt · en küçük 4922 · en büyük 9451
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 736 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 0 · son durumda alarm: 0 · geçici (sonradan alarm=false): 0 · alarm veren farklı yol: 0
++-----------------+-------------+---+-----+--------+----+-----+------------+----------------+
+|pencere_baslangic|pencere_bitis|yol|istek|hata_5xx|oran|alarm|alarm_durumu|ilk_alarm_zamani|
++-----------------+-------------+---+-----+--------+----+-----+------------+----------------+
++-----------------+-------------+---+-----+--------+----+-----+------------+----------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 0 · hâlâ on 0 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+[uretim_sonrasi] ön alarm verilen 0 · hâlâ on 0 · kesin 0 (önceki yığında ön alarmlı 0, aynı yığında doğrudan 0) · geri çekildi 0 (önceki yığında ön alarmlı 0, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = —
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {None: 3738}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 16:21:50 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 0 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilerleme dosyası · koşu 20261210T163101-307b
+parametreler: cikti=s3 watermark_dk=11 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=sifirdan
+
+-- akis_alarm: 5 yığın (3 tanesi girdili)
+girdi satırı toplamı: 3002 | kirli toplamı: 11 | tekil toplamı: 2989 | tekrar olarak düşen: 2
+mikro-yığın süresi (triggerExecution, girdili): ortalama 12.85 s, en az 10.81 s, en çok 15.38 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.58 s, en çok 42.35 s (2 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 2989, watermark ile düşen toplam 0, en çok durum belleği 359976 bayt
+operatör stateStoreSave: en çok durum satırı 7476, watermark ile düşen toplam 0, en çok durum belleği 605216 bayt
+son watermark: 2026-12-10T16:21:50.229Z
+foreachBatch süresi: ortalama 11.04 s, en çok 13.84 s
+kesinleştirme UPDATE: 5 yığında, ortalama 0.72 s, en çok 1.90 s, kesinleşen satır toplamı 0
+
+-- akis_yavas_yol: 5 yığın (3 tanesi girdili)
+girdi satırı toplamı: 3002 | kirli toplamı: 11 | tekil toplamı: 2989 | tekrar olarak düşen: 2
+mikro-yığın süresi (triggerExecution, girdili): ortalama 13.35 s, en az 10.93 s, en çok 16.83 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.61 s, en çok 42.29 s (2 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 2989, watermark ile düşen toplam 0, en çok durum belleği 359912 bayt
+operatör stateStoreSave: en çok durum satırı 1472, watermark ile düşen toplam 0, en çok durum belleği 420016 bayt
+son watermark: 2026-12-10T16:21:50.229Z
+foreachBatch süresi: ortalama 11.69 s, en çok 14.40 s
+
+-- olaylar: 5 yığın (3 tanesi girdili)
+girdi satırı toplamı: 3002 | kirli toplamı: 11 | tekil toplamı: 2989 | tekrar olarak düşen: 2
+mikro-yığın süresi (triggerExecution, girdili): ortalama 5.94 s, en az 3.29 s, en çok 8.36 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 34.72 s, en çok 36.16 s (2 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 2989, watermark ile düşen toplam 0, en çok durum belleği 359976 bayt
+son watermark: 2026-12-10T16:21:50.229Z
+
+== adım 4: ES/Mongo yükleyici (yalnızca komut sözdizimi; ES/Mongo'ya YAZILMADI)
+gerekçe: --deney-etiketi yükleyicide yalnızca kaynak yollarını ayırır, ES/Mongo hedef indeksleri ortaktır; deneme verisi pano ve sunum verisine karışmasın diye yükleme yapılmadı
+$ python is/akis_es_mongo_yukleyici.py --help
+usage: akis_es_mongo_yukleyici.py [-h] [--aralik-sn ARALIK_SN] [--tek-sefer]
+                                  [--tam] [--say]
+                                  [--deney-etiketi DENEY_ETIKETI]
+                                  [--durum-dosya DURUM_DOSYA]
+
+Akış çıktılarını Elasticsearch ve MongoDB'ye yükler
+
+options:
+  -h, --help            show this help message and exit
+  --aralik-sn ARALIK_SN
+                        döngü kipinde turlar arası bekleme
+  --tek-sefer           bir tur yap ve çık
+  --tam                 durumu yok say, her şeyi yeniden yükle
+  --say                 yazmaz; kaynak / ES / Mongo sayımı ve karşılaştırma
+
+== temizlik (taşınmış yardımcı betikle): S3 deney yolları
+$ python is/deney/watermark/yardimci.py temizle sifirdan
+silindi tablolar/akis_deney/sifirdan/: 22 nesne
+silindi islenmis/akis_deney/sifirdan/: 29 nesne
+silindi islenmis/_checkpoint/akis_deney/sifirdan/: 409 nesne
+geçici klon klasörü silindi: evet
+== sonuç: akış işi klondaki kodla (HEAD 6ff00ed, depo ile is/ ve araclar/ aynı) hatasız başladı ve çalıştı; 3.000 olay işlendi (girdi 3.002 = tekil 2.989 + tekrar 2 + kirli 11); tutarlılık denetimleri 0; S3 deney yolları ve klon silindi; down -v çalıştırılmadı; ES/Mongo'ya yazılmadı
+# bitiş (UTC): 2026-12-10T16:35:46Z
