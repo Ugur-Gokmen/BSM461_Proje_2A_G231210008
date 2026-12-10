@@ -9,3 +9,9 @@ R3,1,26658,,29135,0,0,en-fazla-bir-kez,R3,SIGTERM (tetikler arasinda),122,144000
 R1-sinir,1,28865,76.9,0,0,0,tam-bir-kez,R1-sinir,SIGTERM (tetikler arasinda),122,12000,119750,119750,,0,0,0,0
 R4,1,26859,31.5,0,5990,5205,en-az-bir-kez,R4b,kill -9 (olay_yazildi sonrasi),122,1440000,95800,101790,olaylar:5,0,0,0,0
 R5,1,32070,55.1,0,0,0,tam-bir-kez,R5,kill -9 (dosya sink yazarken),125,1440000,95793,95793,akis_alarm:6;akis_yavas_yol:6;olaylar:6,0,0,0,5232
+R3,2,27061,,29537,0,0,en-fazla-bir-kez,R3-2,SIGTERM (tetikler arasinda),123,1440000,95787,66250,,10181,0,0,0
+R3,3,27256,,29951,0,473,en-fazla-bir-kez,R3-3,SIGTERM (tetikler arasinda),122,1440000,95811,65860,,10394,0,0,0
+R4,2,26255,32.9,0,5989,5193,en-az-bir-kez,R4-2,kill -9 (olay_yazildi sonrasi),122,1440000,95797,101786,akis_yavas_yol:5;olaylar:5,0,0,0,0
+R4,3,31670,41.6,0,5985,4958,en-az-bir-kez,R4-3,kill -9 (olay_yazildi sonrasi),122,1440000,95794,101779,akis_alarm:6;akis_yavas_yol:6;olaylar:6,0,0,0,0
+R5,2,31669,41.3,0,0,0,tam-bir-kez,R5-2,kill -9 (dosya sink yazarken),122,1440000,95803,95803,akis_alarm:6;akis_yavas_yol:6;olaylar:6,0,0,0,5207
+R5,3,31671,43.6,0,0,0,tam-bir-kez,R5-3,kill -9 (dosya sink yazarken),122,1440000,95808,95808,akis_alarm:6;akis_yavas_yol:6;olaylar:6,0,0,0,5198
