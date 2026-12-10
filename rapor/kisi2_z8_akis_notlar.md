@@ -275,7 +275,7 @@ Docker'da OOM yok (`OOMKilled=false`). `bsm461-spark` için örneklenen en yüks
 
 ## Büyük patlama testi
 
-Amaç: günde bir kez gelen büyük 5xx patlamasının (TR 20:00–20:15, UTC 17:00–17:15; durum 500/503 olayların %80'i) akışta canlı yakalanması. Koşu: 9 Aralık 2026, tek koşu, 200 olay/s (UTC 16:54:45–17:30:01), ardından 10 olay/s kuyruk (17:37:42'ye kadar), W=11 dk, eşik 0,166667, tetik 30 s, etiket `buyuk-patlama`. Ham çıktı: `kanit/akis-buyuk-patlama.log`; ölçüm betiği `is/akis_patlama_olcum.py`; ekran görüntüleri `kanit/akis-buyuk-patlama-1.png` (TR ~20:03) ve `-2.png` (TR ~20:10).
+Amaç: günde bir kez gelen büyük 5xx patlamasının (TR 20:00–20:15, UTC 17:00–17:15; durum 500/503 olayların %80'i) akışta canlı yakalanması. Koşu: 9 Aralık 2026, tek koşu, 200 olay/s (UTC 16:54:45–17:30:01), ardından 10 olay/s kuyruk (17:37:42'ye kadar), W=11 dk, eşik 0,166667, tetik 30 s, etiket `buyuk-patlama`. Ham çıktı: `kanit/akis-buyuk-patlama.log`; ölçüm betiği `is/akis_patlama_olcum.py`; ekran görüntüsü kaydedilmedi; kanıt `kanit/akis-buyuk-patlama.log`.
 
 | ölçüt | değer |
 |---|---|

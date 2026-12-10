@@ -271,7 +271,7 @@ docker compose exec araclar python araclar/dogrula.py   # Kafka ✅, S3/DuckDB �
 docker compose up -d                                    # S3 servisini sağlıklı duruma geri döndürün
 ```
 
-*(Kişi 2 `Z3/Z8` akış adımları ile Kişi 3 `Z6/Z9/Z10` MongoDB/Elasticsearch/Kibana/grafik adımları ilgili modüller `main` dalına eklendiğinde bu bölüme eklenecektir.)*
+*(Kişi 2'nin Z3/Z8 akış adımları §5.2'de, Kişi 3'ün Z1/Z6/Z9/Z10 adımları `arama_pano/CALISTIRMA.md` dosyasındadır.)*
 
 ### 5.2. Akış hattı (Kişi 2): Kafka → Spark akış → S3 → ES / MongoDB
 
