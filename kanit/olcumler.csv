@@ -307,3 +307,4 @@ Z8,es_mongo_entegrasyon,bes_servis_bellek_toplam_en_cok,5690.2,,,5421.7,MiB,2026
 Z8,es_mongo_entegrasyon,spark_bellek_en_cok,2669.6,,,2441.0,MiB,2026-12-10,Kisi2; etiket p7; docker stats 49 ornek; ortalama 2441.0; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
 Z8,es_mongo_entegrasyon,es_bellek_en_cok,1754.1,,,1630.1,MiB,2026-12-10,Kisi2; etiket p7; docker stats 49 ornek; ortalama 1630.1; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
 Z8,es_mongo_entegrasyon,kibana_bellek_anlik,740,,,,MiB,2026-12-10,Kisi2; tek anlik docker stats; Spark bosta; yalniz ekran goruntusu icin acildi; kaynak kanit/es-mongo-entegrasyon.log; kaynak kanit/es-mongo-entegrasyon.log; tek kosu
+Z2,pushdown_giris_bayt,uc_sutun_durum_ge_400,14.001,,,14.001,MB,2026-12-08,"45.27 MB (112 dosya) log_parquet uzerinde 2988046 kayit tarandi; ReadSchema kazanci %69.1"
