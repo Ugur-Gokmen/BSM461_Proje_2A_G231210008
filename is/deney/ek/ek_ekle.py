@@ -119,7 +119,7 @@ def satirlar(tarih):
     """(satır listesi, uyarılar)"""
     cikti, uyari = [], []
 
-    def grup(bilesen, deney, onek, etiketler_satir, metrikler, not_ortak, sonek, tek_koşu_ok=False, hedef_sonek_tek=""):
+    def grup(bilesen, deney, onek, etiketler_satir, metrikler, not_ortak, sonek, tek_koşu_ok=False, hedef_sonek_tek="", onceki=True):
         # etiketler_satir: [(tur_adı, satır_sözlüğü)] mevcut olanlar
         n = len(etiketler_satir)
         if n < 3 and not tek_koşu_ok:
@@ -133,7 +133,7 @@ def satirlar(tarih):
             s = bicim(v, ond); ort = bicim([sum(v) / len(v)], ond)[0]
             turlar = (s + ["", "", ""])[:3]
             if n >= 3:
-                nots = f"Kisi2; {not_ortak}; 3 tekrar ({' '.join(t for t, _ in etiketler_satir)}); tur1 onceki tek kosu"
+                nots = f"Kisi2; {not_ortak}; 3 tekrar ({' '.join(t for t, _ in etiketler_satir)})" + ("; tur1 onceki tek kosu" if onceki else "")
                 par = f"{onek} {ad}{sonek}"
                 cikti.append([bilesen, deney, par, *turlar, ort, birim, tarih, nots])
             else:
@@ -148,7 +148,7 @@ def satirlar(tarih):
         notg = lambda gd: f"uretici 200/s 300 s; W=11 dk; gec orani 0.5; gec en fazla {gd} dk; kuyruk yok; kaynak kanit/kirilma-deneyi-gecveri.csv"
         grup("Z11", "kirilma_gecveri", "k3b", [(e, by[e]) for e in ("k3b", "k3b-2", "k3b-3") if e in by], GEC_M, notg(15), "_3tekrar")
         a = [(e, by[e]) for e in ("k3a", "k3a-2", "k3a-3") if e in by]
-        grup("Z11", "kirilma_gecveri", "k3a", a, GEC_M, notg(10), "_3tekrar" if len(a) >= 3 else "", tek_koşu_ok=True)
+        grup("Z11", "kirilma_gecveri", "k3a", a, GEC_M, notg(10), "_3tekrar" if len(a) >= 3 else "", tek_koşu_ok=True, onceki=False)
     except FileNotFoundError:
         pass
     # --- Z11 K2 tekrarları ve minPartitions
