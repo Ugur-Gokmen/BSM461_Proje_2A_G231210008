@@ -4,7 +4,7 @@
   docker compose exec spark spark-submit is/akis_kontrol.py                  # tablolar + son koşu
   docker compose exec spark spark-submit is/akis_kontrol.py --sadece-ilerleme [--kosu <id>]
   docker compose exec spark spark-submit is/akis_kontrol.py --deney-etiketi E --ilerleme-dosya F \\
-      --ana-bas 2026-12-06T10:58:30Z --ana-bit 2026-12-06T11:03:30Z --json calisma/watermark/E/kontrol.json
+      --ana-bas 2026-12-06T10:58:30Z --ana-bit 2026-12-06T11:03:30Z --json deney_cikti/watermark/E/kontrol.json
 
 --ana-bas / --ana-bit: ana üretimin (200 olay/s) UTC başlangıç ve bitişi. Verilirse yığın süresi, gecikme üst
 sınırı ve ilk alarm süresi yalnızca bu aralıktaki yığınlardan ve :X0 dakikalarından hesaplanır.
@@ -363,7 +363,7 @@ def surum_karsilastir(spark, y, v1, v2, yigin):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--ilerleme-dosya", default="/kit/calisma/akis_ilerleme.jsonl")
+    ap.add_argument("--ilerleme-dosya", default="/kit/deney_cikti/akis_ilerleme.jsonl")
     ap.add_argument("--kosu", default=None, help="koşu kimliği (varsayılan: dosyadaki son koşu)")
     ap.add_argument("--sadece-ilerleme", action="store_true")
     ap.add_argument("--deney-etiketi", default=None, help="akis_iskelet.py'ye verilen etiket (yollar için)")

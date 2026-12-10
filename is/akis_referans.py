@@ -4,7 +4,7 @@ akış işinin olay Parquet'inde kaç tanesinin bulunduğunu karşılaştırır.
 
   docker compose exec spark spark-submit is/akis_referans.py --deney-etiketi E \\
       --baslangic-offset '{"web-loglari":{"0":10,...}}' --bitis-offset '{"web-loglari":{"0":99,...}}' \\
-      [--gonderildi N] [--json calisma/watermark/E/referans.json]
+      [--gonderildi N] [--json deney_cikti/watermark/E/referans.json]
 
 --deney-etiketi birden çok değer alabilir (checkpoint'siz yeniden başlatma: iki klasörün birleşimi).
 

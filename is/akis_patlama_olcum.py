@@ -3,7 +3,7 @@
 ön alarmların kesin / geri çekilen dağılımı ve kesinleşme gecikmesi.
 
   docker compose exec spark spark-submit is/akis_patlama_olcum.py --deney-etiketi buyuk-patlama \
-      --patlama-bas 2026-12-09T17:00:00Z --patlama-bit 2026-12-09T17:15:00Z --ilerleme-dosya calisma/buyuk-patlama/ilerleme.jsonl
+      --patlama-bas 2026-12-09T17:00:00Z --patlama-bit 2026-12-09T17:15:00Z --ilerleme-dosya deney_cikti/buyuk-patlama/ilerleme.jsonl
 """
 import argparse
 import json

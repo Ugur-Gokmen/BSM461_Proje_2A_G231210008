@@ -34,7 +34,7 @@ import sozlesme as S  # noqa: E402
 from delta_oku import canli_dosyalar, delta_tablo_oku  # noqa: E402
 from ortak import ES_ADRES, MONGO_ADRES, s3 as s3_istemci  # noqa: E402
 
-DURUM_DOSYASI = os.path.join(KOK, "calisma", "yukleyici_durum.json")
+DURUM_DOSYASI = os.path.join(KOK, "deney_cikti", "yukleyici_durum.json")
 OLAY_SUTUNLARI = ["olay_zamani", "ip_maskeli", "yontem", "yol", "durum", "bayt", "sure_ms", "ajan", "kafka_zamani"]
 MASKELI_IP = re.compile(r"^\d{1,3}\.\d{1,3}\.\d{1,3}\.0/24$")
 

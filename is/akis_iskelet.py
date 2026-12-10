@@ -93,7 +93,7 @@ def argumanlar():
     # 1.440.000 = tepe 48.000 olay/s × 30 s: tepe yükte bir yığın bir tetiklik veri alır,
     # yeniden başlatmadan sonraki birikim de bu boyda parçalarla işlenir.
     ap.add_argument("--max-offset", type=int, default=1_440_000, help="maxOffsetsPerTrigger")
-    ap.add_argument("--ilerleme-dosya", default="/kit/calisma/akis_ilerleme.jsonl",
+    ap.add_argument("--ilerleme-dosya", default="/kit/deney_cikti/akis_ilerleme.jsonl",
                     help="mikro-yığın ölçümlerinin yazıldığı JSONL (git dışı)")
     # Deney koşuları üretim tablolarına ve checkpoint'ine dokunmasın diye ayrı yollar (yollar()).
     ap.add_argument("--deney-etiketi", default=None, help="tablo, olay ve checkpoint yollarına deney öneki")
