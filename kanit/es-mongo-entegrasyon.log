@@ -1,0 +1,545 @@
+ES / MONGODB ENTEGRASYON TESTI (Kisi 2, P7) - 2026-12-10
+Amac: akis ciktilarini (Delta alarm, yavas yol, olay Parquet) araclar kapsayicisindaki yukleyici ile Kisi 3 sozlesmesine gore ES ve MongoDB'ye aktarmak; sayilari, idempotentligi, KVKK'yi ve gecikmeyi olcmek.
+Ortam: tek makine, Docker 7.637 GiB; Kafka 4.0.0 (16 bolum), SeaweedFS 4.48, Spark 3.5.3, Elasticsearch 8.15.3, MongoDB 7.0.50, Kibana 8.15.3.
+Yukleyici: is/akis_es_mongo_yukleyici.py (--aralik-sn 15). Akis: is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi <etiket> (esik 0.166667, W=11 dk, tetik 30 s).
+Etiketler: duman (uretim yollari, 50 olay/s) · p7 (ana kosu) · p7g (kisa gecikme kosusu) · R5 (P6 yetim dosya verisi, yalniz sayim). Tum kosular TEK kosudur (tekrar yok) ve her sayinin kaynagi bu dosyadir.
+
+=== 0. ON KOSULLAR / SAPMALAR (olcume girmeyen olaylar) ===
+- ES imaji onceki oturumda indi (1.27 GB); Docker Desktop kapaliydi, bu oturumda acildi; Kafka, S3, Spark, ES, Mongo yeniden baslatildi.
+- Ana kosunun ILK denemesi (uretim yollari, 15:06 UTC): duman kosusunun tablolari silinip ayni yollara yeniden yazilirken akis ilk veri yiginda PATH_NOT_FOUND (s3a://tablolar/akis_alarm ve akis_yol_gecikme) ile durdu; neden dogrulanmadi. Deney etiketli yeni yollarla (p7) yeniden kosuldu; ilk deneme olcume girmedi.
+- araclar kapsayicisinda pkill/pgrep yok: duman kosusunun yukleyicisi ve yoklayicisi durmamisti; araclar yeniden baslatilarak durduruldu, betik calisma/p7/oldur.py ile degistirildi.
+- Ana kosuda alarm gecikmesi yoklayicisi ES'te yalnizca ilk 10.000 belgeyi (match_all) gordu (toplam 23.873): o olcum guvenilmez (n=128 ort 45.69 s medyan 16.70 p95 137.06 en cok 409.46) ve KULLANILMADI. Yoklayici yalnizca alarm asamalarini sorgulayacak sekilde duzeltilip kisa kosu (p7g) ile yeniden olculdu.
+- Ana kosuda olay gecikmesi (es_alinma_zamani - islem_zamani) olculmeden --tam yuklemeler calistirildi; es_alinma_zamani ezildi (n=103511 ort 1284.01 s degeri bu yuzden anlamsiz, KULLANILMADI). Olay gecikmesi p7g kosusunda, tam yukleme yapilmadan olculdu.
+
+=== 1. KURULUM: ONCE / SONRA (calisma/p7/onceki_sonra.py, kur_es_mongo.py) ===
+== ONCE (ozgun sablon, yeni alanli belge) ==
+özgün (HEAD) log-alarmlar şablonu kuruldu
+şablonda alarm_asamasi: False · kesinlesme_zamani: False
+yeni alanlı belge REDDEDİLDİ: BadRequestError BadRequestError(400, 'strict_dynamic_mapping_exception', '[1:320] mapping set to strict, dynamic introduction of [alarm_asamasi] within [_doc] is not allowed')
+
+== kur_es_mongo.py (guncel sablonlar) ==
+Elasticsearch (http://elasticsearch:9200) sürüm 8.15.3
+  ✓ ILM politikası      web-loglari-saklama
+  ✓ ILM politikası      log-ozet-saklama
+  ✓ ingest pipeline     web-loglari-hazirla
+  ✓ indeks şablonu      web-loglari        → web-loglari-*
+  ✓ indeks şablonu      log-alarmlar       → log-alarmlar-*
+  ✓ indeks şablonu      log-yavas-yollar   → log-yavas-yollar-*
+  web-loglari-*        0 indeks
+  log-alarmlar-*       0 indeks
+  log-yavas-yollar-*   0 indeks
+MongoDB (mongodb://mongo:27017) sürüm 7.0.50
+  ✓ koleksiyon canli_alarmlar     güncellendi · 3 indeks
+  ✓ koleksiyon yavas_yollar       güncellendi · 2 indeks
+  ✓ koleksiyon saatlik_analiz     güncellendi · 2 indeks
+  ✓ koleksiyon yol_saglik_ozeti   güncellendi · 2 indeks
+  canli_alarmlar     0 belge · indeksler: _id_, alarm_durumu_1_pencere_baslangic_-1, ttl_pencere_bitis_7gun, yol_1_pencere_baslangic_-1
+  yavas_yollar       0 belge · indeksler: _id_, pencere_bitis_-1, ttl_yazilma_7gun
+  saatlik_analiz     0 belge · indeksler: _id_, kurum_turu_1_tr_saat_1, tr_saat_1
+  yol_saglik_ozeti   0 belge · indeksler: _id_, hata_sayisi_-1, yol_1_yontem_1
+
+== SONRA ==
+şablonda alarm_asamasi: True · kesinlesme_zamani: True
+yeni alanlı belge KABUL EDİLDİ: kesin
+
+=== 2. TESTLER (python -m unittest testler/test_sozlesme.py testler/test_kvkk_kalite.py -v) ===
+----------------------------------------------------------------------
+Ran 22 tests in 1.290s
+
+OK
+(22 testin tamami; ES ve Mongo canli testleri atlanmadi)
+
+=== 3. DUMAN KOSUSU (50 olay/s, 120 s, uretim yollari, yukleyici dongude) ===
+2026-12-10T14:59:57Z BASLA mod=duman
+2026-12-10T15:01:01Z akış başladı
+2026-12-10T15:01:02Z yükleyici, yoklayıcı, stats başladı
+2026-12-10T15:01:03Z ana üretim 15:01:12 UTC'de başlayacak
+2026-12-10T15:03:12Z ana üretim bitti (2026-12-10T15:01:12Z – 2026-12-10T15:03:12Z) gönderilen 6000
+2026-12-10T15:03:12Z kuyruk bitti, gönderilen 0
+2026-12-10T15:03:51Z sorgular bitiş offset'ine ulaştı; 75 s bekleniyor
+2026-12-10T15:05:09Z akış durduruldu
+2026-12-10T15:05:51Z TAMAM mod=duman
+[15:06:00] SAYIM (yazma yok) · yollar: s3a://tablolar/akis_alarm · s3a://tablolar/akis_yavas_yol · s3a://islenmis/akis/log/
+[15:06:00] olay dosyası: günlükte 40 (5985 satır) · klasörde 40 · yetim 0 (0 satır)
+[15:06:00] olay (günlükteki dosyalar): 5985 satır · farklı olay_id 5985 · olay_id çakışması 0
+[15:06:01] akis_alarm: 5547 satır (Delta sürüm 6) · aşamalar {None: 5547}
+[15:06:01] akis_yavas_yol: 12 satır · 2 pencere (Delta sürüm 5)
+[15:06:01] ES    web-loglari(kaynak=akis) 5985 · log-alarmlar 5547 · log-yavas-yollar 12 · hatali-web-loglari 0
+[15:06:01] Mongo canli_alarmlar 5547 · yavas_yollar 2
+[15:06:01] FARK (kaynak − ES): olay 0 · alarm 0 · yavaş yol 0
+[15:06:01] FARK (kaynak − Mongo): alarm 0 · yavaş yol pencere 0
+[15:06:09] alarm alan karşılaştırması (istek, 5xx, aşama, durum): ES eksik 0 uyuşmayan 0 · Mongo eksik 0 uyuşmayan 0
+[15:06:09] toplam_bayt = round(ort_bayt × istek) doğrulaması (olay satırlarından): doğru 12 · yanlış 0 · olaylarda bulunamadı 0
+[15:06:09] yavas_yollar: sıralı yol listesi kaynakla uyuşmayan pencere 0 / 2
+[15:06:09] KVKK: ES'te `ip` alanlı belge 0 · `olay_kimligi` alanlı 0 · ip_maskeli /24 olmayan 0
+Duman verisi (uretim yollari, ES indeksleri, Mongo koleksiyonlari) ana kosudan once silindi.
+
+=== 4. ANA KOSU p7 (200 olay/s x 8 dk + --hiz 10 kuyruk ~13 dk) ===
+2026-12-10T15:14:18Z BASLA mod=ana
+2026-12-10T15:14:52Z akış başladı
+2026-12-10T15:14:54Z yükleyici, yoklayıcı, stats başladı
+2026-12-10T15:14:54Z ana üretim 15:18:30 UTC'de başlayacak
+2026-12-10T15:26:33Z ana üretim bitti (2026-12-10T15:18:30Z – 2026-12-10T15:26:33Z) gönderilen 96000
+2026-12-10T15:39:29Z kuyruk bitti, gönderilen 7740
+2026-12-10T15:39:44Z sorgular bitiş offset'ine ulaştı; 75 s bekleniyor
+2026-12-10T15:41:02Z akış durduruldu
+2026-12-10T15:41:43Z TAMAM mod=ana
+Kafka bas/bit offset: {"web-loglari":{"0":1380455,"1":1662573,"10":1363351,"11":1786152,"12":723925,"13":1098947,"14":933861,"15":1014117,"2":1334206,"3":647573,"4":841230,"5":4140333,"6":1731475,"7":1029353,"8":2212068,"9":1600199}} -> {"web-loglari":{"0":1385761,"1":1696516,"10":1370054,"11":1791505,"12":725894,"13":1102443,"14":938950,"15":1016435,"2":1335328,"3":649698,"4":844871,"5":4141975,"6":1735006,"7":1038437,"8":2229419,"9":1601465}}
+
+--- 4.1 Sayim zinciri (kaynak: calisma/p7/ana/ilerleme.jsonl, olaylar sorgusu gozlem metrikleri) ---
+Kafka mesaji (bit-bas offset toplami) 103939 = kirli elenen 229 + tekrar elenen 199 + tekil 103511
+Uretici gonderilen: ana 96000 + kuyruk 7740 = 103740 (tekrarlar dahil degil); 103740 + 199 tekrar = 103939
+Olay Parquet (S3, _spark_metadata) 103511 satir = ES web-loglari(kaynak=akis) 103511
+
+--- 4.2 Eslesme (yukleyici --say) ---
+== SAY (yukleyici --say) ==
+[15:43:23] SAYIM (yazma yok) · yollar: s3a://tablolar/akis_deney/p7/akis_alarm · s3a://tablolar/akis_deney/p7/akis_yavas_yol · s3a://islenmis/akis_deney/p7/log/
+[15:43:23] olay dosyası: günlükte 336 (103511 satır) · klasörde 336 · yetim 0 (0 satır)
+[15:43:29] olay (günlükteki dosyalar): 103511 satır · farklı olay_id 103511 · olay_id çakışması 0
+[15:43:30] akis_alarm: 23873 satır (Delta sürüm 62) · aşamalar {None: 23733, 'kesin': 59, 'geri_cekildi': 70, 'on': 11}
+[15:43:30] akis_yavas_yol: 60 satır · 6 pencere (Delta sürüm 42)
+[15:43:30] ES    web-loglari(kaynak=akis) 103511 · log-alarmlar 23873 · log-yavas-yollar 60 · hatali-web-loglari 0
+[15:43:30] Mongo canli_alarmlar 23873 · yavas_yollar 6
+[15:43:30] FARK (kaynak − ES): olay 0 · alarm 0 · yavaş yol 0
+[15:43:30] FARK (kaynak − Mongo): alarm 0 · yavaş yol pencere 0
+[15:43:56] alarm alan karşılaştırması (istek, 5xx, aşama, durum): ES eksik 0 uyuşmayan 0 · Mongo eksik 0 uyuşmayan 0
+[15:43:56] toplam_bayt = round(ort_bayt × istek) doğrulaması (olay satırlarından): doğru 60 · yanlış 0 · olaylarda bulunamadı 0
+[15:43:56] yavas_yollar: sıralı yol listesi kaynakla uyuşmayan pencere 0 / 6
+[15:43:56] KVKK: ES'te `ip` alanlı belge 0 · `olay_kimligi` alanlı 0 · ip_maskeli /24 olmayan 0
+
+--- 4.3 Idempotentlik (--tam --tek-sefer, 2 kez; sayilar degismedi) ---
+== IDEMPOTENTLIK: --tam --tek-sefer x2 ==
+-- oncesi:
+ES olay 103511 · alarm 23873 · yavas 60 · Mongo alarm 23873 · yavas 6 · aşamalar ES {yok:23733, geri_cekildi:70, kesin:59, on:11}
+-- tam yukleme 1:
+[15:44:26] tur bitti: alarm satırı 23873 · yavaş yol pencere 6 · olay 103511 · 23.36 s
+ES olay 103511 · alarm 23873 · yavas 60 · Mongo alarm 23873 · yavas 6 · aşamalar ES {yok:23733, geri_cekildi:70, kesin:59, on:11}
+-- tam yukleme 2:
+[15:44:52] tur bitti: alarm satırı 23873 · yavaş yol pencere 6 · olay 103511 · 22.58 s
+ES olay 103511 · alarm 23873 · yavas 60 · Mongo alarm 23873 · yavas 6 · aşamalar ES {yok:23733, geri_cekildi:70, kesin:59, on:11}
+
+== SAY (tam yuklemelerden sonra) ==
+[15:44:56] SAYIM (yazma yok) · yollar: s3a://tablolar/akis_deney/p7/akis_alarm · s3a://tablolar/akis_deney/p7/akis_yavas_yol · s3a://islenmis/akis_deney/p7/log/
+[15:44:56] olay dosyası: günlükte 336 (103511 satır) · klasörde 336 · yetim 0 (0 satır)
+[15:45:02] olay (günlükteki dosyalar): 103511 satır · farklı olay_id 103511 · olay_id çakışması 0
+[15:45:02] akis_alarm: 23873 satır (Delta sürüm 62) · aşamalar {None: 23733, 'kesin': 59, 'geri_cekildi': 70, 'on': 11}
+[15:45:02] akis_yavas_yol: 60 satır · 6 pencere (Delta sürüm 42)
+[15:45:02] ES    web-loglari(kaynak=akis) 103511 · log-alarmlar 23873 · log-yavas-yollar 60 · hatali-web-loglari 0
+[15:45:02] Mongo canli_alarmlar 23873 · yavas_yollar 6
+[15:45:02] FARK (kaynak − ES): olay 0 · alarm 0 · yavaş yol 0
+[15:45:02] FARK (kaynak − Mongo): alarm 0 · yavaş yol pencere 0
+[15:45:28] alarm alan karşılaştırması (istek, 5xx, aşama, durum): ES eksik 0 uyuşmayan 0 · Mongo eksik 0 uyuşmayan 0
+[15:45:28] toplam_bayt = round(ort_bayt × istek) doğrulaması (olay satırlarından): doğru 60 · yanlış 0 · olaylarda bulunamadı 0
+[15:45:28] yavas_yollar: sıralı yol listesi kaynakla uyuşmayan pencere 0 / 6
+[15:45:28] KVKK: ES'te `ip` alanlı belge 0 · `olay_kimligi` alanlı 0 · ip_maskeli /24 olmayan 0
+bitti
+
+--- 4.4 Alarm asamalari: ES log-alarmlar-* (p7 + p7g birlikte; asama terimleri) ---
+geri_cekildi 70 · on 68 · kesin 60 (p7 koşusunda kesin 59 ve geri_cekildi 70 goruldu: kesinlesme asamasi ES ve Mongo'da gorundu)
+
+=== 5. KISA GECIKME KOSUSU p7g (200 olay/s x 4 dk, kuyruk yok; yukleyici ve yoklayici dongude, --tam yukleme yok) ===
+2026-12-10T15:46:28Z BASLA mod=gecikme
+2026-12-10T15:47:01Z akış başladı
+2026-12-10T15:47:02Z yükleyici, yoklayıcı, stats başladı
+2026-12-10T15:47:03Z ana üretim 15:48:30 UTC'de başlayacak
+2026-12-10T15:52:31Z ana üretim bitti (2026-12-10T15:48:30Z – 2026-12-10T15:52:31Z) gönderilen 48000
+2026-12-10T15:52:31Z kuyruk bitti, gönderilen 0
+2026-12-10T15:53:16Z sorgular bitiş offset'ine ulaştı; 75 s bekleniyor
+2026-12-10T15:54:34Z akış durduruldu
+2026-12-10T15:55:15Z TAMAM mod=gecikme
+== SAY etiket p7g (kisa kosu; ES/Mongo'da p7 verisi de var, bu yuzden FARK satirlari bu kosu icin anlamsiz) ==
+akis_alarm Delta sürüm 12 · alarm (ön) satırı 59 · hesaplanamayan 0
+ilk ALARM belgesi aynı yığından (parti_id == ilk_alarm_batch_id): 59 / 59
+ÖN ALARM  MERGE bitişi → ES'te ilk görülme (s): n=59 ort=10.03 medyan=11.70 p95=12.16 en_az=4.71 en_cok=12.16
+OLAY  es_alinma_zamani − islem_zamani (s): n=47895 ort=27.05 p50=27.11 p95=44.03 p99=47.86 en_cok=49.31
+Not: ES'te p7 ve p7g birlikte; iki kosunun alarm_id ortusmesi (ayni yol + pencere): ortak alarm_id (iki koşuda da var): 774 · birleşim 35845
+ES log-alarmlar toplami 35845 = Mongo canli_alarmlar 35845 = birlesim 35845; ES olay 151406 = 103511 + 47895.
+
+--- p7g --say (yalniz p7g kaynagi; ES/Mongo'da p7 de var, FARK satirlari bu kosu icin anlamsiz) ---
+[15:55:27] SAYIM (yazma yok) · yollar: s3a://tablolar/akis_deney/p7g/akis_alarm · s3a://tablolar/akis_deney/p7g/akis_yavas_yol · s3a://islenmis/akis_deney/p7g/log/
+[15:55:27] olay dosyası: günlükte 72 (47895 satır) · klasörde 72 · yetim 0 (0 satır)
+[15:55:29] olay (günlükteki dosyalar): 47895 satır · farklı olay_id 47895 · olay_id çakışması 0
+[15:55:29] akis_alarm: 12746 satır (Delta sürüm 12) · aşamalar {None: 12687, 'on': 58, 'kesin': 1}
+[15:55:29] akis_yavas_yol: 30 satır · 3 pencere (Delta sürüm 9)
+[15:55:29] ES    web-loglari(kaynak=akis) 151406 · log-alarmlar 35845 · log-yavas-yollar 90 · hatali-web-loglari 0
+[15:55:29] Mongo canli_alarmlar 35845 · yavas_yollar 9
+[15:55:29] FARK (kaynak − ES): olay -103511 · alarm -23099 · yavaş yol -60
+[15:55:29] FARK (kaynak − Mongo): alarm -23099 · yavaş yol pencere -6
+[15:55:43] alarm alan karşılaştırması (istek, 5xx, aşama, durum): ES eksik 0 uyuşmayan 0 · Mongo eksik 0 uyuşmayan 0
+[15:55:43] toplam_bayt = round(ort_bayt × istek) doğrulaması (olay satırlarından): doğru 30 · yanlış 0 · olaylarda bulunamadı 0
+[15:55:43] yavas_yollar: sıralı yol listesi kaynakla uyuşmayan pencere 0 / 3
+[15:55:43] KVKK: ES'te `ip` alanlı belge 0 · `olay_kimligi` alanlı 0 · ip_maskeli /24 olmayan 0
+
+=== 6. YETIM DOSYA (P6 R5 verisi, yukleyici --say --deney-etiketi R5, yazmaz) ===
+[15:57:15] SAYIM (yazma yok) · yollar: s3a://tablolar/akis_deney/R5/akis_alarm · s3a://tablolar/akis_deney/R5/akis_yavas_yol · s3a://islenmis/akis_deney/R5/log/
+[15:57:15] olay dosyası: günlükte 104 (95793 satır) · klasörde 111 · yetim 7 (5232 satır)
+[15:57:19] olay (günlükteki dosyalar): 95793 satır · farklı olay_id 95793 · olay_id çakışması 0
+[15:57:19] akis_alarm: 17202 satır (Delta sürüm 18) · aşamalar {None: 17100, 'geri_cekildi': 2, 'on': 99, 'kesin': 1}
+[15:57:19] akis_yavas_yol: 40 satır · 4 pencere (Delta sürüm 13)
+[15:57:20] ES    web-loglari(kaynak=akis) 151406 · log-alarmlar 35845 · log-yavas-yollar 90 · hatali-web-loglari 0
+[15:57:20] Mongo canli_alarmlar 35845 · yavas_yollar 9
+[15:57:20] FARK (kaynak − ES): olay -55613 · alarm -18643 · yavaş yol -50
+[15:57:20] FARK (kaynak − Mongo): alarm -18643 · yavaş yol pencere -5
+[15:57:37] alarm alan karşılaştırması (istek, 5xx, aşama, durum): ES eksik 17202 uyuşmayan 0 · Mongo eksik 17202 uyuşmayan 0
+[15:57:37] toplam_bayt = round(ort_bayt × istek) doğrulaması (olay satırlarından): doğru 40 · yanlış 0 · olaylarda bulunamadı 0
+[15:57:37] yavas_yollar: sıralı yol listesi kaynakla uyuşmayan pencere 4 / 4
+[15:57:37] KVKK: ES'te `ip` alanlı belge 0 · `olay_kimligi` alanlı 0 · ip_maskeli /24 olmayan 0
+
+=== 7. BELLEK (docker stats, 30 s aralik, ana kosu; MiB) ===
+# 2026-12-10T15:14:54Z
+bsm461-es 1.713GiB / 7.637GiB 22.42% 0.80%
+bsm461-araclar 92.34MiB / 7.637GiB 1.18% 0.14%
+bsm461-mongo 165MiB / 7.637GiB 2.11% 0.88%
+bsm461-spark 1.906GiB / 7.637GiB 24.95% 1.74%
+bsm461-kafka 713.2MiB / 7.637GiB 9.12% 1.54%
+bsm461-s3 436MiB / 7.637GiB 5.58% 0.57%
+# 2026-12-10T15:15:27Z
+bsm461-es 1.713GiB / 7.637GiB 22.43% 0.45%
+bsm461-araclar 92.39MiB / 7.637GiB 1.18% 0.11%
+bsm461-mongo 165MiB / 7.637GiB 2.11% 0.34%
+bsm461-spark 1.906GiB / 7.637GiB 24.96% 1.05%
+bsm461-kafka 713.5MiB / 7.637GiB 9.12% 1.05%
+bsm461-s3 436.1MiB / 7.637GiB 5.58% 0.20%
+# 2026-12-10T15:16:00Z
+bsm461-es 1.713GiB / 7.637GiB 22.43% 0.66%
+bsm461-araclar 92.42MiB / 7.637GiB 1.18% 0.12%
+bsm461-mongo 165MiB / 7.637GiB 2.11% 0.32%
+bsm461-spark 1.875GiB / 7.637GiB 24.55% 0.54%
+bsm461-kafka 713.3MiB / 7.637GiB 9.12% 0.96%
+bsm461-s3 436.1MiB / 7.637GiB 5.58% 0.32%
+# 2026-12-10T15:16:33Z
+bsm461-es 1.713GiB / 7.637GiB 22.43% 0.46%
+bsm461-araclar 92.43MiB / 7.637GiB 1.18% 0.16%
+bsm461-mongo 165MiB / 7.637GiB 2.11% 0.37%
+bsm461-spark 1.875GiB / 7.637GiB 24.56% 0.67%
+bsm461-kafka 713.6MiB / 7.637GiB 9.13% 1.29%
+bsm461-s3 444MiB / 7.637GiB 5.68% 0.27%
+# 2026-12-10T15:17:05Z
+bsm461-es 1.713GiB / 7.637GiB 22.43% 0.46%
+bsm461-araclar 92.44MiB / 7.637GiB 1.18% 0.11%
+bsm461-mongo 165MiB / 7.637GiB 2.11% 0.31%
+bsm461-spark 1.876GiB / 7.637GiB 24.57% 0.53%
+bsm461-kafka 713.5MiB / 7.637GiB 9.12% 1.03%
+bsm461-s3 277.5MiB / 7.637GiB 3.55% 0.41%
+# 2026-12-10T15:17:37Z
+bsm461-es 1.713GiB / 7.637GiB 22.43% 4.64%
+bsm461-araclar 92.45MiB / 7.637GiB 1.18% 0.12%
+bsm461-mongo 164.9MiB / 7.637GiB 2.11% 0.34%
+bsm461-spark 1.876GiB / 7.637GiB 24.57% 0.77%
+bsm461-kafka 825.1MiB / 7.637GiB 10.55% 178.99%
+bsm461-s3 276.7MiB / 7.637GiB 3.54% 1.33%
+# 2026-12-10T15:18:10Z
+bsm461-es 1.713GiB / 7.637GiB 22.43% 0.48%
+bsm461-araclar 92.45MiB / 7.637GiB 1.18% 0.13%
+bsm461-mongo 165.2MiB / 7.637GiB 2.11% 0.32%
+bsm461-spark 1.877GiB / 7.637GiB 24.57% 0.53%
+bsm461-kafka 713.7MiB / 7.637GiB 9.13% 1.06%
+bsm461-s3 276.7MiB / 7.637GiB 3.54% 0.27%
+# 2026-12-10T15:18:43Z
+bsm461-es 1.713GiB / 7.637GiB 22.43% 13.25%
+bsm461-araclar 102.1MiB / 7.637GiB 1.31% 0.73%
+bsm461-mongo 165.5MiB / 7.637GiB 2.12% 0.33%
+bsm461-spark 1.891GiB / 7.637GiB 24.76% 0.46%
+bsm461-kafka 713.8MiB / 7.637GiB 9.13% 1.61%
+bsm461-s3 276.7MiB / 7.637GiB 3.54% 0.24%
+# 2026-12-10T15:19:15Z
+bsm461-es 1.703GiB / 7.637GiB 22.30% 0.67%
+bsm461-araclar 101.9MiB / 7.637GiB 1.30% 0.74%
+bsm461-mongo 151.2MiB / 7.637GiB 1.93% 0.60%
+bsm461-spark 2.554GiB / 7.637GiB 33.45% 0.80%
+bsm461-kafka 712.1MiB / 7.637GiB 9.11% 1.71%
+bsm461-s3 440.9MiB / 7.637GiB 5.64% 0.40%
+# 2026-12-10T15:19:47Z
+bsm461-es 1.703GiB / 7.637GiB 22.30% 119.88%
+bsm461-araclar 176.4MiB / 7.637GiB 2.26% 5.40%
+bsm461-mongo 153.3MiB / 7.637GiB 1.96% 8.35%
+bsm461-spark 2.531GiB / 7.637GiB 33.14% 0.88%
+bsm461-kafka 711.5MiB / 7.637GiB 9.10% 4.09%
+bsm461-s3 470.2MiB / 7.637GiB 6.01% 0.52%
+# 2026-12-10T15:20:20Z
+bsm461-es 1.701GiB / 7.637GiB 22.28% 46.17%
+bsm461-araclar 194.5MiB / 7.637GiB 2.49% 8.87%
+bsm461-mongo 151.3MiB / 7.637GiB 1.94% 6.26%
+bsm461-spark 2.529GiB / 7.637GiB 33.11% 0.87%
+bsm461-kafka 711.9MiB / 7.637GiB 9.10% 3.44%
+bsm461-s3 473.6MiB / 7.637GiB 6.06% 3.14%
+# 2026-12-10T15:20:53Z
+bsm461-es 1.691GiB / 7.637GiB 22.14% 121.44%
+bsm461-araclar 198.7MiB / 7.637GiB 2.54% 76.56%
+bsm461-mongo 148.4MiB / 7.637GiB 1.90% 0.55%
+bsm461-spark 2.505GiB / 7.637GiB 32.80% 1.07%
+bsm461-kafka 713.7MiB / 7.637GiB 9.13% 2.47%
+bsm461-s3 472.2MiB / 7.637GiB 6.04% 0.54%
+# 2026-12-10T15:21:25Z
+bsm461-es 1.671GiB / 7.637GiB 21.87% 6.41%
+bsm461-araclar 202.2MiB / 7.637GiB 2.59% 3.51%
+bsm461-mongo 150.8MiB / 7.637GiB 1.93% 0.39%
+bsm461-spark 2.521GiB / 7.637GiB 33.01% 0.72%
+bsm461-kafka 714.7MiB / 7.637GiB 9.14% 2.14%
+bsm461-s3 474.5MiB / 7.637GiB 6.07% 0.46%
+# 2026-12-10T15:21:58Z
+bsm461-es 1.625GiB / 7.637GiB 21.28% 18.42%
+bsm461-araclar 206.2MiB / 7.637GiB 2.64% 2.68%
+bsm461-mongo 156.8MiB / 7.637GiB 2.00% 0.43%
+bsm461-spark 2.521GiB / 7.637GiB 33.01% 187.98%
+bsm461-kafka 718.5MiB / 7.637GiB 9.19% 14.58%
+bsm461-s3 479.9MiB / 7.637GiB 6.14% 0.37%
+# 2026-12-10T15:22:31Z
+bsm461-es 1.625GiB / 7.637GiB 21.28% 9.38%
+bsm461-araclar 207.3MiB / 7.637GiB 2.65% 3.93%
+bsm461-mongo 157.2MiB / 7.637GiB 2.01% 0.61%
+bsm461-spark 2.534GiB / 7.637GiB 33.18% 404.27%
+bsm461-kafka 718.8MiB / 7.637GiB 9.19% 11.57%
+bsm461-s3 480.9MiB / 7.637GiB 6.15% 64.43%
+# 2026-12-10T15:23:03Z
+bsm461-es 1.624GiB / 7.637GiB 21.27% 16.83%
+bsm461-araclar 213.1MiB / 7.637GiB 2.72% 19.03%
+bsm461-mongo 153.8MiB / 7.637GiB 1.97% 0.97%
+bsm461-spark 2.499GiB / 7.637GiB 32.73% 572.87%
+bsm461-kafka 820.1MiB / 7.637GiB 10.49% 166.39%
+bsm461-s3 474.6MiB / 7.637GiB 6.07% 102.91%
+# 2026-12-10T15:23:36Z
+bsm461-es 1.588GiB / 7.637GiB 20.80% 15.83%
+bsm461-araclar 212.5MiB / 7.637GiB 2.72% 4.53%
+bsm461-mongo 150MiB / 7.637GiB 1.92% 0.78%
+bsm461-spark 2.45GiB / 7.637GiB 32.08% 844.19%
+bsm461-kafka 710.5MiB / 7.637GiB 9.09% 4.19%
+bsm461-s3 464.6MiB / 7.637GiB 5.94% 13.44%
+# 2026-12-10T15:24:09Z
+bsm461-es 1.582GiB / 7.637GiB 20.71% 11.45%
+bsm461-araclar 230.7MiB / 7.637GiB 2.95% 4.85%
+bsm461-mongo 150.5MiB / 7.637GiB 1.92% 0.51%
+bsm461-spark 2.448GiB / 7.637GiB 32.05% 652.60%
+bsm461-kafka 708.5MiB / 7.637GiB 9.06% 2.31%
+bsm461-s3 470.2MiB / 7.637GiB 6.01% 8.05%
+# 2026-12-10T15:24:59Z
+bsm461-es 1.58GiB / 7.637GiB 20.69% 7.41%
+bsm461-araclar 235.1MiB / 7.637GiB 3.01% 5.02%
+bsm461-mongo 151.3MiB / 7.637GiB 1.93% 0.46%
+bsm461-spark 2.456GiB / 7.637GiB 32.16% 270.42%
+bsm461-kafka 714.1MiB / 7.637GiB 9.13% 19.15%
+bsm461-s3 472.3MiB / 7.637GiB 6.04% 42.36%
+# 2026-12-10T15:25:32Z
+bsm461-es 1.568GiB / 7.637GiB 20.53% 13.70%
+bsm461-araclar 238.9MiB / 7.637GiB 3.06% 5.14%
+bsm461-mongo 150.2MiB / 7.637GiB 1.92% 0.45%
+bsm461-spark 2.48GiB / 7.637GiB 32.47% 300.52%
+bsm461-kafka 710.7MiB / 7.637GiB 9.09% 7.45%
+bsm461-s3 482.4MiB / 7.637GiB 6.17% 116.91%
+# 2026-12-10T15:26:05Z
+bsm461-es 1.563GiB / 7.637GiB 20.46% 12.32%
+bsm461-araclar 236.1MiB / 7.637GiB 3.02% 4.05%
+bsm461-mongo 151.3MiB / 7.637GiB 1.93% 0.61%
+bsm461-spark 2.489GiB / 7.637GiB 32.60% 804.39%
+bsm461-kafka 706.8MiB / 7.637GiB 9.04% 2.58%
+bsm461-s3 482.9MiB / 7.637GiB 6.18% 12.73%
+# 2026-12-10T15:26:38Z
+bsm461-es 1.563GiB / 7.637GiB 20.47% 9.00%
+bsm461-araclar 239.7MiB / 7.637GiB 3.06% 6.63%
+bsm461-mongo 151.8MiB / 7.637GiB 1.94% 0.85%
+bsm461-spark 2.487GiB / 7.637GiB 32.57% 869.29%
+bsm461-kafka 800.3MiB / 7.637GiB 10.23% 171.90%
+bsm461-s3 491.3MiB / 7.637GiB 6.28% 15.18%
+# 2026-12-10T15:27:11Z
+bsm461-es 1.557GiB / 7.637GiB 20.39% 27.73%
+bsm461-araclar 240.1MiB / 7.637GiB 3.07% 3.77%
+bsm461-mongo 150.8MiB / 7.637GiB 1.93% 1.20%
+bsm461-spark 2.52GiB / 7.637GiB 33.00% 887.63%
+bsm461-kafka 706.4MiB / 7.637GiB 9.03% 2.95%
+bsm461-s3 497.5MiB / 7.637GiB 6.36% 12.48%
+# 2026-12-10T15:27:43Z
+bsm461-es 1.554GiB / 7.637GiB 20.35% 8.72%
+bsm461-araclar 239MiB / 7.637GiB 3.06% 3.05%
+bsm461-mongo 151.8MiB / 7.637GiB 1.94% 0.36%
+bsm461-spark 2.524GiB / 7.637GiB 33.05% 1.08%
+bsm461-kafka 707.3MiB / 7.637GiB 9.04% 1.19%
+bsm461-s3 499MiB / 7.637GiB 6.38% 0.29%
+# 2026-12-10T15:28:15Z
+bsm461-es 1.551GiB / 7.637GiB 20.31% 9.30%
+bsm461-araclar 240.8MiB / 7.637GiB 3.08% 2.23%
+bsm461-mongo 151MiB / 7.637GiB 1.93% 0.85%
+bsm461-spark 2.523GiB / 7.637GiB 33.03% 0.38%
+bsm461-kafka 705.7MiB / 7.637GiB 9.02% 1.04%
+bsm461-s3 495.2MiB / 7.637GiB 6.33% 0.42%
+# 2026-12-10T15:28:48Z
+bsm461-es 1.547GiB / 7.637GiB 20.26% 4.39%
+bsm461-araclar 242MiB / 7.637GiB 3.09% 2.55%
+bsm461-mongo 150.4MiB / 7.637GiB 1.92% 0.34%
+bsm461-spark 2.506GiB / 7.637GiB 32.81% 0.57%
+bsm461-kafka 705MiB / 7.637GiB 9.02% 121.47%
+bsm461-s3 498.4MiB / 7.637GiB 6.37% 0.40%
+# 2026-12-10T15:29:21Z
+bsm461-es 1.55GiB / 7.637GiB 20.29% 8.51%
+bsm461-araclar 242.9MiB / 7.637GiB 3.11% 2.50%
+bsm461-mongo 150.1MiB / 7.637GiB 1.92% 0.35%
+bsm461-spark 2.544GiB / 7.637GiB 33.31% 0.69%
+bsm461-kafka 704.1MiB / 7.637GiB 9.00% 1.10%
+bsm461-s3 517.9MiB / 7.637GiB 6.62% 0.81%
+# 2026-12-10T15:29:53Z
+bsm461-es 1.549GiB / 7.637GiB 20.28% 7.16%
+bsm461-araclar 242.9MiB / 7.637GiB 3.11% 2.35%
+bsm461-mongo 149.6MiB / 7.637GiB 1.91% 0.40%
+bsm461-spark 2.541GiB / 7.637GiB 33.27% 0.60%
+bsm461-kafka 704.8MiB / 7.637GiB 9.01% 1.34%
+bsm461-s3 521.3MiB / 7.637GiB 6.67% 0.30%
+# 2026-12-10T15:30:25Z
+bsm461-es 1.546GiB / 7.637GiB 20.24% 8.00%
+bsm461-araclar 242.4MiB / 7.637GiB 3.10% 2.60%
+bsm461-mongo 149.1MiB / 7.637GiB 1.91% 0.37%
+bsm461-spark 2.538GiB / 7.637GiB 33.24% 0.57%
+bsm461-kafka 703.4MiB / 7.637GiB 8.99% 1.07%
+bsm461-s3 520.8MiB / 7.637GiB 6.66% 0.37%
+# 2026-12-10T15:30:58Z
+bsm461-es 1.544GiB / 7.637GiB 20.22% 7.06%
+bsm461-araclar 241.3MiB / 7.637GiB 3.09% 2.41%
+bsm461-mongo 148.6MiB / 7.637GiB 1.90% 0.33%
+bsm461-spark 2.518GiB / 7.637GiB 32.97% 49.92%
+bsm461-kafka 706.1MiB / 7.637GiB 9.03% 8.16%
+bsm461-s3 522.7MiB / 7.637GiB 6.68% 5.59%
+# 2026-12-10T15:31:31Z
+bsm461-es 1.544GiB / 7.637GiB 20.21% 4.89%
+bsm461-araclar 240.9MiB / 7.637GiB 3.08% 2.48%
+bsm461-mongo 148.4MiB / 7.637GiB 1.90% 0.45%
+bsm461-spark 2.563GiB / 7.637GiB 33.55% 315.05%
+bsm461-kafka 752.3MiB / 7.637GiB 9.62% 102.66%
+bsm461-s3 535.7MiB / 7.637GiB 6.85% 101.34%
+# 2026-12-10T15:32:04Z
+bsm461-es 1.543GiB / 7.637GiB 20.20% 11.70%
+bsm461-araclar 241.7MiB / 7.637GiB 3.09% 9.50%
+bsm461-mongo 148.2MiB / 7.637GiB 1.90% 1.09%
+bsm461-spark 2.57GiB / 7.637GiB 33.65% 410.25%
+bsm461-kafka 704.1MiB / 7.637GiB 9.00% 2.67%
+bsm461-s3 511.1MiB / 7.637GiB 6.54% 31.16%
+# 2026-12-10T15:32:36Z
+bsm461-es 1.543GiB / 7.637GiB 20.20% 13.63%
+bsm461-araclar 242.4MiB / 7.637GiB 3.10% 16.60%
+bsm461-mongo 148.3MiB / 7.637GiB 1.90% 0.56%
+bsm461-spark 2.537GiB / 7.637GiB 33.22% 584.95%
+bsm461-kafka 705.3MiB / 7.637GiB 9.02% 3.06%
+bsm461-s3 511.3MiB / 7.637GiB 6.54% 24.65%
+# 2026-12-10T15:33:09Z
+bsm461-es 1.542GiB / 7.637GiB 20.20% 27.01%
+bsm461-araclar 242.9MiB / 7.637GiB 3.11% 7.77%
+bsm461-mongo 148.1MiB / 7.637GiB 1.89% 0.84%
+bsm461-spark 2.579GiB / 7.637GiB 33.76% 890.71%
+bsm461-kafka 704.7MiB / 7.637GiB 9.01% 2.12%
+bsm461-s3 527.9MiB / 7.637GiB 6.75% 12.99%
+# 2026-12-10T15:33:42Z
+bsm461-es 1.54GiB / 7.637GiB 20.16% 44.29%
+bsm461-araclar 244MiB / 7.637GiB 3.12% 32.87%
+bsm461-mongo 147.2MiB / 7.637GiB 1.88% 8.88%
+bsm461-spark 2.575GiB / 7.637GiB 33.71% 16.24%
+bsm461-kafka 703.3MiB / 7.637GiB 8.99% 50.93%
+bsm461-s3 528.6MiB / 7.637GiB 6.76% 21.50%
+# 2026-12-10T15:34:15Z
+bsm461-es 1.539GiB / 7.637GiB 20.15% 7.45%
+bsm461-araclar 244.1MiB / 7.637GiB 3.12% 2.58%
+bsm461-mongo 147.2MiB / 7.637GiB 1.88% 0.36%
+bsm461-spark 2.571GiB / 7.637GiB 33.67% 0.55%
+bsm461-kafka 812.1MiB / 7.637GiB 10.38% 188.31%
+bsm461-s3 522.3MiB / 7.637GiB 6.68% 0.48%
+# 2026-12-10T15:34:48Z
+bsm461-es 1.539GiB / 7.637GiB 20.16% 7.66%
+bsm461-araclar 245.3MiB / 7.637GiB 3.14% 2.35%
+bsm461-mongo 147.5MiB / 7.637GiB 1.89% 0.31%
+bsm461-spark 2.559GiB / 7.637GiB 33.51% 0.38%
+bsm461-kafka 703.4MiB / 7.637GiB 8.99% 1.03%
+bsm461-s3 514MiB / 7.637GiB 6.57% 0.29%
+# 2026-12-10T15:35:21Z
+bsm461-es 1.538GiB / 7.637GiB 20.14% 6.70%
+bsm461-araclar 245MiB / 7.637GiB 3.13% 2.29%
+bsm461-mongo 146MiB / 7.637GiB 1.87% 3.99%
+bsm461-spark 2.594GiB / 7.637GiB 33.96% 0.78%
+bsm461-kafka 701.1MiB / 7.637GiB 8.97% 1.07%
+bsm461-s3 526.8MiB / 7.637GiB 6.74% 0.36%
+# 2026-12-10T15:35:54Z
+bsm461-es 1.537GiB / 7.637GiB 20.12% 6.56%
+bsm461-araclar 245MiB / 7.637GiB 3.13% 2.57%
+bsm461-mongo 146.1MiB / 7.637GiB 1.87% 1.00%
+bsm461-spark 2.593GiB / 7.637GiB 33.95% 0.50%
+bsm461-kafka 702.3MiB / 7.637GiB 8.98% 1.32%
+bsm461-s3 533.8MiB / 7.637GiB 6.83% 0.40%
+# 2026-12-10T15:36:26Z
+bsm461-es 1.535GiB / 7.637GiB 20.10% 4.16%
+bsm461-araclar 244.5MiB / 7.637GiB 3.13% 2.33%
+bsm461-mongo 145MiB / 7.637GiB 1.85% 0.36%
+bsm461-spark 2.591GiB / 7.637GiB 33.93% 0.54%
+bsm461-kafka 701.3MiB / 7.637GiB 8.97% 0.95%
+bsm461-s3 520.5MiB / 7.637GiB 6.66% 0.25%
+# 2026-12-10T15:36:59Z
+bsm461-es 1.532GiB / 7.637GiB 20.07% 15.59%
+bsm461-araclar 245.1MiB / 7.637GiB 3.13% 7.16%
+bsm461-mongo 143.9MiB / 7.637GiB 1.84% 0.73%
+bsm461-spark 2.577GiB / 7.637GiB 33.74% 119.00%
+bsm461-kafka 805.1MiB / 7.637GiB 10.30% 163.89%
+bsm461-s3 515.2MiB / 7.637GiB 6.59% 83.16%
+# 2026-12-10T15:37:32Z
+bsm461-es 1.531GiB / 7.637GiB 20.05% 6.56%
+bsm461-araclar 244.8MiB / 7.637GiB 3.13% 2.61%
+bsm461-mongo 143.5MiB / 7.637GiB 1.83% 0.37%
+bsm461-spark 2.607GiB / 7.637GiB 34.14% 143.79%
+bsm461-kafka 701.7MiB / 7.637GiB 8.97% 2.99%
+bsm461-s3 536.3MiB / 7.637GiB 6.86% 48.31%
+# 2026-12-10T15:38:04Z
+bsm461-es 1.527GiB / 7.637GiB 20.00% 9.29%
+bsm461-araclar 244.1MiB / 7.637GiB 3.12% 2.99%
+bsm461-mongo 142.6MiB / 7.637GiB 1.82% 1.09%
+bsm461-spark 2.606GiB / 7.637GiB 34.13% 271.24%
+bsm461-kafka 699.4MiB / 7.637GiB 8.94% 1.58%
+bsm461-s3 537.4MiB / 7.637GiB 6.87% 21.34%
+# 2026-12-10T15:38:36Z
+bsm461-es 1.523GiB / 7.637GiB 19.94% 12.63%
+bsm461-araclar 245.1MiB / 7.637GiB 3.13% 4.20%
+bsm461-mongo 142.1MiB / 7.637GiB 1.82% 0.51%
+bsm461-spark 2.581GiB / 7.637GiB 33.79% 733.49%
+bsm461-kafka 698MiB / 7.637GiB 8.93% 2.59%
+bsm461-s3 537.1MiB / 7.637GiB 6.87% 15.81%
+# 2026-12-10T15:39:10Z
+bsm461-es 1.519GiB / 7.637GiB 19.89% 10.65%
+bsm461-araclar 246.7MiB / 7.637GiB 3.15% 4.23%
+bsm461-mongo 141.5MiB / 7.637GiB 1.81% 0.59%
+bsm461-spark 2.605GiB / 7.637GiB 34.11% 783.46%
+bsm461-kafka 695.8MiB / 7.637GiB 8.90% 36.22%
+bsm461-s3 532.9MiB / 7.637GiB 6.82% 18.86%
+# 2026-12-10T15:39:43Z
+bsm461-es 1.535GiB / 7.637GiB 20.10% 6.90%
+bsm461-araclar 240.5MiB / 7.637GiB 3.08% 5.89%
+bsm461-mongo 140.9MiB / 7.637GiB 1.80% 0.35%
+bsm461-spark 2.601GiB / 7.637GiB 34.06% 0.78%
+bsm461-kafka 697.7MiB / 7.637GiB 8.92% 1.18%
+bsm461-s3 534.3MiB / 7.637GiB 6.83% 0.36%
+# 2026-12-10T15:40:15Z
+bsm461-es 1.515GiB / 7.637GiB 19.84% 6.57%
+bsm461-araclar 240.5MiB / 7.637GiB 3.08% 2.64%
+bsm461-mongo 141.2MiB / 7.637GiB 1.81% 0.34%
+bsm461-spark 2.594GiB / 7.637GiB 33.97% 0.41%
+bsm461-kafka 697.6MiB / 7.637GiB 8.92% 1.06%
+bsm461-s3 525MiB / 7.637GiB 6.71% 0.41%
+# 2026-12-10T15:40:47Z
+bsm461-es 1.515GiB / 7.637GiB 19.84% 9.82%
+bsm461-araclar 239.9MiB / 7.637GiB 3.07% 2.46%
+bsm461-mongo 141MiB / 7.637GiB 1.80% 0.33%
+bsm461-spark 2.567GiB / 7.637GiB 33.61% 0.58%
+bsm461-kafka 697.7MiB / 7.637GiB 8.92% 1.49%
+bsm461-s3 525.3MiB / 7.637GiB 6.72% 0.37%
+# 2026-12-10T15:41:20Z
+bsm461-es 1.515GiB / 7.637GiB 19.84% 8.67%
+bsm461-araclar 239.9MiB / 7.637GiB 3.07% 2.57%
+bsm461-mongo 141.2MiB / 7.637GiB 1.81% 0.36%
+bsm461-spark 38.9MiB / 7.637GiB 0.50% 0.00%
+bsm461-kafka 698.6MiB / 7.637GiB 8.93% 1.27%
+bsm461-s3 524.9MiB / 7.637GiB 6.71% 0.34%
+Ozet (49 ornek): ES en cok 1754.1 · Spark en cok 2669.6 · Kafka 825.1 · S3 537.4 · Mongo 165.5 · araclar 246.7; besi birlikte (kafka+s3+spark+es+mongo) en cok 5690.2 ort 5421.7 / sinir 7820.3 MiB. OOMKilled=false (spark, es, mongo, kafka, s3), yeniden baslama 0.
+
+=== 8. KIBANA (kibana_kur.py; yalniz ekran goruntusu icin acildi) ===
+Kibana 8.15.3 (http://kibana:5601) · durum available
+✓ 9 nesne içe aktarıldı → http://localhost:5601/app/dashboards#/view/e-ticaret-web-log-panosu
+Tek anlik docker stats (Spark bosta, Kibana dahil yedi kapsayici):
+bsm461-kibana 740MiB / 7.637GiB 9.46%
+bsm461-es 1.845GiB / 7.637GiB 24.16%
+bsm461-araclar 75.83MiB / 7.637GiB 0.97%
+bsm461-mongo 158.8MiB / 7.637GiB 2.03%
+bsm461-spark 286.5MiB / 7.637GiB 3.66%
+bsm461-kafka 691MiB / 7.637GiB 8.84%
+bsm461-s3 330.5MiB / 7.637GiB 4.23%
+Ekran goruntusu kanit/kibana-pano-akis.png kullanici tarafindan kaydedilecek.

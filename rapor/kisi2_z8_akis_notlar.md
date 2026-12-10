@@ -295,6 +295,47 @@ Yorum:
 - Açık nokta: son kontrolde "kesinleşmiş ama bitişi > watermark" 1.010 çıktı (0 beklenir). Yığın 85'in ilerleme kaydı yok ve tablodaki en büyük kesinleşmiş bitiş 17:25:00; olası neden SIGTERM'in yığın 85'in kesinleştirme UPDATE'i ile commit'i arasına düşmesi (doğrulanmadı). Patlama pencerelerini etkilemez.
 - Sınır: tek koşu; 200 olay/s'de ölçüldü, 6.000 / 48.000 olay/s'de değil.
 
+## Servis ve arama katmanına aktarım (P7)
+
+Amaç: akış çıktılarını (alarm, yavaş yol, olaylar) Kişi 3'ün sözleşmesine (`arama_pano/SOZLESME.md`) göre Elasticsearch ve MongoDB'ye taşımak. Ham çıktı: `kanit/es-mongo-entegrasyon.log`; sayılar `kanit/olcumler.csv` (`Z8,es_mongo_entegrasyon`). Tüm koşular tek koşudur (200 olay/s; ana koşu 8 dk + yaklaşık 13 dk 10 olay/s kuyruk, etiket `p7`; gecikme koşusu 4 dk, etiket `p7g`).
+
+**Tasarım ve bedeli.** Akış işi S3'e yazar (Delta ve Parquet); `araclar` kapsayıcısındaki `is/akis_es_mongo_yukleyici.py` (15 s aralıkla döngü) S3'ten okuyup ES ve MongoDB'ye yazar. Spark içinden yazmak yerine bu seçildi: Spark kapsayıcısına ES ve Mongo bağlayıcı paketi kurulmadı, akış işine dokunulmadı, S3 çıktısı tek doğruluk kaynağı kaldı. Bedeli: ek bir süreç (tek yükleyici, tek makine) ve ek gecikme (aşağıda). Alarm ve yavaş yol tabloları Delta `_delta_log`'dan, olaylar yalnızca dosya sink'inin `_spark_metadata` günlüğünden okunur.
+
+**Eşleşen sayılar (etiket `p7`, kaynak `kanit/es-mongo-entegrasyon.log`).**
+
+| kaynak | ES | Mongo | fark |
+|---|---|---|---|
+| olaylar: Parquet (`_spark_metadata`) 103.511 satır | 103.511 | — | 0 |
+| `akis_alarm` (Delta) 23.873 satır | 23.873 | 23.873 | 0 |
+| `akis_yavas_yol` (Delta) 60 satır, 6 pencere | 60 | 6 belge (pencere başına 1) | 0 |
+
+Zincir: Kafka 103.939 mesaj = kirli elenen 229 + tekrar elenen 199 + tekil 103.511. Alan alan karşılaştırma (istek, 5xx, aşama, durum): ES ve Mongo'da eksik 0, uyuşmayan 0. `toplam_bayt` (`akis_yavas_yol`'da yok; `round(ort_bayt × istek)` ile türetildi) olay satırlarından yeniden toplanarak doğrulandı: 60/60. `hatali-web-loglari` 0; ES'te `ip` alanlı belge 0, `olay_kimligi` alanlı 0, `ip_maskeli` /24 olmayan 0. `olay_id` /24 maskeli IP'den hesaplandığı hâlde çakışma 0 (103.511 farklı kimlik). Ön/kesin aşamalar ES ve Mongo'da görüldü: `kesin` 59, `geri_cekildi` 70, `on` 11 (kuyruk sayesinde; kuyruksuz W=11 ile kesinleşme görünmez).
+
+**Idempotentlik.** Her yazım sözleşmedeki `_id` ile yapılır (ES `index` eylemi, Mongo `ReplaceOne` upsert). `--tam --tek-sefer` iki kez çalıştırıldı (üç yerine iki, zaman kısıtı): ES olay, alarm, yavaş yol ve Mongo sayıları iki turda da değişmedi (103.511 / 23.873 / 60 ve 23.873 / 6). Tam yükleme süresi 23,36 s ve 22,58 s (ortalama 22,97 s).
+
+**Ek gecikme (etiket `p7g`, tek koşu, tam yükleme yapılmadan).**
+
+| ölçüt | değer |
+|---|---|
+| Ön alarm: yığının MERGE bitişi → ES'te ilk görülme (n=59) | ortalama 10,03 s; medyan 11,70; p95 12,16; en az 4,71; en çok 12,16 |
+| Olay: Kafka zamanı → `es_alinma_zamani` (n=47.895) | ortalama 27,05 s; p50 27,11; p95 44,03; p99 47,86; en çok 49,31 |
+
+Olay gecikmesi esas olarak dosya sink'inin 30 s tetiği ile yükleyicinin 15 s aralığından gelir. Alarm gecikmesi yükleyici aralığına bağlıdır (en çok 12,16 s ölçüldü). Alarm indeksinde `es_alinma_zamani` olmadığından alarm gecikmesi ES'i her saniye yoklayan bir gözlemciyle ölçüldü. Kart sınırı olan 120 s uyarı süresine bu ek gecikme eklenir: ilk ön alarm 42,4 s içinde tabloya yazıldıysa (büyük patlama testi) ES'te yaklaşık 12 s sonra görünür; bu iki ölçüm farklı koşulardan olduğu için toplanıp tek sayı olarak sunulmadı.
+
+**Strict mapping ve şablon.** `log-alarmlar` şablonu `alarm_asamasi` ve `kesinlesme_zamani` olmadan strict olduğundan yeni alanlı belge `strict_dynamic_mapping_exception` ile reddedildi; sözleşme eki ve `kur_es_mongo.py` sonrası kabul edildi (log, bölüm 1). Şablon güncellemesi var olan bir `log-alarmlar-*` indeksini değiştirmez.
+
+**Yetim dosya.** P6'nın R5 verisinde olay klasöründe 111 dosya, `_spark_metadata` günlüğünde 104 dosya var; 7 yetim dosya (5.232 satır) yükleyici tarafından yüklenmez. P6 ölçümüyle aynı. `p7` ve `p7g` koşularında yetim 0.
+
+**Bellek (ana koşu, 49 örnek, 30 s aralık).** Kafka, S3, Spark, ES ve Mongo birlikteyken toplam en çok 5.690,2 MiB (ortalama 5.421,7; Docker sınırı 7.820,3 MiB). Servis başına en çok: Spark 2.669,6; ES 1.754,1; Kafka 825,1; S3 537,4; Mongo 165,5 MiB. `OOMKilled=false`. Kibana yalnızca ekran görüntüsü için açıldı; tek anlık ölçümde 740 MiB (Spark boştaydı, bu yüzden toplamla karşılaştırılmadı).
+
+**Sınırlar ve açık noktalar.**
+
+- Yük 200 olay/s ve tek yükleyici süreci; yüksek hızda yükleyicinin yetişip yetişmediği sınanmadı. Gecikmeler tek koşu.
+- `akis_alarm` her (pencere, yol) satırını tutar; yükleyici hepsini ES/Mongo'ya yazar (23.873 belgeden aşaması dolu olan 140 tanesi: hesap %0,59). Yalnızca alarm satırlarını yüklemek belge sayısını çok düşürür; bu bir ekip kararıdır.
+- ES'te `p7` ve `p7g` birlikte durur; aynı (yol, pencere) iki koşuda da bulunan 774 belge üst üste yazıldı (ES olay 151.406 = 103.511 + 47.895; alarm 35.845 = birleşim).
+- Ana koşunun ilk denemesinde üretim yollarında Delta tablosu açılmadı (PATH_NOT_FOUND; duman koşusu tabloları silindikten sonra aynı yola yeniden yazılırken). Neden doğrulanmadı; deney etiketli yollara geçildi. Ana koşuda ilk alarm gecikmesi ölçümü yoklayıcının 10.000 belge sınırı yüzünden geçersizdi ve olay gecikmesi `--tam` yüklemelerle ezildi; ikisi `p7g` koşusunda yeniden ölçüldü.
+- Kibana ekran görüntüsü (`kanit/kibana-pano-akis.png`) ayrıca eklenecek.
+
 ## Açık noktalar
 
 - P5 tamamlandı: W=11 ile 200 olay/s'de kayıp 0, W=2 ile %9,4 (kart) ve %18,6 (0,30); `numRowsDroppedByWatermark` operatör düzeyinde ölçüldü. Kalanlar: W için ara değerler (2 ile 11 arası, 51 s altı) ve W=2 için tekrarlı koşular ölçülmedi.
