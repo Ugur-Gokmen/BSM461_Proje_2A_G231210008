@@ -1,5 +1,6 @@
 #!/bin/bash
-# P8 K1 (Kafka düğüm kaybı) + K1b (kapalı Kafka'ya üretici, 3 tekrar). Git dışı.
+# P8 K1 (Kafka düğüm kaybı) + K1b (kapalı Kafka'ya üretici, 3 tekrar).
+#   MOD=k1-tekrar K1_ETIKETLER="k1-2 k1-3"  yalnız K1 tekrarları (ek ölçüm)
 #   nohup bash is/deney/p8/kafka_kos.sh > deney_cikti/p8/kafka-kos.log 2>&1 < /dev/null &
 source "$(dirname "$0")/ortak.sh"
 LOGF=${KANIT_CIKTI:-deney_cikti/kanit}/kirilma-deneyi-kafka.log
@@ -7,20 +8,20 @@ LOGF=${KANIT_CIKTI:-deney_cikti/kanit}/kirilma-deneyi-kafka.log
 log() { echo "$*" | maske >> "$LOGF"; }
 logd() { maske >> "$LOGF"; }
 
-k1() {
-  E=k1; local D=$P/k1
+k1() { # [etiket]: k1 (ilk koşu) ya da k1-2, k1-3 (tekrarlar)
+  local ET=${1:-k1}; E=$ET; local D=$P/$ET
   bitis_kontrolu K1 || return 1
   on_kontrol
   rm -rf "$D"; mkdir -p "$D"
   $ARAC $YARD temizle $E >/dev/null 2>&1 || hata "S3 temizligi basarisiz"
   local KESINTI=120 URET_UZUN=900 KESME_SAAT=570   # X9:30 (epoch % 600 == 570)
   [ "$MOD" = "duman" ] && KESINTI=30
-  dur "BASLA K1 (kesinti ${KESINTI} s)"
+  dur "BASLA $ET (kesinti ${KESINTI} s)"
   log "================================================================================"
-  log "K1 KAFKA DÜĞÜM KAYBI · başlangıç $(simdi) · ortam: docker compose ps (başlangıç):"
+  log "K1 KAFKA DÜĞÜM KAYBI · $ET · başlangıç $(simdi) · ortam: docker compose ps (başlangıç):"
   docker compose ps -a --format 'table {{.Name}}\t{{.Status}}' | logd
-  log "komut (akış): spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi k1 --ilerleme-dosya deney_cikti/p8/k1/ilerleme.jsonl"
-  docker compose exec -T -d -e PYTHONIOENCODING=utf-8 spark bash -c "exec spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi k1 --ilerleme-dosya deney_cikti/p8/k1/ilerleme.jsonl > deney_cikti/p8/k1/spark-1.out 2>&1" || hata "akis baslatilamadi"
+  log "komut (akış): spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi $ET --ilerleme-dosya deney_cikti/p8/$ET/ilerleme.jsonl"
+  docker compose exec -T -d -e PYTHONIOENCODING=utf-8 spark bash -c "exec spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi $ET --ilerleme-dosya deney_cikti/p8/$ET/ilerleme.jsonl > deney_cikti/p8/$ET/spark-1.out 2>&1" || hata "akis baslatilamadi"
   local i ok=0
   for i in $(seq 1 60); do
     sleep 5
@@ -52,10 +53,10 @@ k1() {
   echo "EKRAN_GORUNTUSU_ANI K1-kafka-kapali $(simdi)" | tee -a $DURUM
   docker compose ps -a --format 'table {{.Name}}\t{{.Status}}' > $D/ps-kesinti.txt
   sleep 55
-  $SPARK tail -n 25 deney_cikti/p8/k1/spark-1.out > $D/spark-kesinti-1.txt 2>&1
+  $SPARK tail -n 25 deney_cikti/p8/$ET/spark-1.out > $D/spark-kesinti-1.txt 2>&1
   tail -n 6 $D/uretici.txt > $D/uretici-kesinti-1.txt 2>&1
   bekle_until $((STOP_BIT_EP + KESINTI))
-  $SPARK tail -n 40 deney_cikti/p8/k1/spark-1.out > $D/spark-kesinti-2.txt 2>&1
+  $SPARK tail -n 40 deney_cikti/p8/$ET/spark-1.out > $D/spark-kesinti-2.txt 2>&1
   tail -n 6 $D/uretici.txt > $D/uretici-kesinti-2.txt 2>&1
   T_START=$(ksimdi)
   docker compose start kafka >> $D/docker-stop.txt 2>&1
@@ -80,7 +81,7 @@ k1() {
   if [ "$OTO" = "hayir" ]; then
     $SPARK pkill -9 -f 'is/akis_iskele[t].py' >/dev/null 2>&1; surec_bekle_yok
     T_RESTART=$(ksimdi)
-    docker compose exec -T -d -e PYTHONIOENCODING=utf-8 spark bash -c "exec spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi k1 --ilerleme-dosya deney_cikti/p8/k1/ilerleme.jsonl > deney_cikti/p8/k1/spark-2.out 2>&1" || hata "yeniden baslatilamadi"
+    docker compose exec -T -d -e PYTHONIOENCODING=utf-8 spark bash -c "exec spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi $ET --ilerleme-dosya deney_cikti/p8/$ET/ilerleme.jsonl > deney_cikti/p8/$ET/spark-2.out 2>&1" || hata "yeniden baslatilamadi"
     dur "K1: akis ayni checkpoint ile yeniden baslatildi ($T_RESTART)"
   fi
   ok=0
@@ -118,10 +119,10 @@ k1() {
     echo "-- toparlanma (P6 tanımı: referans an → Kafka başına (BIT) ulaşan ilk S1 yığını bitişi):"
     echo "referans: Kafka offset yanıtı $T_OFS"; $ARAC $YARD toparlanma /kit/$D/ilerleme.jsonl "$BIT" "$T_OFS"
     [ -n "$T_RESTART" ] && { echo "referans: yeniden başlatma komutu $T_RESTART"; $ARAC $YARD toparlanma /kit/$D/ilerleme.jsonl "$BIT" "$T_RESTART"; }
-    echo; echo "-- referans (yer gerçeği): spark-submit is/akis_referans.py --deney-etiketi k1 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi ${GOND:-?}"
-    $SPARK bash -c "set -o pipefail; spark-submit is/akis_referans.py --deney-etiketi k1 --baslangic-offset @deney_cikti/p8/k1/bas.json --bitis-offset @deney_cikti/p8/k1/bit.json ${GOND:+--gonderildi $GOND} --json deney_cikti/p8/k1/referans.json 2>&1 | cat"
-    echo; echo "-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi k1 --ana-bas $S --ana-bit $U_BIT"
-    $SPARK bash -c "set -o pipefail; spark-submit is/akis_kontrol.py --deney-etiketi k1 --ilerleme-dosya deney_cikti/p8/k1/ilerleme.jsonl --ana-bas $S --ana-bit $U_BIT --json deney_cikti/p8/k1/kontrol.json 2>&1 | cat"
+    echo; echo "-- referans (yer gerçeği): spark-submit is/akis_referans.py --deney-etiketi $ET --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi ${GOND:-?}"
+    $SPARK bash -c "set -o pipefail; spark-submit is/akis_referans.py --deney-etiketi $ET --baslangic-offset @deney_cikti/p8/$ET/bas.json --bitis-offset @deney_cikti/p8/$ET/bit.json ${GOND:+--gonderildi $GOND} --json deney_cikti/p8/$ET/referans.json 2>&1 | cat"
+    echo; echo "-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi $ET --ana-bas $S --ana-bit $U_BIT"
+    $SPARK bash -c "set -o pipefail; spark-submit is/akis_kontrol.py --deney-etiketi $ET --ilerleme-dosya deney_cikti/p8/$ET/ilerleme.jsonl --ana-bas $S --ana-bit $U_BIT --json deney_cikti/p8/$ET/kontrol.json 2>&1 | cat"
   } 2>&1 | logd
   # temiz duruma dönüş
   {
@@ -129,12 +130,12 @@ k1() {
     docker compose ps -a --format 'table {{.Name}}\t{{.Status}}'
     docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --describe --topic web-loglari | head -2
     echo "akış süreci: $(surec_var && echo var || echo yok) · üretici süreci: $($ARAC sh -c 'for p in /proc/[0-9]*; do tr "\0" " " < $p/cmdline 2>/dev/null | grep -q "^python araclar/uretici.py" && echo var; done; true' | head -1)"
-    echo "S3 deney öneki (temizlik öncesi):"; $ARAC $YARD say akis_deney/k1
+    echo "S3 deney öneki (temizlik öncesi):"; $ARAC $YARD say akis_deney/$ET
   } 2>&1 | logd
   $ARAC $YARD temizle $E 2>&1 | logd
-  $ARAC $YARD say akis_deney/k1 2>&1 | sed 's/^/temizlik sonrası: /' | logd
+  $ARAC $YARD say akis_deney/$ET 2>&1 | sed 's/^/temizlik sonrası: /' | logd
   durum_ilerleme "K1 tamam"
-  dur "TAMAM K1"
+  dur "TAMAM $ET"
 }
 
 k1b() { # $1 tekrar no
@@ -166,7 +167,8 @@ k1b() { # $1 tekrar no
 }
 
 dur "KAFKA KOSU BASLADI (pid $$) mod=${MOD:-gercek}"
-if [ "$MOD" = "duman" ]; then k1; exit 0; fi
+if [ "$MOD" = "duman" ]; then k1 ${K1_ETIKETLER:-k1}; exit 0; fi
+if [ "$MOD" = "k1-tekrar" ]; then for et in ${K1_ETIKETLER:-k1-2 k1-3}; do k1 $et; done; dur "K1 TEKRAR KOSU TAMAM"; exit 0; fi
 if [ "$MOD" = "k1b-kalan" ]; then NLIST="2 3"; else k1; NLIST="1 2 3"; fi
 for n in $NLIST; do k1b $n; done
 {

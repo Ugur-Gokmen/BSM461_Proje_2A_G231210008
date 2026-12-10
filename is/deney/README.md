@@ -14,6 +14,11 @@ Bu klasördeki betikler `kanit/` altındaki akış deneylerini yeniden üretmek 
 | `p8/tepe_kos.sh`, `p8/tepe_t1b.sh` | Z11 K2: tepe yük kademeleri | ≈30 dk | `nohup bash is/deney/p8/tepe_kos.sh > deney_cikti/p8/tepe-kos.log 2>&1 < /dev/null &` |
 | `p8/gecveri_kos.sh` | Z11 K3b: geç veri W'yi aşıyor | ≈15 dk | `nohup bash is/deney/p8/gecveri_kos.sh > deney_cikti/p8/gecveri-kos.log 2>&1 < /dev/null &` |
 
+| `ek/ek_kuyruk.sh` | Ek ölçümler (tekrarlar, K3a, minPartitions 0↔32): yukarıdaki betikleri ortam değişkenleriyle sırayla koşar; tamamlananları atlar, 11 Aralık 08:30'dan sonra yeni kalem başlatmaz | ≈8–9 saat | `nohup bash is/deney/ek/ek_kuyruk.sh > deney_cikti/ek/kos.log 2>&1 < /dev/null &` (liste: `DRY=1 bash is/deney/ek/ek_kuyruk.sh`) |
+| `ek/ek_ekle.py` | Ek koşuların çıktısını (`deney_cikti/ek/kanit/`) `kanit/` dosyalarına yalnızca ekleme ile aktarır; `olcumler.csv` için tur1–3 + ortalama satırları | saniyeler | `python is/deney/ek/ek_ekle.py --kuru` |
+
+Ek ölçüm ortam değişkenleri: `tepe_kos.sh` için `KADEME_LISTE="etiket:nproc:hiz:tohum_taban:ek_bayrak"` (ek bayrakta boşluk yerine `;`, örn. `--min-bolum;0`) ve `KONTROL_BELLEK=2g`; `gecveri_kos.sh` için `K3_LISTE="etiket:W:gec_orani:gec_en_fazla_dk"` (K3a = `k3a:11:0.5:10`); `kafka_kos.sh` için `MOD=k1-tekrar K1_ETIKETLER="k1-2 k1-3"`; `watermark_kos.sh` ve `restart_kos.sh` için `SIRA`. `MOD=duman` gecveri ve tepe için de vardır (kısa deneme).
+
 Yardımcılar: `watermark/yardimci.py` ve `restart/yardimci.py` (`araclar` kapsayıcısında çalışır: checkpoint ve Delta günlüğü okuma, S3 deney önekini temizleme), `p8/p8yard.py`, `p7/yoklayici.py` (ES'i saniyede bir yoklayıp alarm gecikmesini ölçer), `p7/gecikme.py`, `p7/sayim_kisa.py`, `p7/oldur.py` (`araclar`'da `pkill` olmadığı için süreç öldürür).
 
 Notlar:
