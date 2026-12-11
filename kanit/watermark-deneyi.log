@@ -1925,3 +1925,472 @@ operatör dedupeWithinWatermark: en çok durum satırı 40047, watermark ile dü
 son watermark: 2026-12-06T11:46:27.334Z
 
 JSON özeti: calisma/watermark/W2-g30-1/kontrol.json
+
+================================================================================
+# EK ÖLÇÜMLER (feat/kisi2-ek-olcumler) · aktarım tarihi 2026-12-11
+# Önceki bölümler değişmedi; aşağıdakiler ek koşuların ham günlüğüdür.
+================================================================================
+
+== W2-kart-2 · W=2 dk · geç oranı=0.15 · gönderilen=62960 (ana 60000 + kuyruk 2960)
+ana üretim (UTC): 2026-12-10T21:48:30Z – 2026-12-10T21:53:31Z · ana üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 300 
+kuyruk: python araclar/uretici.py --grup G231210008 --sablon log --hiz 10 --sure 296 
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi W2-kart-2 --watermark-dk 2  --ilerleme-dosya deney_cikti/watermark/W2-kart-2/ilerleme.jsonl
+başlangıç offset'leri: {"web-loglari":{"0":4830856,"1":4930081,"10":4739546,"11":4955667,"12":3474865,"13":4031060,"14":4902725,"15":3952576,"2":4354267,"3":3235769,"4":4203840,"5":10015491,"6":4114414,"7":4685985,"8":7327484,"9":5185860}}
+bitiş offset'leri:     {"web-loglari":{"0":4834065,"1":4950782,"10":4743694,"11":4958922,"12":3476031,"13":4033133,"14":4905797,"15":3953995,"2":4354943,"3":3237049,"4":4205990,"5":10016483,"6":4116570,"7":4691560,"8":7337886,"9":5186654}}
+toplam offset farkı: 63068
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi W2-kart-2 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 62960
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=63068
+okunan_mesaj=63068
+farkli_ham_mesaj=62960
+gonderildi_uretici=62960
+kirli=144
+temiz=62924
+tekil_temiz=62816
+akista_yazilan=56905
+kacan=5911
+kacan_yuzde=9.410022924095772
+kayip=5911
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=56905
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=6697
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi W2-kart-2 --ana-bas 2026-12-10T21:48:30Z --ana-bit 2026-12-10T21:53:31Z
+
+══ Delta tabloları
+akis_alarm: 13392 satır · 25 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 2792 satır · 5 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/W2-kart-2/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 56905
+Parquet dosyası (işlem günlüğündeki): 160 adet · toplam 1994182 bayt · ortalama 12464 bayt · en küçük 4276 · en büyük 22535
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 2792 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 92 · son durumda alarm: 54 · geçici (sonradan alarm=false): 38 · alarm veren farklı yol: 49
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-10 21:49:00|2026-12-10 21:54:00|/urun/388|46   |11      |0.2391|true |kesin       |2026-12-10 21:52:34.262747|
+|2026-12-10 21:49:00|2026-12-10 21:54:00|/urun/163|45   |10      |0.2222|true |kesin       |2026-12-10 21:52:34.262747|
+|2026-12-10 21:48:00|2026-12-10 21:53:00|/urun/163|43   |8       |0.186 |true |kesin       |2026-12-10 21:52:34.262747|
+|2026-12-10 21:48:00|2026-12-10 21:53:00|/urun/388|41   |9       |0.2195|true |kesin       |2026-12-10 21:52:03.766347|
+|2026-12-10 21:48:00|2026-12-10 21:53:00|/urun/303|41   |7       |0.1707|true |kesin       |2026-12-10 21:51:33.721315|
+|2026-12-10 21:49:00|2026-12-10 21:54:00|/urun/114|41   |8       |0.1951|true |kesin       |2026-12-10 21:52:34.262747|
+|2026-12-10 21:49:00|2026-12-10 21:54:00|/urun/303|41   |7       |0.1707|true |kesin       |2026-12-10 21:51:33.721315|
+|2026-12-10 21:50:00|2026-12-10 21:55:00|/urun/388|40   |9       |0.225 |true |kesin       |2026-12-10 21:52:34.262747|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 92 · hâlâ on 0 · kesin 54 (önceki yığında ön alarmlı 54, aynı yığında doğrudan 0) · geri çekildi 38 (önceki yığında ön alarmlı 38, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %41.3
+[uretim_sonrasi] ön alarm verilen 92 · hâlâ on 0 · kesin 54 (önceki yığında ön alarmlı 54, aynı yığında doğrudan 0) · geri çekildi 38 (önceki yığında ön alarmlı 38, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %41.3
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 54, None: 13300, 'geri_cekildi': 38}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 21:56:27 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 9887 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+21:50:00 UTC patlaması → ilk ön alarm yığını 4, Delta yazımı bitti 21:50:41.833000 → 41.8 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 92 · son durumda hâlâ alarm: 54 · geri çekilen: 38
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 187.8 s, en az 186.9 s, en çok 189.6 s
+
+══ ilerleme dosyası · koşu 20261210T214159-9c7e
+parametreler: cikti=s3 watermark_dk=2 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=W2-kart-2
+ana üretim aralığı (UTC): 21:48:30 – 21:53:31
+
+-- akis_alarm: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63068 | kirli toplamı: 144 | tekil toplamı: 56905 | tekrar olarak düşen: 94
+mikro-yığın süresi (triggerExecution, girdili): ortalama 10.70 s, en az 8.13 s, en çok 13.89 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.60 s, en çok 43.89 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 10.95 s, en çok 13.89 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 40.76 s, en çok 43.89 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 46796, watermark ile düşen toplam 5925, en çok durum belleği 19223704 bayt
+operatör stateStoreSave: en çok durum satırı 15184, watermark ile düşen toplam 0, en çok durum belleği 9808428 bayt
+son watermark: 2026-12-10T21:56:27.521Z
+foreachBatch süresi: ortalama 7.77 s, en çok 12.01 s
+kesinleştirme UPDATE: 22 yığında, ortalama 1.77 s, en çok 3.57 s, kesinleşen satır toplamı 9887
+
+-- akis_yavas_yol: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63068 | kirli toplamı: 144 | tekil toplamı: 56905 | tekrar olarak düşen: 94
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.65 s, en az 9.33 s, en çok 16.15 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.41 s, en çok 44.83 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.63 s, en çok 16.15 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 41.13 s, en çok 43.47 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 46796, watermark ile düşen toplam 5925, en çok durum belleği 19221768 bayt
+operatör stateStoreSave: en çok durum satırı 3808, watermark ile düşen toplam 0, en çok durum belleği 22180596 bayt
+son watermark: 2026-12-10T21:56:27.521Z
+foreachBatch süresi: ortalama 10.54 s, en çok 14.67 s
+
+-- olaylar: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63068 | kirli toplamı: 144 | tekil toplamı: 56905 | tekrar olarak düşen: 94
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.33 s, en az 2.15 s, en çok 11.13 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 33.97 s, en çok 36.71 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 4.53 s, en çok 11.13 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 33.80 s, en çok 35.97 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 46796, watermark ile düşen toplam 5925, en çok durum belleği 19221400 bayt
+son watermark: 2026-12-10T21:56:27.521Z
+
+JSON özeti: deney_cikti/watermark/W2-kart-2/kontrol.json
+
+== W2-g30-2 · W=2 dk · geç oranı=0.30 · gönderilen=62960 (ana 60000 + kuyruk 2960)
+ana üretim (UTC): 2026-12-10T22:08:30Z – 2026-12-10T22:13:31Z · ana üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 300 --gec-orani 0.30
+kuyruk: python araclar/uretici.py --grup G231210008 --sablon log --hiz 10 --sure 296 --gec-orani 0.30
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi W2-g30-2 --watermark-dk 2  --ilerleme-dosya deney_cikti/watermark/W2-g30-2/ilerleme.jsonl
+başlangıç offset'leri: {"web-loglari":{"0":4834065,"1":4950782,"10":4743694,"11":4958922,"12":3476031,"13":4033133,"14":4905797,"15":3953995,"2":4354943,"3":3237049,"4":4205990,"5":10016483,"6":4116570,"7":4691560,"8":7337886,"9":5186654}}
+bitiş offset'leri:     {"web-loglari":{"0":4837300,"1":4971515,"10":4747737,"11":4962192,"12":3477254,"13":4035219,"14":4908795,"15":3955414,"2":4355583,"3":3238342,"4":4208272,"5":10017478,"6":4118674,"7":4697140,"8":7348309,"9":5187406}}
+toplam offset farkı: 63076
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi W2-g30-2 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 62960
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=63076
+okunan_mesaj=63076
+farkli_ham_mesaj=62960
+gonderildi_uretici=62960
+kirli=138
+temiz=62938
+tekil_temiz=62822
+akista_yazilan=51141
+kacan=11681
+kacan_yuzde=18.59380471809239
+kayip=11681
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=51141
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=8821
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi W2-g30-2 --ana-bas 2026-12-10T22:08:30Z --ana-bit 2026-12-10T22:13:31Z
+
+══ Delta tabloları
+akis_alarm: 14552 satır · 25 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 2975 satır · 5 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/W2-g30-2/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 51141
+Parquet dosyası (işlem günlüğündeki): 160 adet · toplam 1903062 bayt · ortalama 11894 bayt · en küçük 4162 · en büyük 24006
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 2975 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 66 · son durumda alarm: 49 · geçici (sonradan alarm=false): 17 · alarm veren farklı yol: 37
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-10 21:57:00|2026-12-10 22:02:00|/giris   |51   |9       |0.1765|true |kesin       |2026-12-10 22:09:35.177406|
+|2026-12-10 22:08:00|2026-12-10 22:13:00|/urun/435|43   |8       |0.186 |true |kesin       |2026-12-10 22:13:04.851998|
+|2026-12-10 22:08:00|2026-12-10 22:13:00|/urun/87 |40   |8       |0.2   |true |kesin       |2026-12-10 22:12:36.245803|
+|2026-12-10 21:56:00|2026-12-10 22:01:00|/giris   |39   |9       |0.2308|true |kesin       |2026-12-10 22:09:35.177406|
+|2026-12-10 22:08:00|2026-12-10 22:13:00|/urun/274|39   |7       |0.1795|true |kesin       |2026-12-10 22:12:04.080979|
+|2026-12-10 22:09:00|2026-12-10 22:14:00|/urun/424|38   |7       |0.1842|true |kesin       |2026-12-10 22:13:04.851998|
+|2026-12-10 22:08:00|2026-12-10 22:13:00|/urun/407|38   |7       |0.1842|true |kesin       |2026-12-10 22:12:36.245803|
+|2026-12-10 22:09:00|2026-12-10 22:14:00|/urun/89 |38   |8       |0.2105|true |kesin       |2026-12-10 22:12:36.245803|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 66 · hâlâ on 0 · kesin 49 (önceki yığında ön alarmlı 46, aynı yığında doğrudan 3) · geri çekildi 17 (önceki yığında ön alarmlı 17, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %25.8
+[uretim_sonrasi] ön alarm verilen 62 · hâlâ on 0 · kesin 46 (önceki yığında ön alarmlı 46, aynı yığında doğrudan 0) · geri çekildi 16 (önceki yığında ön alarmlı 16, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %25.8
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 49, None: 14486, 'geri_cekildi': 17}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 22:16:27 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 11292 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+22:10:00 UTC patlaması → ilk ön alarm yığını 4, Delta yazımı bitti 22:10:40.403000 → 40.4 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 62 · son durumda hâlâ alarm: 46 · geri çekilen: 16
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 188.3 s, en az 186.5 s, en çok 189.4 s
+
+══ ilerleme dosyası · koşu 20261210T220122-1354
+parametreler: cikti=s3 watermark_dk=2 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=W2-g30-2
+ana üretim aralığı (UTC): 22:08:30 – 22:13:31
+
+-- akis_alarm: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63076 | kirli toplamı: 138 | tekil toplamı: 51141 | tekrar olarak düşen: 96
+mikro-yığın süresi (triggerExecution, girdili): ortalama 10.74 s, en az 8.14 s, en çok 13.38 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.60 s, en çok 42.62 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 10.69 s, en çok 13.38 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 40.39 s, en çok 42.20 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 40041, watermark ile düşen toplam 11701, en çok durum belleği 16734408 bayt
+operatör stateStoreSave: en çok durum satırı 14866, watermark ile düşen toplam 0, en çok durum belleği 9488802 bayt
+son watermark: 2026-12-10T22:16:27.858Z
+foreachBatch süresi: ortalama 7.74 s, en çok 11.72 s
+kesinleştirme UPDATE: 22 yığında, ortalama 1.70 s, en çok 3.59 s, kesinleşen satır toplamı 11292
+
+-- akis_yavas_yol: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63076 | kirli toplamı: 138 | tekil toplamı: 51141 | tekrar olarak düşen: 96
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.87 s, en az 9.24 s, en çok 17.03 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.60 s, en çok 45.03 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.90 s, en çok 17.03 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 41.33 s, en çok 43.08 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 40041, watermark ile düşen toplam 11701, en çok durum belleği 16735976 bayt
+operatör stateStoreSave: en çok durum satırı 3744, watermark ile düşen toplam 0, en çok durum belleği 20553914 bayt
+son watermark: 2026-12-10T22:16:27.858Z
+foreachBatch süresi: ortalama 10.91 s, en çok 14.80 s
+
+-- olaylar: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63076 | kirli toplamı: 138 | tekil toplamı: 51141 | tekrar olarak düşen: 96
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.26 s, en az 2.18 s, en çok 10.24 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 33.95 s, en çok 36.91 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 4.51 s, en çok 10.24 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 33.87 s, en çok 35.90 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 40041, watermark ile düşen toplam 11701, en çok durum belleği 16738216 bayt
+son watermark: 2026-12-10T22:16:27.858Z
+
+JSON özeti: deney_cikti/watermark/W2-g30-2/kontrol.json
+
+== W2-kart-3 · W=2 dk · geç oranı=0.15 · gönderilen=62950 (ana 60000 + kuyruk 2950)
+ana üretim (UTC): 2026-12-10T22:28:30Z – 2026-12-10T22:33:31Z · ana üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 300 
+kuyruk: python araclar/uretici.py --grup G231210008 --sablon log --hiz 10 --sure 295 
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi W2-kart-3 --watermark-dk 2  --ilerleme-dosya deney_cikti/watermark/W2-kart-3/ilerleme.jsonl
+başlangıç offset'leri: {"web-loglari":{"0":4837300,"1":4971515,"10":4747737,"11":4962192,"12":3477254,"13":4035219,"14":4908795,"15":3955414,"2":4355583,"3":3238342,"4":4208272,"5":10017478,"6":4118674,"7":4697140,"8":7348309,"9":5187406}}
+bitiş offset'leri:     {"web-loglari":{"0":4840504,"1":4992208,"10":4751887,"11":4965457,"12":3478417,"13":4037290,"14":4911868,"15":3956834,"2":4356259,"3":3239625,"4":4210419,"5":10018468,"6":4120822,"7":4702715,"8":7358714,"9":5188200}}
+toplam offset farkı: 63057
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi W2-kart-3 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 62950
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=63057
+okunan_mesaj=63057
+farkli_ham_mesaj=62950
+gonderildi_uretici=62950
+kirli=144
+temiz=62913
+tekil_temiz=62806
+akista_yazilan=56895
+kacan=5911
+kacan_yuzde=9.411521192242779
+kayip=5911
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=56895
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=6704
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi W2-kart-3 --ana-bas 2026-12-10T22:28:30Z --ana-bit 2026-12-10T22:33:31Z
+
+══ Delta tabloları
+akis_alarm: 13369 satır · 25 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 2786 satır · 5 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/W2-kart-3/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 56895
+Parquet dosyası (işlem günlüğündeki): 160 adet · toplam 1991648 bayt · ortalama 12448 bayt · en küçük 4261 · en büyük 23611
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 2786 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 94 · son durumda alarm: 56 · geçici (sonradan alarm=false): 38 · alarm veren farklı yol: 49
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-10 22:29:00|2026-12-10 22:34:00|/urun/388|46   |11      |0.2391|true |kesin       |2026-12-10 22:32:34.310994|
+|2026-12-10 22:29:00|2026-12-10 22:34:00|/urun/163|45   |10      |0.2222|true |kesin       |2026-12-10 22:32:34.310994|
+|2026-12-10 22:28:00|2026-12-10 22:33:00|/urun/163|43   |8       |0.186 |true |kesin       |2026-12-10 22:32:34.310994|
+|2026-12-10 22:29:00|2026-12-10 22:34:00|/urun/114|42   |9       |0.2143|true |kesin       |2026-12-10 22:32:05.194231|
+|2026-12-10 22:28:00|2026-12-10 22:33:00|/urun/388|41   |9       |0.2195|true |kesin       |2026-12-10 22:32:05.194231|
+|2026-12-10 22:28:00|2026-12-10 22:33:00|/urun/303|41   |7       |0.1707|true |kesin       |2026-12-10 22:31:35.442662|
+|2026-12-10 22:29:00|2026-12-10 22:34:00|/urun/303|41   |7       |0.1707|true |kesin       |2026-12-10 22:31:35.442662|
+|2026-12-10 22:29:00|2026-12-10 22:34:00|/urun/276|41   |7       |0.1707|true |kesin       |2026-12-10 22:33:04.134722|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 94 · hâlâ on 0 · kesin 56 (önceki yığında ön alarmlı 56, aynı yığında doğrudan 0) · geri çekildi 38 (önceki yığında ön alarmlı 38, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %40.4
+[uretim_sonrasi] ön alarm verilen 94 · hâlâ on 0 · kesin 56 (önceki yığında ön alarmlı 56, aynı yığında doğrudan 0) · geri çekildi 38 (önceki yığında ön alarmlı 38, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %40.4
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 56, None: 13275, 'geri_cekildi': 38}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 22:36:27 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 9882 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+22:30:00 UTC patlaması → ilk ön alarm yığını 4, Delta yazımı bitti 22:30:39.423000 → 39.4 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 94 · son durumda hâlâ alarm: 56 · geri çekilen: 38
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 187.7 s, en az 186.1 s, en çok 189.8 s
+
+══ ilerleme dosyası · koşu 20261210T222114-7a44
+parametreler: cikti=s3 watermark_dk=2 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=W2-kart-3
+ana üretim aralığı (UTC): 22:28:30 – 22:33:31
+
+-- akis_alarm: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63057 | kirli toplamı: 144 | tekil toplamı: 56895 | tekrar olarak düşen: 94
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.01 s, en az 8.20 s, en çok 14.17 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.84 s, en çok 43.76 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.25 s, en çok 14.17 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 40.92 s, en çok 43.76 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 46799, watermark ile düşen toplam 5924, en çok durum belleği 19206456 bayt
+operatör stateStoreSave: en çok durum satırı 15190, watermark ile düşen toplam 0, en çok durum belleği 9773026 bayt
+son watermark: 2026-12-10T22:36:27.020Z
+foreachBatch süresi: ortalama 8.36 s, en çok 13.57 s
+kesinleştirme UPDATE: 22 yığında, ortalama 1.67 s, en çok 3.97 s, kesinleşen satır toplamı 9882
+
+-- akis_yavas_yol: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63057 | kirli toplamı: 144 | tekil toplamı: 56895 | tekrar olarak düşen: 94
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.87 s, en az 10.03 s, en çok 16.04 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.65 s, en çok 43.50 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.97 s, en çok 16.04 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 41.52 s, en çok 43.37 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 46799, watermark ile düşen toplam 5924, en çok durum belleği 19206008 bayt
+operatör stateStoreSave: en çok durum satırı 3804, watermark ile düşen toplam 0, en çok durum belleği 22692794 bayt
+son watermark: 2026-12-10T22:36:27.020Z
+foreachBatch süresi: ortalama 10.82 s, en çok 14.41 s
+
+-- olaylar: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63057 | kirli toplamı: 144 | tekil toplamı: 56895 | tekrar olarak düşen: 94
+mikro-yığın süresi (triggerExecution, girdili): ortalama 4.38 s, en az 2.40 s, en çok 7.83 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 34.20 s, en çok 37.83 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 4.09 s, en çok 7.79 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 33.68 s, en çok 35.37 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 46799, watermark ile düşen toplam 5924, en çok durum belleği 19204968 bayt
+son watermark: 2026-12-10T22:36:27.020Z
+
+JSON özeti: deney_cikti/watermark/W2-kart-3/kontrol.json
+
+== W2-g30-3 · W=2 dk · geç oranı=0.30 · gönderilen=62960 (ana 60000 + kuyruk 2960)
+ana üretim (UTC): 2026-12-10T22:48:30Z – 2026-12-10T22:53:31Z · ana üretici: python araclar/uretici.py --grup G231210008 --sablon log --hiz 200 --sure 300 --gec-orani 0.30
+kuyruk: python araclar/uretici.py --grup G231210008 --sablon log --hiz 10 --sure 296 --gec-orani 0.30
+akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi W2-g30-3 --watermark-dk 2  --ilerleme-dosya deney_cikti/watermark/W2-g30-3/ilerleme.jsonl
+başlangıç offset'leri: {"web-loglari":{"0":4840504,"1":4992208,"10":4751887,"11":4965457,"12":3478417,"13":4037290,"14":4911868,"15":3956834,"2":4356259,"3":3239625,"4":4210419,"5":10018468,"6":4120822,"7":4702715,"8":7358714,"9":5188200}}
+bitiş offset'leri:     {"web-loglari":{"0":4843739,"1":5012941,"10":4755923,"11":4968725,"12":3479640,"13":4039376,"14":4914866,"15":3958259,"2":4356900,"3":3240922,"4":4212706,"5":10019464,"6":4122924,"7":4708291,"8":7369134,"9":5188953}}
+toplam offset farkı: 63076
+
+-- referans: spark-submit is/akis_referans.py --deney-etiketi W2-g30-3 --baslangic-offset @bas.json --bitis-offset @bit.json --gonderildi 62960
+══ referans (Kafka toplu okuma, akıştan bağımsız)
+offset_farki=63076
+okunan_mesaj=63076
+farkli_ham_mesaj=62960
+gonderildi_uretici=62960
+kirli=139
+temiz=62937
+tekil_temiz=62821
+akista_yazilan=51128
+kacan=11693
+kacan_yuzde=18.613202591490108
+kayip=11693
+ayni_offset_tekrari=0
+uretici_tekrari_sizan=0
+tekrar_sayisi=0
+aralik_disi=0
+diskteki_satir=51128
+gunluk_disi_satir=0
+s1_gercek_uyumsuz=8825
+uyum: okunan_mesaj == offset_farki: True · yazilan == tekil_temiz − kayip + tekrar_sayisi + aralik_disi: True · farkli_ham_mesaj == üreticinin gönderdiği: True
+
+-- kontrol: spark-submit is/akis_kontrol.py --deney-etiketi W2-g30-3 --ana-bas 2026-12-10T22:48:30Z --ana-bit 2026-12-10T22:53:31Z
+
+══ Delta tabloları
+akis_alarm: 14553 satır · 25 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yol_gecikme: 2976 satır · 5 pencere · aynı (pencere, yol) için birden çok satır: 0
+akis_yavas_yol: 40 satır · 4 pencere · aynı (pencere, yol) için birden çok satır: 0
+
+══ olay akışı s3a://islenmis/akis_deney/W2-g30-3/log/
+sütunlar: olay_zamani, ip_maskeli, yontem, yol, durum, bayt, sure_ms, ajan, kafka_zamani, kafka_bolum, kafka_offset, tarih
+'ip' sütunu var mı: False · 'olay_kimligi' var mı: False · /24 olmayan ip_maskeli: 0
+satır: 51128
+Parquet dosyası (işlem günlüğündeki): 160 adet · toplam 1902240 bayt · ortalama 11889 bayt · en küçük 4219 · en büyük 23453
+
+══ tutarlılık: üç sorgu aynı olayları saydı mı?
+olay Parquet'i vs akis_yol_gecikme (5 dk pencere, yol): 2976 anahtar, uyuşmayan 0
+akis_yavas_yol = akis_yol_gecikme'den yeniden hesaplanan ilk 10: fazla 0, eksik 0 · pencere başına en çok satır 10
+
+══ S1 alarmları
+en az bir kez alarm veren (pencere, yol): 67 · son durumda alarm: 49 · geçici (sonradan alarm=false): 18 · alarm veren farklı yol: 37
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|pencere_baslangic  |pencere_bitis      |yol      |istek|hata_5xx|oran  |alarm|alarm_durumu|ilk_alarm_zamani          |
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+|2026-12-10 22:37:00|2026-12-10 22:42:00|/giris   |52   |9       |0.1731|true |kesin       |2026-12-10 22:49:35.775114|
+|2026-12-10 22:48:00|2026-12-10 22:53:00|/urun/435|43   |8       |0.186 |true |kesin       |2026-12-10 22:53:04.362733|
+|2026-12-10 22:48:00|2026-12-10 22:53:00|/urun/87 |40   |8       |0.2   |true |kesin       |2026-12-10 22:52:33.487614|
+|2026-12-10 22:36:00|2026-12-10 22:41:00|/giris   |40   |9       |0.225 |true |kesin       |2026-12-10 22:49:35.775114|
+|2026-12-10 22:48:00|2026-12-10 22:53:00|/urun/274|39   |7       |0.1795|true |kesin       |2026-12-10 22:52:05.132159|
+|2026-12-10 22:48:00|2026-12-10 22:53:00|/urun/407|39   |7       |0.1795|true |kesin       |2026-12-10 22:52:33.487614|
+|2026-12-10 22:49:00|2026-12-10 22:54:00|/urun/89 |38   |8       |0.2105|true |kesin       |2026-12-10 22:52:33.487614|
+|2026-12-10 22:49:00|2026-12-10 22:54:00|/urun/424|38   |7       |0.1842|true |kesin       |2026-12-10 22:53:04.362733|
++-------------------+-------------------+---------+-----+--------+------+-----+------------+--------------------------+
+
+══ ön / kesin / geri çekilen alarm (alarm_durumu)
+[tum] ön alarm verilen 67 · hâlâ on 0 · kesin 49 (önceki yığında ön alarmlı 46, aynı yığında doğrudan 3) · geri çekildi 18 (önceki yığında ön alarmlı 18, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %26.9
+[uretim_sonrasi] ön alarm verilen 62 · hâlâ on 0 · kesin 46 (önceki yığında ön alarmlı 46, aynı yığında doğrudan 0) · geri çekildi 16 (önceki yığında ön alarmlı 16, aynı yığında 0) · geri çekilme oranı = geri/(kesin+geri) = %25.8
+alarm_durumu dağılımı (tüm satırlar, None = hiç alarm yok ve kesinleşmemiş ya da alarmsız): {'kesin': 49, None: 14486, 'geri_cekildi': 18}
+
+══ denetimler
+son watermark (S1, offsets dosyasından) 22:56:27 UTC · kesinleşmiş ama bitişi > watermark: 0 · kesinleşmemiş ama bitişi ≤ watermark: 0  (ikisi de 0 olmalı)
+kesinleştikten sonra güncellenen satır (batch_id > kesinlesme_batch_id): 0  (0 olmalı)
+olay Parquet'inden yeniden hesap (bütün S1 satırları): uyuşmayan (pencere, yol) 0
+olay Parquet'inden yeniden hesap (kesinleşmiş satırlar): ikisinde de olan 11297 · yalnız tabloda 0 · yalnız Parquet'te 0 · istek/5xx sayısı farklı 0 · alarm_durumu beklenenden farklı 0
+
+══ ilk ön alarm ve kesinleşme gecikmesi (:X0 patlama dakikaları, yalnızca ana üretim)
+22:50:00 UTC patlaması → ilk ön alarm yığını 4, Delta yazımı bitti 22:50:38.447000 → 38.4 s (patlama dakikasının başından; tek koşu)
+  bu dakikayı içeren pencerelerde alarm vermiş (pencere, yol): 62 · son durumda hâlâ alarm: 46 · geri çekilen: 16
+  kesinleşme gecikmesi (kesinlesme_zamani − pencere_bitis), 5/5 pencere: ortalama 188.1 s, en az 186.8 s, en çok 189.7 s
+
+══ ilerleme dosyası · koşu 20261210T224118-5fa4
+parametreler: cikti=s3 watermark_dk=2 tetik_sn=30 esik=0.166667 min_istek=30 min_bolum=32 max_offset=1440000 deney_etiketi=W2-g30-3
+ana üretim aralığı (UTC): 22:48:30 – 22:53:31
+
+-- akis_alarm: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63076 | kirli toplamı: 139 | tekil toplamı: 51128 | tekrar olarak düşen: 96
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.11 s, en az 8.49 s, en çok 16.09 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 40.85 s, en çok 43.30 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 11.35 s, en çok 16.09 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 40.82 s, en çok 43.30 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 40036, watermark ile düşen toplam 11713, en çok durum belleği 16757928 bayt
+operatör stateStoreSave: en çok durum satırı 14866, watermark ile düşen toplam 0, en çok durum belleği 9557850 bayt
+son watermark: 2026-12-10T22:56:27.901Z
+foreachBatch süresi: ortalama 8.19 s, en çok 15.43 s
+kesinleştirme UPDATE: 22 yığında, ortalama 1.72 s, en çok 2.98 s, kesinleşen satır toplamı 11297
+
+-- akis_yavas_yol: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63076 | kirli toplamı: 139 | tekil toplamı: 51128 | tekrar olarak düşen: 96
+mikro-yığın süresi (triggerExecution, girdili): ortalama 11.69 s, en az 9.20 s, en çok 17.77 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 41.37 s, en çok 45.65 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 12.23 s, en çok 17.77 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 41.62 s, en çok 43.86 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 40036, watermark ile düşen toplam 11713, en çok durum belleği 16756184 bayt
+operatör stateStoreSave: en çok durum satırı 3748, watermark ile düşen toplam 0, en çok durum belleği 21128896 bayt
+son watermark: 2026-12-10T22:56:27.901Z
+foreachBatch süresi: ortalama 10.65 s, en çok 17.31 s
+
+-- olaylar: 22 yığın (20 tanesi girdili)
+girdi satırı toplamı: 63076 | kirli toplamı: 139 | tekil toplamı: 51128 | tekrar olarak düşen: 96
+mikro-yığın süresi (triggerExecution, girdili): ortalama 3.91 s, en az 2.03 s, en çok 7.53 s
+gecikme üst sınırı (bitiş_k − başlangıç_k-1): ortalama 33.78 s, en çok 37.53 s (19 yığın çifti)
+ANA ÜRETİM yığın süresi: 10 yığın, ortalama 3.60 s, en çok 6.50 s
+ANA ÜRETİM gecikme üst sınırı: ortalama 33.28 s, en çok 35.17 s (9 yığın çifti)
+operatör dedupeWithinWatermark: en çok durum satırı 40036, watermark ile düşen toplam 11713, en çok durum belleği 16756520 bayt
+son watermark: 2026-12-10T22:56:27.901Z
+
+JSON özeti: deney_cikti/watermark/W2-g30-3/kontrol.json

@@ -1,13 +1,16 @@
 #!/bin/bash
-# P8 K3b: geç veri patlaması, gecikme watermark'ı (W=11) aşıyor. Git dışı.
+# P8 K3b: geç veri patlaması, gecikme watermark'ı (W=11) aşıyor.
 #   nohup bash is/deney/p8/gecveri_kos.sh > deney_cikti/p8/gecveri-kos.log 2>&1 < /dev/null &
+# Ek ölçümler: K3_LISTE="etiket:W:gec_orani:gec_en_fazla_dk ..."  (varsayılan: k3b:11:0.5:15; K3a = k3a:11:0.5:10)
+#   MOD=duman: 50 olay/s x 60 s, pencere beklemez (KANIT_CIKTI'yi deney_cikti/duman'a ayarlayın)
 source "$(dirname "$0")/ortak.sh"
 LOGF=${KANIT_CIKTI:-deney_cikti/kanit}/kirilma-deneyi-gecveri.log
 CSVF=${KANIT_CIKTI:-deney_cikti/kanit}/kirilma-deneyi-gecveri.csv
 logd() { maske >> "$LOGF"; }
 
 k3() { # etiket W gec_orani gec_en_fazla_dk
-  E=$1; local WDK=$2 GEC=$3 GECDK=$4 D=$P/$1
+  E=$1; local WDK=$2 GEC=$3 GECDK=$4 D=$P/$1 HIZ_A=200 SURE_A=300
+  [ "$MOD" = "duman" ] && { HIZ_A=50; SURE_A=60; }
   bitis_kontrolu "$E" || return 1
   on_kontrol
   rm -rf "$D"; mkdir -p "$D"
@@ -22,13 +25,13 @@ k3() { # etiket W gec_orani gec_en_fazla_dk
   done
   [ $ok = 1 ] || hata "ilk yiginlar 300 s icinde gelmedi"
   dur "$E: akis basladi"
-  pencere_bekle
+  [ "$MOD" = "duman" ] || pencere_bekle
   local BAS BIT ANA_BAS ANA_BIT GOND
   BAS=$(ofset_json); [ "$(echo "$BAS" | grep -o '"[0-9]*":' | wc -l)" = "16" ] || hata "baslangic offset'i 16 bolum degil"
   echo "$BAS" > $D/bas.json
   ANA_BAS=$(simdi)
   echo "EKRAN_GORUNTUSU_ANI $E-yuk-ortasi (uretici basladi $ANA_BAS; ~150 s sonra)" | tee -a $DURUM
-  $ARAC $URETICI --hiz 200 --sure 300 --gec-orani $GEC --gec-en-fazla-dk $GECDK > $D/uretici.txt 2>&1 || hata "uretici hata verdi"
+  $ARAC $URETICI --hiz $HIZ_A --sure $SURE_A --gec-orani $GEC --gec-en-fazla-dk $GECDK > $D/uretici.txt 2>&1 || hata "uretici hata verdi"
   ANA_BIT=$(simdi)
   GOND=$(uretici_toplam $D/uretici.txt); [ -n "$GOND" ] || hata "uretici toplami okunamadi"
   dur "$E: uretim bitti ($ANA_BAS - $ANA_BIT) gonderilen $GOND"
@@ -57,7 +60,7 @@ EOF
     echo "================================================================================"
     echo "K3b GEÇ VERİ PATLAMASI · $E · W=$WDK dk · geç oranı=$GEC · geç en fazla=$GECDK dk · gönderilen=$GOND · $(simdi)"
     echo "ortam (başlangıç): docker compose ps"; docker compose ps -a --format 'table {{.Name}}\t{{.Status}}'
-    echo "üretici: $URETICI --hiz 200 --sure 300 --gec-orani $GEC --gec-en-fazla-dk $GECDK  ($ANA_BAS - $ANA_BIT; kuyruk YOK: kesinleşme/geri çekilme bu koşuda ölçülmez)"
+    echo "üretici: $URETICI --hiz $HIZ_A --sure $SURE_A --gec-orani $GEC --gec-en-fazla-dk $GECDK  ($ANA_BAS - $ANA_BIT; kuyruk YOK: kesinleşme/geri çekilme bu koşuda ölçülmez)"
     echo "akış: spark-submit is/akis_iskelet.py --sablon log --cikti s3 --deney-etiketi $E --watermark-dk $WDK --ilerleme-dosya deney_cikti/p8/$E/ilerleme.jsonl"
     echo "başlangıç offset: $(cat $D/bas.json)"; echo "bitiş offset:     $(cat $D/bit.json)"
     echo "toplam offset farkı: $(( $(ofset_toplam "$(cat $D/bit.json)") - $(ofset_toplam "$(cat $D/bas.json)") ))"
@@ -83,5 +86,8 @@ EOF
 }
 
 dur "GECVERI KOSU BASLADI (pid $$)"
-k3 k3b 11 0.5 15
+for kayit in ${K3_LISTE:-k3b:11:0.5:15}; do
+  IFS=: read -r e w g d <<< "$kayit"
+  k3 "$e" "$w" "$g" "$d"
+done
 dur "GECVERI KOSU TAMAM"

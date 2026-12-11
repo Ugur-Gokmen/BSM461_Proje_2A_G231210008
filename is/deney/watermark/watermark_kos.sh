@@ -1,7 +1,7 @@
 #!/bin/bash
 # P5 B: watermark deneyi orkestratörü (git dışı). Git Bash'ten, oturumdan bağımsız:
 #   nohup bash is/deney/watermark/watermark_kos.sh > deney_cikti/watermark/kos.log 2>&1 < /dev/null &
-# Duman koşusu (kısa, kanit/'a yazmaz):  MOD=duman bash is/deney/watermark/watermark_kos.sh
+# Duman koşusu (kısa, kanit/'a yazmaz; etiket her seferinde YENİ olmalı: silinmiş S3 öneki yeniden kullanılırsa Delta tablosu açılmaz, DELTA_TABLE_NOT_FOUND):  DUMAN_ETIKET=duman2 MOD=duman bash is/deney/watermark/watermark_kos.sh
 # A doğrulama koşusu (18 dk, esik 0.06):  MOD=dogrulama bash is/deney/watermark/watermark_kos.sh
 # Durum dosyası: deney_cikti/watermark/durum.txt (son satır = son durum). Hata olursa betik durur ve nedeni oraya yazar.
 cd "$(dirname "${BASH_SOURCE[0]:-$0}")/../../.." || exit 1
@@ -159,11 +159,12 @@ EOF
 }
 
 case "$MOD" in
-  duman) kos duman 2 ""; exit 0 ;;
+  duman) kos ${DUMAN_ETIKET:-duman} 2 ""; exit 0 ;;
   dogrulama) kos dogrulama 11 ""; exit 0 ;;
 esac
 
-SIRA="W11-kart-1:11: W11-g30-1:11:0.30 W11-kart-2:11: W11-g30-2:11:0.30 W11-kart-3:11: W11-g30-3:11:0.30 W2-kart-1:2: W2-g30-1:2:0.30"
+# SIRA ortam değişkeniyle değiştirilebilir (ek ölçümler: SIRA="W2-kart-2:2: W2-g30-2:2:0.30 ...")
+SIRA=${SIRA:-"W11-kart-1:11: W11-g30-1:11:0.30 W11-kart-2:11: W11-g30-2:11:0.30 W11-kart-3:11: W11-g30-3:11:0.30 W2-kart-1:2: W2-g30-1:2:0.30"}
 dur "KOSU BASLADI (pid $$)"
 for kayit in $SIRA; do
   IFS=: read -r e w g <<< "$kayit"

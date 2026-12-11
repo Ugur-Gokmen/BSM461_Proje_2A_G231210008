@@ -42,12 +42,12 @@ Tablo 8.3 — Watermark (W) deneyi, 200 olay/s
 |---|---|---|---|---|---|
 | 11 dk | 0,15 (kart) | 3 tekrar | 0 (%0) | 36,7–39,3 s | 728,5–729,3 s |
 | 11 dk | 0,30 | 3 tekrar | 0 (%0) | 38,8–40,4 s | 728,0–728,8 s |
-| 2 dk | 0,15 | tek koşu | 5.908 (%9,405) | 38,5 s | 189,1 s |
-| 2 dk | 0,30 | tek koşu | 11.676 (%18,589) | 41,5 s | 188,8 s |
+| 2 dk | 0,15 | 3 tekrar | 5.908–5.911 (%9,405–9,412) | 38,5–41,8 s | 187,7–189,1 s |
+| 2 dk | 0,30 | 3 tekrar | 11.676–11.693 (%18,589–18,613) | 38,4–41,5 s | 188,1–188,8 s |
 
 Kaynak: `kanit/watermark-deneyi.csv`.
 
-Bulgular: W=11 dk ile 200 olay/s'de kayıp 0; W=2 dk'da kayıp var ve geç oranıyla orantılı. Kesin sonuç gecikmesi yaklaşık W + 69 s'dir (hesap), yani **kesin sonuç 120 s'lik uyarı süresine W=11'de de W=2'de de yetişmez**. 120 s'de kesinleşme için W ≈ 51 s'den küçük olmalıdır ve bu aralık ölçülmedi. Bu yüzden ön ve kesin alarmı ayırdık: **ön alarm W'ye bağlı değildir** (ilk ön alarm 36,7–41,5 s, sınırın içinde), kesin sonuç sonradan gelir. Ölçülen kayıp, hesaptaki beklentinin yaklaşık 0,74 katıdır; fark açıklanmadı.
+Bulgular: W=11 dk ile 200 olay/s'de kayıp 0; W=2 dk'da kayıp var ve geç oranıyla orantılı. Kesin sonuç gecikmesi yaklaşık W + 68–69 s'dir (hesap), yani **kesin sonuç 120 s'lik uyarı süresine W=11'de de W=2'de de yetişmez**. 120 s'de kesinleşme için W ≈ 51–52 s'den küçük olmalıdır ve bu aralık ölçülmedi. Bu yüzden ön ve kesin alarmı ayırdık: **ön alarm W'ye bağlı değildir** (ilk ön alarm 36,7–41,8 s, sınırın içinde), kesin sonuç sonradan gelir. Ölçülen kayıp, hesaptaki beklentinin yaklaşık 0,74 katıdır; fark açıklanmadı.
 
 ## 8.4 Ön alarmın güvenilirliği: küçük patlama ↔ gerçek büyük kesinti
 
@@ -75,13 +75,13 @@ Tablo 8.5 — Yeniden başlatma deneyi (200 olay/s)
 |---|---|---|---|---|
 | R1 (3 tekrar) | SIGTERM | 0 | 0 | tam bir kez |
 | R2 (3 tekrar) | `kill -9`, MERGE sonrası | 0 | 0 | tam bir kez |
-| R3 (tek koşu) | boş checkpoint | 29.135 | 0 | en fazla bir kez |
-| R4 (tek koşu) | düz ekleme, `kill -9` | 0 | 5.990 | en az bir kez |
-| R5 (tek koşu) | `kill -9`, dosya yazarken | 0 | 0 | tam bir kez |
+| R3 (3 tekrar) | boş checkpoint | 29.135–29.951 | 0 | en fazla bir kez |
+| R4 (3 tekrar) | düz ekleme, `kill -9` | 0 | 5.985–5.990 | en az bir kez |
+| R5 (3 tekrar) | `kill -9`, dosya yazarken | 0 | 0 | tam bir kez |
 
-Kaynak: `kanit/restart-deneyi.csv`, `kanit/restart-deneyi.log`. Ortalama toparlanma: R1 31,4 s, R2 41,5 s.
+Kaynak: `kanit/restart-deneyi.csv`, `kanit/restart-deneyi.log`. Ortalama toparlanma: R1 31,4 s, R2 41,5 s, R4 35,3 s, R5 46,7 s (R3'te toparlanma süresi ölçülmedi: boş checkpoint ile geri alınacak durum yoktu).
 
-Hattımız, Kafka'ya yazılmış olaydan çıktıya kadar, sınanan arızalarda (süreç durdurma ve öldürme) **tam bir kez etkisi** verir. Mekanizma: offset ve durum checkpoint'te; S1/S2 yazımı idempotent (Delta `MERGE`, `replaceWhere`); olay çıktısı dosya sink'inin `_spark_metadata` günlüğüyle. R4, checkpoint'in tek başına yetmediğini gösterdi: idempotent olmayan yazma 5.990 tekrar üretti. R5'te öldürülen yazma 7 yetim dosya bıraktı; klasör günlük atlanarak okunursa 5.232 fazladan satır görünür. Sınanmayanlar: yüksek hız, broker/S3/makine arızası.
+Hattımız, Kafka'ya yazılmış olaydan çıktıya kadar, sınanan arızalarda (süreç durdurma ve öldürme) **tam bir kez etkisi** verir. Mekanizma: offset ve durum checkpoint'te; S1/S2 yazımı idempotent (Delta `MERGE`, `replaceWhere`); olay çıktısı dosya sink'inin `_spark_metadata` günlüğüyle. R4, checkpoint'in tek başına yetmediğini gösterdi: idempotent olmayan yazma üç koşuda 5.985–5.990 tekrar üretti. R5'te öldürülen yazma her koşuda 7 yetim dosya bıraktı; klasör günlük atlanarak okunursa 5.198–5.232 fazladan satır görünür. R3'te kayıp 29.135–29.951 olay (ort. 29.541). Sınanmayanlar: yüksek hız, broker/S3/makine arızası.
 
 ## 8.6 Servis ve arama katmanına aktarım (ES ve MongoDB)
 
@@ -99,4 +99,4 @@ Kaynak: `kanit/es-mongo-entegrasyon.log`. Zincir: Kafka 103.939 mesaj = kirli 22
 
 ## 8.7 Sınırlar
 
-Tüm sayılar tek makine, tek broker (kopya 1) ve 200 olay/s içindir. 6.000 ve 48.000 olay/s'de kayıp, yığın süresi ve tekilleştirme durumu bu bölümde ölçülmedi; tepe yük kırılması Bölüm 11'dedir (tek üretici düzeneğiyle 48.000 olay/s'ye ulaşılamadı). W için 2 ile 11 dk arası ve 51 s altı değerler, W=2 için tekrarlı koşular, `minPartitions` etkisi ölçülmedi. Ek ayrıntılar (retention, küçük dosya, bellek, W=2 durum boyutları): `rapor/ek_kisi2.md`.
+Tüm sayılar tek makine, tek broker (kopya 1) ve 200 olay/s içindir. 6.000 ve 48.000 olay/s'de kayıp, yığın süresi ve tekilleştirme durumu bu bölümde ölçülmedi; tepe yük kırılması Bölüm 11'dedir (tek üretici düzeneğiyle 48.000 olay/s'ye ulaşılamadı). W için 2 ile 11 dk arası ve 51 s altı değerler ölçülmedi; `minPartitions` etkisi yalnızca tepe yük koşusunda sınandı ve fark göstermedi (Bölüm 11). Ek ayrıntılar (retention, küçük dosya, bellek, W=2 durum boyutları): `rapor/ek_kisi2.md`.

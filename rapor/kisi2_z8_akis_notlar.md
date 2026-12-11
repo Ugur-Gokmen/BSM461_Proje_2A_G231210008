@@ -63,7 +63,7 @@ Tüm süreler tek makinede, **200 olay/s** ile alınmıştır; senaryo yükünü
 - `startingOffsets=latest`: yalnızca ilk başlangıçta geçerli. Yeniden başlatmada checkpoint'teki offset kullanılır.
 - `failOnDataLoss=true`: offset kaybolursa iş sessizce atlamaz, durur (kayıp 0).
 - `maxOffsetsPerTrigger = 1.440.000` (48.000 olay/s × 30 s, hesap): tepede bir yığın bir tetiklik veri alır; birikmiş yük parçalar hâlinde işlenir. Küçük bir sınırın (12.000) toparlanmaya etkisi yeniden başlatma deneyinde ölçüldü; senaryo yükündeki etkisi ölçülmedi (P8).
-- `minPartitions = 32`: konu 16 bölümlü, Spark 16 çekirdekli ve en dolu bölüm ortalamanın 5,238 katı (`kanit/kafka-olcum.log`). 16'dan büyük değer sıcak bölümü birkaç göreve böler. Bölüm içi sıra bozulur; sorularımızda sorun değildir: sayım, toplam ve yüzdelik sıradan bağımsız birleşir, gruplama olay zamanı ve yol iledir, tekilleştirme içerik kimliğiyle yapılır. **Etkisi ölçülmedi** (`--min-bolum 0` ile P8).
+- `minPartitions = 32`: konu 16 bölümlü, Spark 16 çekirdekli ve en dolu bölüm ortalamanın 5,238 katı (`kanit/kafka-olcum.log`). 16'dan büyük değer sıcak bölümü birkaç göreve böler. Bölüm içi sıra bozulur; sorularımızda sorun değildir: sayım, toplam ve yüzdelik sıradan bağımsız birleşir, gruplama olay zamanı ve yol iledir, tekilleştirme içerik kimliğiyle yapılır. **Etkisi tepe yük koşusunda ölçüldü** (`--min-bolum 0` ile P8). Tepe yükte (k2-t3, 6 × 11.000 olay/s) 0 ve 32 karşılaştırıldı: ayırt edilebilir fark çıkmadı (ayrıntı: `rapor/kisi2_z11_kirilma_notlar.md`).
 - `spark.kafka.consumer.cache.capacity=128`: konsol koşusunda 64 adet "Pool exceeds its soft max size" uyarısı çıktı; ayardan sonraki koşuda 0.
 
 ## Sink ve teslim garantisi
@@ -179,10 +179,14 @@ Grup adları: `kart` = geç oranı 0,15 (senaryo kartı); `g30` = 0,30 (kart dı
 | W11-g30-1 | 11 | 0,30 | 68.360 | 68.484 | 68.210 | 68.210 | 0 | 0 | 0 | 38,8 | 728,8 | 11,09 |
 | W11-g30-2 | 11 | 0,30 | 68.350 | 68.477 | 68.202 | 68.202 | 0 | 0 | 0 | 40,4 | 728,5 | 11,05 |
 | W11-g30-3 | 11 | 0,30 | 68.350 | 68.476 | 68.202 | 68.202 | 0 | 0 | 0 | 39,5 | 728,0 | 11,07 |
-| W2-kart-1 (tek koşu) | 2 | 0,15 | 62.960 | 63.067 | 62.816 | 56.908 | 5.908 | 9,405 | 5.921 | 38,5 | 189,1 | 11,66 |
-| W2-g30-1 (tek koşu) | 2 | 0,30 | 62.950 | 63.068 | 62.813 | 51.137 | 11.676 | 18,589 | 11.697 | 41,5 | 188,8 | 11,64 |
+| W2-kart-1 | 2 | 0,15 | 62.960 | 63.067 | 62.816 | 56.908 | 5.908 | 9,405 | 5.921 | 38,5 | 189,1 | 11,66 |
+| W2-kart-2 | 2 | 0,15 | 62.960 | 63.068 | 62.816 | 56.905 | 5.911 | 9,410 | 5.925 | 41,8 | 187,8 | 10,95 |
+| W2-kart-3 | 2 | 0,15 | 62.950 | 63.057 | 62.806 | 56.895 | 5.911 | 9,412 | 5.924 | 39,4 | 187,7 | 11,25 |
+| W2-g30-1 | 2 | 0,30 | 62.950 | 63.068 | 62.813 | 51.137 | 11.676 | 18,589 | 11.697 | 41,5 | 188,8 | 11,64 |
+| W2-g30-2 | 2 | 0,30 | 62.960 | 63.076 | 62.822 | 51.141 | 11.681 | 18,594 | 11.701 | 40,4 | 188,3 | 10,69 |
+| W2-g30-3 | 2 | 0,30 | 62.960 | 63.076 | 62.821 | 51.128 | 11.693 | 18,613 | 11.713 | 38,4 | 188,1 | 11,35 |
 
-Üç tekrarın ortalaması (W=11): kart oranında kaçan 0 olay, ilk ön alarm 38,1 s, kesinleşme 728,8 s, S1 yığını 11,82 s, gecikme üst sınırı (en çok) ortalaması 45,89 s; 0,30'da kaçan 0 olay, ilk ön alarm 39,6 s, kesinleşme 728,4 s, S1 yığını 11,07 s, gecikme üst sınırı 43,60 s. W=2 koşuları **tek koşudur**, ortalaması alınmadı.
+Üç tekrarın ortalaması (W=11): kart oranında kaçan 0 olay, ilk ön alarm 38,1 s, kesinleşme 728,8 s, S1 yığını 11,82 s, gecikme üst sınırı (en çok) ortalaması 45,89 s; 0,30'da kaçan 0 olay, ilk ön alarm 39,6 s, kesinleşme 728,4 s, S1 yığını 11,07 s, gecikme üst sınırı 43,60 s. W=2 (3 tekrar): kart oranında kaçan ortalama 5.910 olay (%9,409), ilk ön alarm 39,9 s, kesinleşme 188,2 s, S1 yığını 11,29 s; 0,30'da kaçan 11.683 olay (%18,599), ilk ön alarm 40,1 s, kesinleşme 188,4 s, S1 yığını 11,23 s.
 
 **Sayılar neden birbirinden farklı** (tablodaki dört sayı):
 
@@ -195,17 +199,17 @@ Grup adları: `kart` = geç oranı 0,15 (senaryo kartı); `g30` = 0,30 (kart dı
 **Bulgular.**
 
 - **W=11 dk, 200 olay/s'de kayıp 0** (kart ve 0,30 geç oranında, 3'er tekrar). Senaryonun "hiçbir olay kaybolmamalı" koşulu bu yükte sağlandı. En küçük yeterli W aranmadı (yalnızca 2 ve 11 denendi).
-- **W=2 dk'da kayıp var:** kart oranında %9,405 (5.908 olay), 0,30'da %18,589 (11.676 olay). Kayıp geç oranıyla orantılı çıktı (18,589 ÷ 9,405 = 1,98; geç oranı oranı 2,0, hesap).
-- **Hesap (kayıp beklentisi):** geç olayların gecikmesi 30–600 s düzgün dağılırsa ve watermark tam W kadar geride olsaydı, W=2 dk için kayıp = oran × (600 − 120) ÷ 570 = %12,6 (kart) ve %25,3 (0,30) olurdu. Ölçülen kayıp bunun yaklaşık 0,74 katıdır. Ölçülen kayıp, etkin tolerans ≈ 243 s (kart) ve ≈ 247 s (0,30) varsayımıyla tutar, yani W'nin (120 s) yaklaşık 125 s üstünde. Bu fark **açıklanmadı**; olası etkenler (denenmedi): watermark'ın bir önceki yığının en büyük olay zamanından hesaplanması ve tetik aralığı.
-- **Kesin sonuç gecikmesi W + ≈69 s** (hesap: 728,8 − 660 ≈ 69 ve 189,1 − 120 ≈ 69). Yani kesin sonuç 120 s'lik uyarı süresini W=11'de (728,8 s) de, W=2'de (189,1 s) de aşar. Hesap: kesin sonucun 120 s'de gelmesi için W en çok ≈ 120 − 69 = 51 s olmalı. Bu W=2 dk'dan da küçüktür; kaybın en az W=2'deki kadar (%9,4–18,6) olması beklenir (W < 2 dk **ölçülmedi**). **Ön alarm** ise W'ye bağlı değil: ilk ön alarm 36,7–41,5 s (8 koşuda), 120 s sınırının içinde.
-- **Operatör düzeyinde `numRowsDroppedByWatermark`:** tekilleştirme operatöründe W=2'de 5.921 / 11.697; S1'in toplulaştırma operatöründe (`stateStoreSave`) **8 koşuda da 0**. Geç olaylar toplulaştırmadan önce, tekilleştirmede elenir. S1 ve olaylar sorgusunun tekilleştirme sayıları aynı (5.921 / 11.697). Düşen sayı ham satırı sayar: kaçan olaydan 13 ve 21 fazla (5.921 − 5.908; 11.697 − 11.676). **Hesap:** tekrar oranı 0,002 × kaçan = 11,8 ve 23,4; fark, geç olayların tekrar gönderimlerinin de elenmesiyle uyumlu (doğrulanmadı). Yani `numRowsDroppedByWatermark` ham satır sayısıdır, benzersiz olay sayısı değildir.
-- **W büyüdükçe durum büyür** (tek W=2 koşusu ile W11-kart-1 karşılaştırması): tekilleştirme durumu en çok 46.797 satır / 19,2 MB (W=2) ve 65.282 satır / 54,8 MB (W=11). W=2'de kaybolan olaylar durumu da küçültür (0,30'da 40.047 satır, 16,8 MB).
-- **Yığın süresi** W'den bağımsız göründü: S1 ortalaması 10,8–13,2 s (W=11), 11,6–11,7 s (W=2). Tek makine, 200 olay/s.
+- **W=2 dk'da kayıp var:** kart oranında %9,405–9,412 (5.908–5.911 olay), 0,30'da %18,589–18,613 (11.676–11.693 olay), 3'er tekrar. Kayıp geç oranıyla orantılı çıktı (ortalamalar 18,599 ÷ 9,409 = 1,98; geç oranı oranı 2,0, hesap).
+- **Hesap (kayıp beklentisi; ilk koşular W2-kart-1 ve W2-g30-1 üzerinden):** geç olayların gecikmesi 30–600 s düzgün dağılırsa ve watermark tam W kadar geride olsaydı, W=2 dk için kayıp = oran × (600 − 120) ÷ 570 = %12,6 (kart) ve %25,3 (0,30) olurdu. Ölçülen kayıp bunun yaklaşık 0,74 katıdır. Ölçülen kayıp, etkin tolerans ≈ 243 s (kart) ve ≈ 247 s (0,30) varsayımıyla tutar, yani W'nin (120 s) yaklaşık 125 s üstünde. Bu fark **açıklanmadı**; olası etkenler (denenmedi): watermark'ın bir önceki yığının en büyük olay zamanından hesaplanması ve tetik aralığı.
+- **Kesin sonuç gecikmesi W + 68–69 s** (hesap: 728,8 − 660 ≈ 69 ve 187,7–189,1 − 120 ≈ 68–69). Yani kesin sonuç 120 s'lik uyarı süresini W=11'de (728,8 s) de, W=2'de (187,7–189,1 s) de aşar. Hesap: kesin sonucun 120 s'de gelmesi için W en çok ≈ 120 − 69 = 51 s olmalı. Bu W=2 dk'dan da küçüktür; kaybın en az W=2'deki kadar (%9,4–18,6) olması beklenir (W < 2 dk **ölçülmedi**). **Ön alarm** ise W'ye bağlı değil: ilk ön alarm 36,7–41,8 s (12 koşuda), 120 s sınırının içinde.
+- **Operatör düzeyinde `numRowsDroppedByWatermark`:** tekilleştirme operatöründe W=2'de 5.921 / 11.697; S1'in toplulaştırma operatöründe (`stateStoreSave`) **ilk 8 koşuda 0** (sonraki 4 W=2 koşusunda bu operatör sayısı ayrıca çıkarılmadı). Geç olaylar toplulaştırmadan önce, tekilleştirmede elenir. S1 ve olaylar sorgusunun tekilleştirme sayıları aynı (5.921 / 11.697). Düşen sayı ham satırı sayar: kaçan olaydan 13 ve 21 fazla (5.921 − 5.908; 11.697 − 11.676). **Hesap:** tekrar oranı 0,002 × kaçan = 11,8 ve 23,4; fark, geç olayların tekrar gönderimlerinin de elenmesiyle uyumlu (doğrulanmadı). Yani `numRowsDroppedByWatermark` ham satır sayısıdır, benzersiz olay sayısı değildir.
+- **W büyüdükçe durum büyür** (ilk W=2 koşusu ile W11-kart-1 karşılaştırması): tekilleştirme durumu en çok 46.797 satır / 19,2 MB (W=2) ve 65.282 satır / 54,8 MB (W=11). W=2'de kaybolan olaylar durumu da küçültür (0,30'da 40.047 satır, 16,8 MB).
+- **Yığın süresi** W'den bağımsız göründü: S1 ortalaması 10,8–13,2 s (W=11), 10,7–11,7 s (W=2). Tek makine, 200 olay/s.
 
 **Sınırlar.**
 
 - Yük 200 olay/s'dir; kartın 6.000 ortalama / 48.000 tepe olay/s'si sınanmadı. Yüksek hızda kayıp ve yığın süresi değişebilir (P8).
-- W için yalnızca 2 ve 11 dk denendi; W=2 gruplarında tek koşu var. Bu yüzden W=2 sonuçlarına dağılım payı verilmedi.
+- W için yalnızca 2 ve 11 dk denendi; W=2 grupları 3'er tekrardır; dağılım dar (kaçan oranı en çok 0,025 puan oynadı, hesap).
 - Düşük hızlı kuyruk (10 olay/s) deneysel bir araçtır: watermark'ı ilerletmek için var; gerçek trafikte süreklilik bunu sağlar.
 - Tohum grup kodundan geldiği için her koşuda aynıdır; yine de kirli ve tekrar sayıları koşular arasında birebir aynı değil (tekrar 107–127 arasında, tabloda tek tek). Nedeni araştırılmadı; geç oranı ve kuyruk süresi rastgele sayı dizisini kaydırıyor olabilir.
 - Gerçek ana üretim hızı 198,7–199,3 olay/s ölçüldü (gönderilen ÷ duvar saati süresi; başlatma süresi dahil, yani alt sınır).
@@ -225,10 +229,10 @@ Soru (yönerge Adım 11.5–11.6): iş yarıda durup yeniden başlayınca olay k
 | R2-1 | `kill -9`, S1 MERGE'i bitmiş, commit yazılmamış; aynı checkpoint | 32.269 | 44,4 | 95.813 | 95.813 | 0 | 0 | tam bir kez |
 | R2-2 | aynı | 32.266 | 40,2 | 95.801 | 95.801 | 0 | 0 | tam bir kez |
 | R2-3 | aynı | 32.464 | 40,0 | 95.816 | 95.816 | 0 | 0 | tam bir kez |
-| R3 (tek koşu) | SIGTERM; **boş checkpoint**, `latest` | 26.658 | — | 95.792 | 66.657 | **29.135** | 0 | en fazla bir kez |
+| R3 (3 tekrar; ilk koşu) | SIGTERM; **boş checkpoint**, `latest` | 26.658 | — | 95.792 | 66.657 | **29.135** | 0 | en fazla bir kez |
 | R1-sınır (tek koşu) | R1 gibi; yeniden başlatmada `maxOffsetsPerTrigger=12.000` | 28.865 | 76,9 | 119.750 | 119.750 | 0 | 0 | tam bir kez |
-| R4 (tek koşu; etiket R4b) | `kill -9`; olay yazımı **idempotent olmayan** düz ekleme | 26.859 | 31,5 | 95.800 | 101.790 | 0 | **5.990** | en az bir kez |
-| R5 (tek koşu) | `kill -9`, dosya sink'i yazarken; aynı checkpoint | 32.070 | 55,1 | 95.793 | 95.793 | 0 | 0 | tam bir kez |
+| R4 (3 tekrar; ilk koşu etiketi R4b) | `kill -9`; olay yazımı **idempotent olmayan** düz ekleme | 26.859 | 31,5 | 95.800 | 101.790 | 0 | **5.990** | en az bir kez |
+| R5 (3 tekrar; ilk koşu) | `kill -9`, dosya sink'i yazarken; aynı checkpoint | 32.070 | 55,1 | 95.793 | 95.793 | 0 | 0 | tam bir kez |
 
 - *Birikme* = yeniden başlatma anındaki Kafka başı − S1'in son commit'li offset'i. *Toparlanma* = yeniden başlatma komutundan, o andaki Kafka başına ulaşan ilk S1 yığınının bitişine kadar (JVM açılışı dahil).
 - Üç tekrarın ortalaması: R1'de birikme 27.590 mesaj, toparlanma 31,4 s; R2'de 32.333 mesaj, 41,5 s. R2 daha uzun sürer, çünkü önce yarım kalan yığın aynı offset'lerle yeniden çalışır, birikme ikinci yığında erir.
@@ -238,9 +242,9 @@ Soru (yönerge Adım 11.5–11.6): iş yarıda durup yeniden başlayınca olay k
 
 | garanti | çökmeden sonra ne olur? | bizde ölçülen | ne zaman kabul edilir? |
 |---|---|---|---|
-| En fazla bir kez (at-most-once) | yarıda kalanlar ve kesintide gelenler kaybolur | R3: 95.792 olaydan 29.135'i kayıp (%30,4, hesap), tekrar 0 | kaybın önemsiz olduğu yerler; **bizim kartımızda kabul edilemez** (kayıp 0) |
-| En az bir kez (at-least-once) | bazı olaylar iki kez işlenir | R4: kayıp 0, 5.990 satır tekrar (öldürülen yığının tamamı) | tekrarın zararsız ya da ayıklanabilir olduğu yerler |
-| Tam bir kez (exactly-once) | her olay sonuca bir kez yansır | R1 ve R2 (3'er tekrar), R1-sınır ve R5: kayıp 0, tekrar 0 | kaybın da tekrarın da zararlı olduğu yerler |
+| En fazla bir kez (at-most-once) | yarıda kalanlar ve kesintide gelenler kaybolur | R3 (3 tekrar): kayıp 29.135–29.951 olay (ilk koşuda 95.792 olaydan 29.135, %30,4, hesap), tekrar 0 | kaybın önemsiz olduğu yerler; **bizim kartımızda kabul edilemez** (kayıp 0) |
+| En az bir kez (at-least-once) | bazı olaylar iki kez işlenir | R4 (3 tekrar): kayıp 0, 5.985–5.990 satır tekrar (öldürülen yığının tamamı) | tekrarın zararsız ya da ayıklanabilir olduğu yerler |
+| Tam bir kez (exactly-once) | her olay sonuca bir kez yansır | R1, R2 ve R5 (3'er tekrar) ile R1-sınır: kayıp 0, tekrar 0 | kaybın da tekrarın da zararlı olduğu yerler |
 
 **Bizim hattımız:** Kafka'ya yazılmış olaydan S1, S2 ve olay çıktılarına kadar, sınanan arıza türlerinde (süreci durdurma ve öldürme) **tam bir kez etkisi**. Olaylar yeniden *işlenebilir*, ama sonuca bir kez yansır.
 
@@ -263,7 +267,7 @@ Soru (yönerge Adım 11.5–11.6): iş yarıda durup yeniden başlayınca olay k
 - SIGTERM yalnızca tetikler arasında gönderildi; yığın ortasında durdurma `kill -9` koşularıyla (R2, R4, R5) kapsandı.
 - "Uçtan uca" iddiası **Kafka'ya yazılmış olaylardan** başlar. Üretici teslimi ayrıca doğrulamıyor (P3 notu); bu koşularda broker arızası olmadı ve gönderilen sayı Kafka'daki farklı mesaj sayısıyla tuttu, ama bu bir üretici garantisi değildir.
 - S2'nin iki tablosu tek işlemde güncellenmez; p95 yaklaşık değerdir.
-- R3, R4, R5 ve R1-sınır tek koşudur.
+- R3, R4 ve R5 üçer tekrardır (aralıklar: R3 kayıp 29.135–29.951, R4 tekrar 5.985–5.990, R5 kayıp ve tekrar 0). Tablodaki satırlar ilk koşuyu gösterir. R1-sınır tek koşudur; R3'te toparlanma süresi ölçülmedi.
 
 ## Küçük dosya sorunu (Z4)
 
@@ -338,7 +342,7 @@ Olay gecikmesi esas olarak dosya sink'inin 30 s tetiği ile yükleyicinin 15 s a
 
 ## Açık noktalar
 
-- P5 tamamlandı: W=11 ile 200 olay/s'de kayıp 0, W=2 ile %9,4 (kart) ve %18,6 (0,30); `numRowsDroppedByWatermark` operatör düzeyinde ölçüldü. Kalanlar: W için ara değerler (2 ile 11 arası, 51 s altı) ve W=2 için tekrarlı koşular ölçülmedi.
+- P5 tamamlandı: W=11 ile 200 olay/s'de kayıp 0, W=2 ile %9,4 (kart) ve %18,6 (0,30); `numRowsDroppedByWatermark` operatör düzeyinde ölçüldü. W=2 grupları 3'er tekrar. Kalanlar: W için ara değerler (2 ile 11 arası, 51 s altı) ölçülmedi.
 - P6 tamamlandı: sınanan arıza türlerinde tam bir kez etkisi (R1, R2, R5). Kalanlar: yüksek hızda yeniden başlatma; broker, S3 ya da makine arızası; checkpoint'i silip aynı çıktı klasörüne yazma durumu.
 - P8: 6.000 / 48.000 olay/s'de kayıp, yığın süresi, tekilleştirme durumu, `minPartitions` etkisi ve büyük birikmede `maxOffsetsPerTrigger` etkisi.
 - Ön alarmın panoda nasıl sunulacağı (ekip kararı); büyük patlamanın akışta ön/kesin davranışı (günde bir kez, 15 dk; bu P5 koşularında yoktu).

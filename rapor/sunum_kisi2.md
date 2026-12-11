@@ -12,8 +12,8 @@ Her slaytta tek sayı vurgulanır; sayının kaynağı parantezde. Ölçülmeyen
 
 **Slayt 2 — Watermark ve teslim garantisi** (vurgulanan sayı: **0 kayıp**, W = 11 dk)
 - 120 s uyarı ile 10 dk geç veri çelişir → `update` modu: ön alarm hemen, kesin sonuç watermark sonrası.
-- W=11 dk, 200 olay/s'de kaçan olay 0; W=2 dk'da %9,405 (`kanit/watermark-deneyi.csv`).
-- Ön alarm 36,7–41,5 s'de geliyor; kesin sonuç ≈729 s'de (W + ≈69 s).
+- W=11 dk, 200 olay/s'de kaçan olay 0; W=2 dk'da %9,405–9,412 (3 tekrar; `kanit/watermark-deneyi.csv`).
+- Ön alarm 36,7–41,8 s'de geliyor; kesin sonuç ≈729 s'de (W + 68–69 s).
 - Yeniden başlatmada (SIGTERM, `kill -9`) kayıp 0, tekrar 0: tam bir kez *etkisi* (`kanit/restart-deneyi.csv`).
 
 ## Bölüm B — 5:00–7:00 · Canlı demo (2 dk)
@@ -66,11 +66,11 @@ Not: 50 olay/s'lik kısa demoda yol başına istek sayısı düşük kalır (ala
 
 ## Hocanın sorabileceği sorular ve cevaplar
 
-1. **Neden watermark 11 dk?** Kart en fazla 10 dk geç veri diyor, 1 dk pay ekledik. 200 olay/s'de W=11 ile kaçan olay 0, W=2 ile %9,405 çıktı (`watermark-deneyi.csv`).
-2. **Watermark'ı küçültüp 120 s'ye sığdıramaz mıydınız?** Kesin sonuç yaklaşık W + 69 s'de geliyor; 120 s için W en çok ≈51 s olmalı, bu da W=2 dk'dan küçük ve kayıp en az %9,405 olur. Bu yüzden ön alarmı 120 s içinde, kesin sonucu sonra veriyoruz. W < 2 dk ölçülmedi.
+1. **Neden watermark 11 dk?** Kart en fazla 10 dk geç veri diyor, 1 dk pay ekledik. 200 olay/s'de W=11 ile kaçan olay 0, W=2 ile %9,405–9,412 çıktı (3 tekrar; `watermark-deneyi.csv`).
+2. **Watermark'ı küçültüp 120 s'ye sığdıramaz mıydınız?** Kesin sonuç yaklaşık W + 68–69 s'de geliyor; 120 s için W en çok ≈51–52 s olmalı, bu da W=2 dk'dan küçük ve kayıp en az %9,405 olur. Bu yüzden ön alarmı 120 s içinde, kesin sonucu sonra veriyoruz. W < 2 dk ölçülmedi.
 3. **Ön alarm ne kadar güvenilir?** Küçük patlamalarda ön alarmların %31–45'i geri çekildi (`watermark-deneyi.log`); gerçek büyük kesintide 7.540 ön alarmın 84'ü, yani yaklaşık %1,1 (`akis-buyuk-patlama.log`; tek koşu). Panoda "ön" etiketiyle gösterilmeli.
 4. **Tam bir kez garantisini nasıl sağladınız?** Offset ve durum checkpoint'te; Delta yazımı `MERGE` ile idempotent; dosya çıktısı `_spark_metadata` günlüğüyle. SIGTERM ve `kill -9` koşularında kayıp 0, tekrar 0 (`restart-deneyi.csv`). Sınanmayan: broker, S3 ve makine arızası.
-5. **Checkpoint olmasa ne olurdu?** Boş checkpoint ile yeniden başlatınca 29.135 olay kayboldu (en fazla bir kez); idempotent olmayan düz ekleme ise 5.990 tekrar üretti (en az bir kez). İkisi de tek koşu.
+5. **Checkpoint olmasa ne olurdu?** Boş checkpoint ile yeniden başlatınca 29.135–29.951 olay kayboldu (en fazla bir kez); idempotent olmayan düz ekleme ise 5.985–5.990 tekrar üretti (en az bir kez). İkisi de 3 tekrar.
 6. **Neden 16 bölüm?** Hızdan hesap 1 bölüm çıkıyor (üretici 243.091 kayıt/s); ama Spark 16 çekirdekli, paralellik için 16 seçtik. Bedeli: en dolu bölüm ortalamanın 5,238 katı (`kafka-olcum.log`).
 7. **Neden `acks=all`?** Kayıp sınırı 0. Kitte ISR=1 olduğundan fark küçük: azami hızda yaklaşık %9 düşük hız, p99 78 ms yüksek; senaryo hızında fark yok. RF=3'te farkın büyümesi beklenir, ölçmedik.
 8. **Tuzlama neden işe yaramadı?** Düz `groupBy` 4,678 s, tuzlu 6,150 s. Spark shuffle'dan önce kısmi toplulaştırma yapıyor; tuzlama ham satır taşınan yerlerde (Kafka bölümü, join) işe yarar. Dengede 2,698 → 1,926 iyileşme oldu.

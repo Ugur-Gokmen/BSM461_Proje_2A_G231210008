@@ -1,0 +1,123 @@
+== Ek olcumler ortam kaydi (UTC)
+git: 5cbaae0 dal feat/kisi2-ek-olcumler
+2026-12-10T17:26:53Z durdurma oncesi docker stats:
+bsm461-kibana 1.88% 626.8MiB / 7.637GiB
+bsm461-es 0.96% 1.856GiB / 7.637GiB
+bsm461-araclar 0.00% 46.27MiB / 7.637GiB
+bsm461-mongo 0.35% 146.3MiB / 7.637GiB
+bsm461-spark 0.00% 477.5MiB / 7.637GiB
+bsm461-kafka 0.85% 674.2MiB / 7.637GiB
+bsm461-s3 0.37% 187.4MiB / 7.637GiB
+2026-12-10T17:26:56Z docker stop bsm461-es bsm461-kibana bsm461-mongo
+bsm461-es
+bsm461-kibana
+bsm461-mongo
+2026-12-10T17:26:59Z durdurma sonrasi:
+bsm461-kibana Exited (0) 2 seconds ago
+bsm461-es Exited (143) Less than a second ago
+bsm461-s3-kur Exited (0) 2 hours ago
+bsm461-araclar Up 2 hours
+bsm461-mongo Exited (0) 2 seconds ago
+bsm461-spark Up 2 hours
+bsm461-kafka Up 2 hours (healthy)
+bsm461-s3 Up 2 hours (healthy)
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
+Topic: web-loglari	TopicId: CYyj-ks7RVC3GZDCvsoOWw	PartitionCount: 16	ReplicationFactor: 1	Configs: 
+	Topic: web-loglari	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+16
+2026-12-10T23:25:26Z kuyruk bitti: tamam=23 hata=0
+2026-12-10T23:25:26Z docker start bsm461-es bsm461-kibana bsm461-mongo
+bsm461-es
+bsm461-kibana
+bsm461-mongo
+2026-12-10T23:25:49Z durum:
+bsm461-kibana Up 22 seconds
+bsm461-es Up 22 seconds (healthy)
+bsm461-araclar Up 8 hours
+bsm461-mongo Up 22 seconds
+bsm461-spark Up 8 hours
+bsm461-kafka Up 4 hours (healthy)
+bsm461-s3 Up 8 hours (healthy)
+akis sureci yok
+bsm461-kibana 131.45% 703.5MiB / 7.637GiB
+bsm461-es 88.25% 1.411GiB / 7.637GiB
+bsm461-araclar 0.00% 32.57MiB / 7.637GiB
+bsm461-mongo 0.36% 177.6MiB / 7.637GiB
+bsm461-spark 0.00% 1.003GiB / 7.637GiB
+bsm461-kafka 0.95% 600.8MiB / 7.637GiB
+bsm461-s3 0.41% 650.8MiB / 7.637GiB
+C:             975561724 900812404  74749320  93% /c
+
+== Kuyruk durum dosyasi (deney_cikti/ek/durum.txt)
+2026-12-10T18:46:25Z EK KUYRUK BASLADI (pid 1601) son baslatma 2026-12-11 08:30:00 +0300
+2026-12-10T18:46:28Z BASLA k3a :: K3_LISTE=k3a:11:0.5:10 bash is/deney/p8/gecveri_kos.sh
+2026-12-10T18:54:44Z TAMAM k3a (495 s)
+2026-12-10T18:54:44Z K3a karar: sona (kacan/alarm_kacan > 0 ise tekrarlar kuyrugun basina)
+2026-12-10T18:54:47Z BASLA k2-t3-mp0 :: KONTROL_BELLEK=2g KADEME_LISTE='k2-t3-mp0:6:11000:1000:--min-bolum;0' bash is/deney/p8/tepe_kos.sh
+2026-12-10T19:04:37Z TAMAM k2-t3-mp0 (589 s)
+2026-12-10T19:04:40Z BASLA k2-t3-mp32 :: KONTROL_BELLEK=2g KADEME_LISTE='k2-t3-mp32:6:11000:1000:' bash is/deney/p8/tepe_kos.sh
+2026-12-10T19:14:39Z TAMAM k2-t3-mp32 (599 s)
+2026-12-10T19:14:43Z BASLA k3b-2 :: K3_LISTE=k3b-2:11:0.5:15 bash is/deney/p8/gecveri_kos.sh
+2026-12-10T19:24:18Z TAMAM k3b-2 (575 s)
+2026-12-10T19:24:22Z BASLA k3b-3 :: K3_LISTE=k3b-3:11:0.5:15 bash is/deney/p8/gecveri_kos.sh
+2026-12-10T19:34:18Z TAMAM k3b-3 (596 s)
+2026-12-10T19:34:21Z BASLA k1-2 :: MOD=k1-tekrar K1_ETIKETLER=k1-2 bash is/deney/p8/kafka_kos.sh
+2026-12-10T19:47:38Z TAMAM k1-2 (797 s)
+2026-12-10T19:47:42Z BASLA k1-3 :: MOD=k1-tekrar K1_ETIKETLER=k1-3 bash is/deney/p8/kafka_kos.sh
+2026-12-10T19:57:39Z TAMAM k1-3 (597 s)
+2026-12-10T19:57:43Z BASLA k2-t1b-2 :: KONTROL_BELLEK=2g KADEME_LISTE='k2-t1b-2:2:4300:2000:' bash is/deney/p8/tepe_kos.sh
+2026-12-10T20:04:37Z TAMAM k2-t1b-2 (414 s)
+2026-12-10T20:04:41Z BASLA k2-t1b-3 :: KONTROL_BELLEK=2g KADEME_LISTE='k2-t1b-3:2:4300:3000:' bash is/deney/p8/tepe_kos.sh
+2026-12-10T20:12:15Z TAMAM k2-t1b-3 (455 s)
+2026-12-10T20:12:19Z BASLA k2-t3-2 :: KONTROL_BELLEK=2g KADEME_LISTE='k2-t3-2:6:11000:2000:' bash is/deney/p8/tepe_kos.sh
+2026-12-10T20:24:17Z TAMAM k2-t3-2 (718 s)
+2026-12-10T20:24:21Z BASLA k2-t3-3 :: KONTROL_BELLEK=2g KADEME_LISTE='k2-t3-3:6:11000:3000:' bash is/deney/p8/tepe_kos.sh
+2026-12-10T20:34:19Z TAMAM k2-t3-3 (598 s)
+2026-12-10T20:34:23Z BASLA R3-2 :: SIRA='R3:2:R3-2:r3' bash is/deney/restart/restart_kos.sh
+2026-12-10T20:46:10Z TAMAM R3-2 (707 s)
+2026-12-10T20:46:13Z BASLA R3-3 :: SIRA='R3:3:R3-3:r3' bash is/deney/restart/restart_kos.sh
+2026-12-10T20:57:29Z TAMAM R3-3 (676 s)
+2026-12-10T20:57:32Z BASLA R4-2 :: SIRA='R4:2:R4-2:r4' bash is/deney/restart/restart_kos.sh
+2026-12-10T21:08:48Z TAMAM R4-2 (676 s)
+2026-12-10T21:08:52Z BASLA R4-3 :: SIRA='R4:3:R4-3:r4' bash is/deney/restart/restart_kos.sh
+2026-12-10T21:19:47Z TAMAM R4-3 (655 s)
+2026-12-10T21:19:51Z BASLA R5-2 :: SIRA='R5:2:R5-2:r5' bash is/deney/restart/restart_kos.sh
+2026-12-10T21:30:36Z TAMAM R5-2 (645 s)
+2026-12-10T21:30:40Z BASLA R5-3 :: SIRA='R5:3:R5-3:r5' bash is/deney/restart/restart_kos.sh
+2026-12-10T21:41:46Z TAMAM R5-3 (666 s)
+2026-12-10T21:41:49Z BASLA W2-kart-2 :: SIRA='W2-kart-2:2:' bash is/deney/watermark/watermark_kos.sh
+2026-12-10T22:01:08Z TAMAM W2-kart-2 (1159 s)
+2026-12-10T22:01:12Z BASLA W2-g30-2 :: SIRA='W2-g30-2:2:0.30' bash is/deney/watermark/watermark_kos.sh
+2026-12-10T22:21:01Z TAMAM W2-g30-2 (1189 s)
+2026-12-10T22:21:04Z BASLA W2-kart-3 :: SIRA='W2-kart-3:2:' bash is/deney/watermark/watermark_kos.sh
+2026-12-10T22:41:04Z TAMAM W2-kart-3 (1200 s)
+2026-12-10T22:41:08Z BASLA W2-g30-3 :: SIRA='W2-g30-3:2:0.30' bash is/deney/watermark/watermark_kos.sh
+2026-12-10T23:01:07Z TAMAM W2-g30-3 (1200 s)
+2026-12-10T23:01:10Z BASLA k3a-2 :: K3_LISTE=k3a-2:11:0.5:10 bash is/deney/p8/gecveri_kos.sh
+2026-12-10T23:14:06Z TAMAM k3a-2 (776 s)
+2026-12-10T23:14:10Z BASLA k3a-3 :: K3_LISTE=k3a-3:11:0.5:10 bash is/deney/p8/gecveri_kos.sh
+2026-12-10T23:24:15Z TAMAM k3a-3 (605 s)
+2026-12-10T23:24:17Z EK KUYRUK BITTI: tamam=23 hata=0
+
+== Duman koşuları: deney_cikti/duman/zincir.log ve deney_cikti/duman/ek/durum.txt (ilk denemede watermark duman ve duman-r3 DELTA_TABLE_NOT_FOUND ile durdu; nedeni doğrulanmadı)
+2026-12-10T17:29:16Z 1 gecveri
+2026-12-10T17:33:00Z 1 cikis 0
+2026-12-10T17:33:00Z 2 tepe
+2026-12-10T17:35:56Z 2 cikis 0
+2026-12-10T17:35:56Z 3 k1
+2026-12-10T17:41:40Z 3 cikis 0
+2026-12-10T17:41:40Z 4 watermark
+2026-12-10T17:58:39Z 4 cikis 1
+2026-12-10T17:58:39Z 5 restart
+2026-12-10T18:02:13Z 5 cikis 1
+2026-12-10T18:02:13Z ZINCIR BITTI
+2026-12-10T18:11:13Z EK KUYRUK BASLADI (pid 1974) son baslatma 2026-12-11 08:30:00 +0300
+2026-12-10T18:11:16Z BASLA dm-wm :: MOD=duman DUMAN_ETIKET=dm-wm bash is/deney/watermark/watermark_kos.sh
+2026-12-10T18:19:31Z TAMAM dm-wm (495 s)
+2026-12-10T18:19:34Z BASLA dm-r3 :: MOD=duman SIRA='R3:1:dm-r3:r3' bash is/deney/restart/restart_kos.sh
+2026-12-10T18:26:38Z TAMAM dm-r3 (424 s)
+2026-12-10T18:26:42Z BASLA dm-r4 :: MOD=duman SIRA='R4:1:dm-r4:r4' bash is/deney/restart/restart_kos.sh
+2026-12-10T18:33:16Z TAMAM dm-r4 (394 s)
+2026-12-10T18:33:19Z BASLA dm-r5 :: MOD=duman SIRA='R5:1:dm-r5:r5' bash is/deney/restart/restart_kos.sh
+2026-12-10T18:39:43Z TAMAM dm-r5 (384 s)
+2026-12-10T18:39:45Z EK KUYRUK BITTI: tamam=4 hata=0
